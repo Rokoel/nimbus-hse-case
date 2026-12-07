@@ -1,0 +1,62 @@
+# Nimbus prototype acceptance audit
+
+**Decision — acceptance failed.** The product misses its classification quality targets, can publish an incomplete week and can lose the evidence behind a saved decision. Passing the rehearsed demo does not qualify this version for release. Keep the current release blocked until the team fixes these defects and verifies the gates below.
+
+Audited on 7 December 2026 against [prototype commit c0d685e](https://github.com/Rokoel/nimbus-hse-case/tree/c0d685e1d4ad0edee0d4f527760874f71f5e1b79), using Windows, Python 3.12.14, Chrome and Nimbus pack v1. The acceptance criteria come from the [architecture board](materials/architecture-06-team6.holst), [implementation plan](IMPLEMENTATION_PLAN.md) and [HW6 brief](materials/HW6%20-%20Demo%20Day.pdf). Measurements below apply to the audited revision. Proposed changes and tests are outstanding work.
+
+## Acceptance scorecard
+
+The classification gate is **at least 90% precision and 80% recall for each priority topic in each source**, at the locked decision threshold. A missed positive counts against recall even when the classifier abstains. The table shows precision / recall in percent. Bold entries miss a target.
+
+| Topic | Frozen reviews | Frozen chats | Replay pilot reviews | Replay pilot chats |
+|---|---:|---:|---:|---:|
+| Payment stuck | **100 / 54.5** | **100 / 45.0** | **100 / 50.0** | **100 / 40.0** |
+| Home navigation | 100 / 96.0 | **100 / 77.8** | **88.9 / 88.9** | 100 / 100 |
+| Missing cashback | 100 / 83.3 | 93.3 / 87.5 | 100 / 100 | 100 / 100 |
+| Cashback rules | 100 / 90.0 | 100 / 100 | 100 / 100 | 100 / 100 |
+
+The frozen set contains 400 records per source. Only five of eight topic/source combinations pass. The classifier found 6 of 11 labeled stuck-payment reviews and 9 of 20 labeled stuck-payment chats. On the separate pilot replay of 200 records per source, it found 1 of 2 and 4 of 10, respectively. All 16 per-topic result rows matched an independent count from the stored predictions and supplied labels. The labels are provisional, and several estimates have wide intervals. A zero denominator supplies no evidence that a gate passed. [Counts and confidence intervals](evaluation/results/results.md)
+
+| Operational criterion | Evidence and verdict |
+|---|---|
+| Report and quote pages at p95 ≤2 seconds with 12 simultaneous leads | **Passed locally.** Windows replay of 240 HTTP requests measured 118 ms p95 and 39 ms median. Browser workflows were checked separately. |
+| Process 1,450 records/hour and 4,350/hour at triple volume | **Passed for laptop batch replay.** Imported, classified and built 52 snapshots from 44,573 usable records in 5.6 seconds. No sustained live-feed measurement was available. |
+| Every published topic count opens its exact evidence | **Passed for original editions, failed across rebuilds.** All 416 original topic/source drilldowns matched their numerators. A saved decision lost its evidence link after a rebuild. |
+| Withhold incomplete comparisons and display the last verified edition | **Failed.** The January demo held correctly. The first week's two-day Support export was published. |
+| Analyst review within 120 records and three hours/week | **Count cap passed on replay. Time unverified.** Original queues contained 49–94 items/week. At the assumed 1.5 minutes per record this is about 74–141 minutes. Actual review and adjudication time was not measured. |
+| Daily freshness ≤24 hours, weekly processing within four hours of both feeds arriving, Monday publication by noon Moscow time | **Unverified.** Startup replay cannot establish arrival lag or an on-time operating schedule. Capture arrival, cutoff, completion and publication times per source/week. |
+| Four consecutive weekly digests, use by 10 of 12 teams, backup operator can produce a digest unaided | **Unverified in operation.** Historical snapshots and scripted decisions do not measure adoption or handover. Record actual runs and team decisions, or identify simulated evidence explicitly for HW6. |
+| Retention and recovery | **Unverified.** The board specifies 12 months of quote evidence. Test the agreed retention boundary and restore both evidence and human decisions from backup. The supplied pack lacks customer identities. |
+ 
+## Product workflows exercised
+
+- **Typical case.** Opened the week of 19 January 2026 in Chrome, followed the Payments review share to all 23 of 400 quotes, saved an investigate decision with a reason and found it in the decision log.
+- **Hard case.** Searched for `ch9993c8b`. The app displayed payment rule PS1 alongside the agent's blocked-card tag.
+- **Classification failure.** Found `rv8aab7c0` in the audit queue, corrected it and published edition 2. Edition 2 showed 24 quotes while edition 1 still showed 23 before rebuild.
+- **Regression suite.** 26 tests passed and two documented defects were marked as expected failures. Both affect classification and need passing regression tests in the release candidate. [Classifier tests](tests/test_classify.py)
+
+## Findings and proposed changes
+
+| Priority | Observed defect or limitation | Proposed change and regression check |
+|---|---|---|
+| Blocker | **Rebuild rewrites history.** After a decision was saved against edition 2, the documented rebuild removed that edition. Its decision-log link then showed “No snapshot for that week.” | Preserve committed snapshot IDs, membership, assignments, quote evidence and decisions. Stage rebuilt derived data before switching it into service. Save decisions on two editions, rebuild twice, and compare the original IDs, quote lists and decision links. Interrupt a staged rebuild and verify the last published edition remains readable. [Snapshot rebuild](nimbus/digest.py) |
+| Blocker | **Feed completeness uses volume as a proxy for elapsed time.** The first week's Monday–Tuesday chat export passed because there was no baseline. Two-day review volumes also cleared the size threshold in four January weeks. | Require each feed to declare complete coverage through week end. Keep the volume comparison as an additional anomaly check. Test a partial first week, a high-volume partial week, a complete low-volume week, and successful replay after the late feed arrives. If no verified edition exists, show the hold reason and suppress all incomplete comparisons. [Publication logic](nimbus/digest.py) |
+| Blocker | **The main Payments finding has inadequate recall.** Recurring misses include unclear confirmation, biller nonreceipt and funds held after a failed payment. Home navigation also has errors around negation and saved billers. | Clarify the disputed boundaries in the codebook with independent reviewers. Correct the two known rule defects and compare development-set candidates as described below. Keep the Payments conclusion qualified until topic-level acceptance passes. [Failure inventory](evaluation/results/known_failures.md) |
+| High | **Frozen and pilot scores share mutable provenance.** Running the pilot-only evaluator retained the previous test rows but displayed the new time and Python version for the combined report. | Store each run with its own code, taxonomy, input, split and label hashes. Compose the report from immutable run records. Run a pilot with a changed candidate and verify that the frozen test's values and metadata remain byte-for-byte unchanged. [Evaluator](evaluation/evaluate.py) |
+| High | **Classifier and importer changes can leave stale data in use.** The build cache hashes the pack, taxonomy and package version while omitting classifier code, import logic, typo vocabulary and sampling configuration. | Fingerprint every dependency that changes derived data. Compare a warm launch after each dependency change with a clean build. Historical published editions must retain their original evidence. [Build fingerprint](nimbus/build.py) |
+| High | **Removing the last topic can leave a record outside the displayed breakdown.** After one correction, the digest still sampled 400 reviews, but its displayed composition totaled 399. | Give every record a final residual status when it has zero final topics. Verify that distinct records with any topic plus records in residual categories always equals the denominator after add, remove and reversal. [Composition](nimbus/digest.py) |
+| High | **One supported issue hides uncertainty about a second.** The classifier returns after finding a supported topic, before recording partial matches for remaining topics. | Track supported and unresolved topics separately per record. Exercise a supported cashback complaint plus an ambiguous payment issue in one chat. Count the record once in each applicable view and keep audit selection within budget. [Classifier](nimbus/classify.py) |
+| Medium | **Record-page links for different editions reach the same weekly page.** | Link to an immutable edition and honor it when rendering the digest. After a revision, click both links and verify the edition, count and quote IDs. [Record page](nimbus/web.py) |
+| Medium | **The hold banner claims Product Ops was notified without a notification being sent or logged.** | Show the operator action required. Only display delivery confirmation when the application has a recorded delivery result. Test the hold message in both states if notification delivery is implemented. [Hold banner](nimbus/web.py) |
+| Medium | **A valid 100% topic share raises StopIteration in the trend chart.** | Provide a 100% axis ceiling. Render empty, zero, 1-of-1, and multi-week series through the topic and trend pages. [Chart scaling](nimbus/charts.py) |
+| Lower | **The digest overflows narrow screens.** A 390-pixel viewport produced a 902-pixel page. The 1024- and 1366-pixel desktop checks passed. | Contain horizontal scrolling within the table or stack source comparisons. Verify access to navigation, evidence and decision controls at all three widths. [Stylesheet](nimbus/static/style.css) |
+
+## Classifier improvement and verification
+
+1. **Establish the reference labels.** The present frozen test has one recorded stand-in judgment per item across two labelers. The human spot-check is pending. Also, 176 of 770 nonempty test texts have a normalized match in development. Agree on the codebook, have two independent reviewers label blind to predictions, adjudicate disagreements and keep that provenance. Preserve all v1 results as historical evidence.
+2. **Compare candidates on development data.** Use the current rules as the baseline. Compare corrected rules with a local TF-IDF classifier using per-topic thresholds and abstention. Include payment paraphrases, unrelated pending transfers, multiple issues, and praise or questions mentioning a topic. Group repeated templates when splitting. If a candidate deliberately oversamples rare positives, report that diagnostic sample separately from representative precision estimates. An LLM comparison is justified if simpler candidates still miss the gates. Record its model version, latency, cost and offline behavior.
+3. **Choose and lock the candidate before final scoring.** Use per-topic, per-source precision and recall plus actual review effort to choose thresholds. Keep the volume of automatically unresolved comments separate from the size of the human audit sample. Report the topic-positive counts, false positives and false negatives. A higher pooled score cannot compensate for a failed topic/source pair.
+4. **Evaluate on fresh evidence.** The existing errors have been inspected and can guide fixes. Reserve a fresh, untouched test of 400 reviews and 400 chats plus a separate dated pilot period, and use the same definitions in both. Report confidence intervals and explicitly flag sparse positives. If the evidence is too thin to substantiate a claim, collect more independently labeled evidence and document the sampling design before making that claim.
+5. **Repeat the operating and product tests on the same candidate.** Run the clean launch, drilldowns, correction/revision/rebuild, late-feed recovery, concurrent latency and throughput checks. Measure analyst minutes and test handover. Attach a table of target, observed value, sample size, period, version and pass/fail for each gate. Treat still-unverified live criteria as open.
+
+**Release decision rule.** Approve the working product only when its required quality and integrity gates pass and the operating evidence supports the scope being claimed. The next deliverable is a corrected, tested candidate with a new scorecard.
