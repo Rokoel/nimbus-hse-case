@@ -1,0 +1,45 @@
+n,record_id,source,text,reading_A_topics,reading_A_residual,reading_A_note,reading_B_topics,reading_B_residual,reading_B_note
+1,ch8fbcfc3,chat,"Good morning. A payment was returned after a week, why?",payment_stuck,,returned after a week v1.2,,other_issue,
+2,ch3808bc3,chat,"Honestly, hey. Where can I see the fees before paying? Small thing, but it adds up. That's all.",,other_issue,fee question with complaint,,no_issue,
+3,rv5ced7de,review,Fast and stable. One complaint: search forgets what I looked for yesterday. Great app. With Nimbus since 2022.,,other_issue,,home_navigation,,recent searches lost
+4,rv468f433,review,"Where did my recent searches go? Irritating, but I can live with it.",home_navigation,,,,other_issue,
+5,ch749fea7,chat,urgent a payment was returned after a week why? please check,payment_stuck,,returned after a week v1.2,,other_issue,
+6,ch5d477b4,chat,"Look, hello, I need help.
+Where can I see the fees before paying? Small thing, but it adds up. Waiting for your reply. Thanks for reading.",,other_issue,fee question with complaint,,no_issue,
+7,chab2f0b3,chat,"Good morning, when is pending cashback paid out? I am seriously thinking of closing the account. Waiting for your reply.",,no_issue,frustration only,cashback_missing,,
+8,ch45b53fb,chat,"hello, i need help. a payment was returned after a week, why? reference pm-427572. it went through in the end, afer 12 nervous minutes. thanks in advance. reference pm-427572, 9 july.",,other_issue,,payment_stuck,,
+9,chf3abc7a,chat,"Hi, when is pending cashback paid out? Not the end of the world, but not what was promised. Please check.",cashback_missing,,,,no_issue,pending question frustration only
+10,ch00a046c,chat,"Hello, the commission for bill payments changed, since when? Thanks in advance. The reference is PM-857937.",,no_issue,fee question no complaint,,other_issue,
+11,chfbdb630,chat,"Hi, transit ticket I bought not open. It went through in end, after 7 nervous minutes. I need answer today.",payment_stuck,,ticket purchase went through after wait,,other_issue,ticket not opening; went-through filler
+12,rv0a260b8,review,support solved my problem in five minutes but biller not found payment returned after a week user since 2023 i pay my landline and my plan here,,other_issue,,payment_stuck,,returned after a week
+13,chb711239,chat,"Hi team, when is pending cashback paid out? It is a few dollars a month, but it is my money. I need an answer today.",,no_issue,v1.2 frustration only,cashback_missing,,
+14,ch8f86450,chat,"Hello, where can I see the fees before paying? Small thing, but it adds up! Do I need to go to the office for this? I need an answer today!",,no_issue,,,other_issue,fee question with complaint
+15,rva22c46d,review,"Well, second review, first one was deleted. Search forgets what I looked for yesterday. Not a disaster, just annoying. That's all.",,other_issue,,home_navigation,,search history gone
+16,ch00de594,chat,"URGENT. My cashback for April is $4.13, it is usually around $26. Is this a mistake? Why did I get no cashback for pharmacies this month? For April I got $4.13, a year ago it was $26. Waiting for your reply. The reference is PM-981648.",cashback_missing;cashback_rules,,why-no-cashback q plus drop,cashback_rules,,
+17,rv8863a86,review,1,,no_issue,,,vague,bare number
+18,rv88bc868,review,...,,no_issue,,,empty,ellipsis only
+19,ch4658492,chat,"Hello, I need help. payment was returned after week, why? And another thing: when is pending cashback paid out? $24 of my money is gone. When will it be fixed?",,other_issue,,payment_stuck,,money-gone not tied to cashback
+20,ch4e8cd34,chat,hello i need help my parking session did not start and i got a fine it went through in the end ater 20 nervous minutes please check,payment_stuck,,named parking went through,,other_issue,
+21,rvbb65b53,review,"WONDERFUL. TRULY A MASTERPIECE OF AN UPDATE. BILLER NOT FOUND, PAYMENT RETURNED AFTER A WEEK. UNINSTALLING. NOTICED IT ON 1 AUGUST.",,other_issue,,payment_stuck,,
+22,rva7b9d47,review,no,,no_issue,,,vague,bare no
+23,cha4be3ce,chat,Where can I download a receipt for my payment of $13.19?,,no_issue,receipt how-to,home_navigation,,
+24,rv65d922c,review,biller not found payment returned atfer a week it was $51 to voltera energy not recommended user sicne 2024,,other_issue,,payment_stuck,,
+25,ch9dcda8a,chat,hi the transit ticket i bought does not open it went through in the end after 16 nervous minutes what should i do?,,other_issue,,payment_stuck,,ticket purchase went through after wait
+26,chf018d7d,chat,"Hey. The cashback for my fuel purchases was not credited, only $2 came. Is it true that pharmacies is no longer in the programme?",cashback_missing,,pharmacies question not a complaint,cashback_missing;cashback_rules,,is-it-true category q
+27,chd74e0f7,chat,"Hi team, why did I get no cashback for fuel this month? My cashback for April is $1.59, it is usually around $24.88. Is this a mistake? Not the end of the world, but not what was promised. Please help.",cashback_rules,,lower than usual read as rules,cashback_missing;cashback_rules,,why-no-cashback q plus drop
+28,ch5e0e19b,chat,"Hi team, this is my third chat about same problem, nobody solved it. I am seriously thinking of closing account. What should I do? My phone is Galaxia J2, app version 5.21.0.",,vague,,,other_issue,repeated chats unsolved
+29,chc552869,chat,good morning when is pending cashback paid out? i am seriously thinking of closing the account please check,cashback_missing,,,,no_issue,frustration only
+30,chd9c8e2d,chat,"Hey. When is the welcome bonus credited? It is a few dollars a month, but it is my money.",,no_issue,bonus timing question only,,other_issue,
+31,chd861a6a,chat,"Hello, I need help. When is pending cashback paid out? Besides, the app does not open after the update, white screen. It is several dollars a month, but it is my money. I need an answer today. The reference is PM-634526.",cashback_missing,,,,other_issue,pending question frustration only
+32,ch239e911,chat,"Guys, where can I download a receipt for my payment of $39? Thank you.",home_navigation,,,,no_issue,
+33,ch79d1de1,chat,"I want the old cashback conditions back or I close my account. The cashback for my groceries purchases was not credited, only $2 came.",cashback_missing;cashback_rules,,,cashback_rules,,
+34,ch077dfa0,chat,"Hello, I need help. When is pending cashback paid out? Not the end of the world, but not what was promised. Thanks in advance.",,no_issue,no explicit shortfall or delay,cashback_missing,,
+35,ch6929552,chat,"Good afternoon, how long does identity verification take? When will it be fixed?",,no_issue,info question plus filler,,other_issue,verification question + when fixed
+36,rve071fee,review,"Search forgets what I looked for yesterday! There is a workaround, but it takes three times as long! Happened on 28 February! 🤬",,other_issue,,home_navigation,,recent searches gone
+37,rv31749ab,review,...,,empty,ellipsis only,,no_issue,
+38,rv5d21d43,review,"I just want to pay my bills, after the redesign. My phone is Orchard 11.",home_navigation,,implicit reach problem after redesign,,vague,redesign mention only
+39,ch0d91910,chat,"Is it true that pharmacies is no longer in the programme? Why did I get no cashback for groceries this month? Also, where is my plastic card? Ordered 12 days ago. That is $5.98 less than I was promised. Please check.",cashback_missing;cashback_rules,,is-it-true category q,cashback_missing,,
+40,rv085646e,review,Meh,,vague,lukewarm,,no_issue,
+41,rv8c48e9a,review,so so,,no_issue,,,vague,lukewarm
+42,chb2e94bc,chat,"Well, hi team, the commission for bill payments changed, since when? Please check.",,other_issue,,,no_issue,fee question no complaint
+43,rv2a167f4,review,1,,no_issue,,,vague,bare number

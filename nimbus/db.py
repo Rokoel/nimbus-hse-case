@@ -4,7 +4,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-SCHEMA_VERSION = "2"
+SCHEMA_VERSION = "3"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
@@ -44,10 +44,12 @@ CREATE TABLE IF NOT EXISTS team(team TEXT PRIMARY KEY, owns TEXT);
 CREATE TABLE IF NOT EXISTS support_daily(date TEXT, category_l1 TEXT, category_l2 TEXT, chats INTEGER);
 CREATE TABLE IF NOT EXISTS rating_daily(date TEXT, store TEXT, ratings_count INTEGER, avg_rating REAL);
 
--- Automatic (rule) output. Preserved unchanged for evaluation.
+-- Automatic output (rules or model). Preserved unchanged for evaluation.
 CREATE TABLE IF NOT EXISTS assignment(
   record_id TEXT NOT NULL, topic TEXT NOT NULL, rule_id TEXT NOT NULL,
   span_start INTEGER, span_end INTEGER, matched TEXT, taxonomy_version TEXT,
+  score REAL, threshold REAL, model TEXT,   -- model only: decision score, applied threshold, model version
+  features TEXT,                 -- model only: JSON list of the positively weighted features that contributed most
   PRIMARY KEY(record_id, topic)
 );
 CREATE TABLE IF NOT EXISTS record_status(
@@ -86,9 +88,10 @@ CREATE TABLE IF NOT EXISTS snapshot_member(
 );
 CREATE TABLE IF NOT EXISTS snapshot_assignment(
   snapshot_id INTEGER NOT NULL, record_id TEXT NOT NULL, topic TEXT NOT NULL,
-  origin TEXT NOT NULL,          -- rule | analyst
+  origin TEXT NOT NULL,          -- rule | model | analyst
   rule_id TEXT,
   span_start INTEGER, span_end INTEGER, matched TEXT, taxonomy_version TEXT,
+  score REAL, threshold REAL, model TEXT, features TEXT,
   PRIMARY KEY(snapshot_id, record_id, topic)
 );
 CREATE TABLE IF NOT EXISTS snapshot_count(

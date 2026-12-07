@@ -27,11 +27,14 @@ Ctrl+C. If port 8765 is busy, the app takes the next free one and prints the add
 | `python run.py --no-browser` | do not open a browser window |
 | `python run.py --port 9000` | use another port |
 | `python run.py --rebuild` | rebuild derived data from the pack; published editions, their quotes, corrections and decisions are kept |
-| `python -m unittest discover -s tests` | run the 42 tests |
+| `python run.py --classifier tfidf` | run the TF-IDF candidate (not released) in its own database, `var/nimbus-tfidf.sqlite3` |
+| `python -m unittest discover -s tests` | run the 50 tests |
 | `python evaluation/evaluate.py` | rebuild the evaluation report from the stored run records (no rescoring) |
 | `python evaluation/evaluate.py --set pilot_v1` | rescore a development set; locked test sets refuse changed rules |
 | `python evaluation/bench.py` | rerun the operating measurements |
 | `python evaluation/scorecard.py` | regenerate the acceptance scorecard (about 40 s) |
+| `python3 evaluation/train_tfidf.py compare` / `export` | TF-IDF comparison and artifact; needs `pip install -r evaluation/requirements-train.txt` |
+| `python evaluation/candidate_run.py` | score all weeks with the TF-IDF candidate and compare with the rules |
 
 The generated database lives in `var/` and is not part of the repository. A rebuild is staged in a separate file
 and switched in only when it is complete, so an interrupted rebuild leaves the working database as it was. The
@@ -129,13 +132,26 @@ Operating measurements on a laptop ([`ops_measurements.md`](evaluation/results/o
 - **Import:** a full replay of the pack (import, validation, classification and 52 weekly snapshots) ran far
   above the 1,450 and 4,350 records/hour targets.
 
+## TF-IDF candidate (second audit)
+
+[`TFIDF_CLASSIFIER_PROPOSAL.md`](TFIDF_CLASSIFIER_PROPOSAL.md) is implemented up to its development decision;
+[`TFIDF_RESPONSE.md`](TFIDF_RESPONSE.md) maps each step to its output. **Decision: hold**
+([`decision.md`](evaluation/results/tfidf/decision.md)). Out of fold, on 2,000 representative development
+records relabeled under codebook v1.2, a word + character TF-IDF model passes **6 of 8** cells. Rules v1.1 pass 4
+of 8 on the same records, and those numbers are optimistic for the rules. The model fails reviews · payment stuck
+(precision 89%, 28 positives) and reviews · missing cashback (14 positives, too few). Per the proposal, TF-IDF
+tuning stops; the next candidate is GigaChat, which needs API access. The released app keeps rules v1.1. The
+reserved final sample (`evaluation/data/splits_final.json`) stays unscored, and its manifest shows the pack
+cannot give two chat cells 20 positives: that needs a new export.
+
 ## Versions and stand-ins
 
 | What | Version |
 |---|---|
 | App | 1.1.0 |
 | Rules ("the model") | `nimbus/taxonomy.json` **v1.1.0** with `classify.py`, `ingest.py` and `real_words.txt`: code+rules SHA-256 prefix **`0dfc7ee9484cfdb7`** (in each run record). History: v1.0.0, `aaf1e5ae73c9647f` |
-| Codebook | `evaluation/codebook.md` **v1.1** (changes listed at its end); v1.0 kept as `codebook_v1.0.md` |
+| Codebook | `evaluation/codebook.md` **v1.2** (boundaries proposed by the second audit, awaiting team ratification; used for the TF-IDF development labels); `codebook_v1.1.md` labeled the fresh test v2; `codebook_v1.0.md` labeled test v1 |
+| TF-IDF candidate | `nimbus/models/tfidf.json` model 1.0.0 (word 1–2 + char_wb 3–5, four logistic regressions); not released |
 | Data | Nimbus data pack v1, `materials/case-06-nimbus-data.zip`, SHA-256 `c1ae5e5c6b57…` (full value in `evaluation/data/splits.json`) |
 | Splits | fresh test: seed `nimbus-split-v2`, `evaluation/data/splits_v2.json`; v1 test and pilot sample: seed `nimbus-split-v1`, `splits.json` |
 | Evaluation runs | one immutable JSON per scoring in `evaluation/results/runs/`, with its own code, rules, codebook, label, split and pack hashes, Python version and time; locks in `results/locks/` |
@@ -194,6 +210,8 @@ nimbus/
   real_words.txt            dictionary that stops typo repair from changing real words (built from dev data)
   digest.py                 weekly sample, shares, intervals, snapshot freeze, publication checks, audit draw
   web.py, charts.py, static/  local web interface and inline SVG charts
+  tfidf.py, models/         TF-IDF candidate: stdlib inference and its exported artifact
+  classifiers.py            picks the classifier (rules, or the tfidf candidate)
   build.py                  staged rebuild that keeps frozen editions, corrections and decisions
   db.py, config.py
 evaluation/
@@ -205,6 +223,11 @@ evaluation/
   compare_candidates.py     rules v1.0 / v1.1 / TF-IDF / hybrid on grouped development folds
   known_failures.py         groups every error by cause (fresh test, then v1 history)
   bench.py, scorecard.py    operating measurements; acceptance scorecard
+  templates.py              template groups (exact and close variants) for grouped splits
+  reserve_final.py          reserved the untouched final sample with its sampling plan
+  dev_labels.py             development labels reconciled to codebook v1.2, plus the enriched set
+  train_tfidf.py            TF-IDF comparison on grouped folds; artifact and parity fixture export
+  candidate_run.py          candidate vs rules on all weeks: shares, changed records, audit load
   results/                  results.md/json, runs/, locks/, errors_*.csv, known_failures.md, candidates.md,
                             ops_measurements.md, scorecard.md, scoring_log.md
 tests/                      rule regression tests, import/digest/web integration tests, integrity and
@@ -213,6 +236,7 @@ materials/                  the case, brief, report, pitch, architecture board, 
 IMPLEMENTATION_PLAN.md      the plan this prototype follows
 PROTOTYPE_AUDIT.md          the acceptance audit of the first prototype; AUDIT_RESPONSE.md maps each finding
                             to its change and its check
+TFIDF_CLASSIFIER_PROPOSAL.md  the second audit's proposal; TFIDF_RESPONSE.md maps each step to its output
 ```
 
 **Where this build departs from the plan:**

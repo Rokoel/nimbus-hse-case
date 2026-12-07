@@ -46,11 +46,16 @@ def classify_all(conn, classifier: Classifier) -> None:
         res = classifier.classify(r["text"])
         statuses.append((r["record_id"], res.status, ",".join(res.near_miss) or None))
         for e in res.evidence:
-            assigns.append((r["record_id"], e.topic, e.rule_id, e.start, e.end, e.matched, classifier.version))
+            feats = getattr(e, "features", None)
+            assigns.append((r["record_id"], e.topic, e.rule_id, e.start, e.end, e.matched, classifier.version,
+                            getattr(e, "score", None), getattr(e, "threshold", None), getattr(e, "model", None),
+                            json.dumps(feats) if feats else None))
     with conn:
         conn.execute("DELETE FROM assignment")
         conn.execute("DELETE FROM record_status")
-        conn.executemany("INSERT INTO assignment VALUES(?,?,?,?,?,?,?)", assigns)
+        conn.executemany("INSERT INTO assignment(record_id, topic, rule_id, span_start, span_end, matched, "
+                         "taxonomy_version, score, threshold, model, features) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                         assigns)
         conn.executemany("INSERT INTO record_status VALUES(?,?,?)", statuses)
     db.set_meta(conn, "taxonomy_version", classifier.version)
 
@@ -171,14 +176,16 @@ def build_snapshot(conn, week: str, classifier: Classifier, *, simulate_late_fee
                 conn, "SELECT record_id, status, near_miss FROM record_status WHERE record_id IN ({ids})", ids)}
             final = {}
             for a in _rows_in(conn, "SELECT * FROM assignment WHERE record_id IN ({ids})", ids):
-                final[(a["record_id"], a["topic"])] = ("rule", a["rule_id"], a["span_start"], a["span_end"],
-                                                       a["matched"], a["taxonomy_version"])
+                final[(a["record_id"], a["topic"])] = ("model" if a["model"] else "rule", a["rule_id"],
+                                                       a["span_start"], a["span_end"], a["matched"],
+                                                       a["taxonomy_version"], a["score"], a["threshold"],
+                                                       a["model"], a["features"])
             idset = set(ids)
             for (rid, topic), action in corr.items():
                 if rid not in idset:
                     continue
                 if action == "add":
-                    final.setdefault((rid, topic), ("analyst", None, None, None, None, None))
+                    final.setdefault((rid, topic), ("analyst",) + (None,) * 9)
                 else:
                     final.pop((rid, topic), None)
             with_topic = {rid for (rid, _t) in final}
@@ -189,7 +196,9 @@ def build_snapshot(conn, week: str, classifier: Classifier, *, simulate_late_fee
             conn.executemany("INSERT INTO snapshot_member VALUES(?,?,?,?,?,?,?)", [
                 (sid, rid, src, st.get(rid, (None, None))[0], st.get(rid, (None, None))[1], final_status[rid],
                  json.dumps({f: recs[rid][f] for f in RECORD_FIELDS})) for rid in ids])
-            conn.executemany("INSERT INTO snapshot_assignment VALUES(?,?,?,?,?,?,?,?,?)",
+            conn.executemany("INSERT INTO snapshot_assignment(snapshot_id, record_id, topic, origin, rule_id, "
+                             "span_start, span_end, matched, taxonomy_version, score, threshold, model, features) "
+                             "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                              [(sid, rid, topic) + v for (rid, topic), v in final.items()])
             denom = len(ids)
             weight = (eligible[src] / denom) if denom else 0

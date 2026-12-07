@@ -10,8 +10,7 @@ import urllib.parse
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import charts, config, db, digest
-from .classify import Classifier
+from . import charts, classifiers, config, db, digest
 
 STATIC = config.ROOT / "nimbus" / "static"
 RESULTS = config.ROOT / "evaluation" / "results"
@@ -30,10 +29,22 @@ def pct(n, d, digits=1) -> str:
     return f"{n / d * 100:.{digits}f}%" if d else "-"
 
 
+
+def model_why(r) -> str:
+    """How a model assignment is explained: score, threshold and the features that weighed most.
+    These are model features, not matched rules."""
+    feats = json.loads(r["features"]) if r["features"] else []
+    shown = " · ".join((f'“{e(f["feature"])}”' if f["kind"] == "word" else
+                        f'<span class="mono">‹{e(f["feature"].strip())}›</span>') for f in feats)
+    return (f'model {e(r["model"])}: score {r["score"]:.2f} ≥ threshold {r["threshold"]:.2f} '
+            f'<span class="muted">(a decision score, not a probability)</span>'
+            + (f'<div class="muted small">Model features that weighed most (word or ‹character› n-grams, not '
+               f'rules): {shown}</div>' if shown else ""))
+
 class App:
-    def __init__(self, db_path=config.DB_PATH):
-        self.db_path = db_path
-        self.classifier = Classifier()
+    def __init__(self, db_path=None):
+        self.db_path = db_path or config.DB_PATH      # read at start-up: run.py may choose a candidate database
+        self.classifier = classifiers.load()
         self.topics = {t["id"]: t for t in self.classifier.taxonomy["topics"]}
 
     def conn(self):
@@ -287,12 +298,14 @@ class App:
         k = digest.counts(c, snap["snapshot_id"]).get((source, tid))
         rows = []
         for x in c.execute(
-                "SELECT sm.record_json, sa.origin, sa.rule_id AS s_rule, sa.span_start, sa.span_end FROM "
+                "SELECT sm.record_json, sa.origin, sa.rule_id AS s_rule, sa.span_start, sa.span_end, sa.score, "
+                "sa.threshold, sa.model, sa.features FROM "
                 "snapshot_assignment sa JOIN snapshot_member sm ON sm.snapshot_id=sa.snapshot_id AND "
                 "sm.record_id=sa.record_id WHERE sa.snapshot_id=? AND sm.source=? AND sa.topic=?",
                 (snap["snapshot_id"], source, tid)):
             r = json.loads(x["record_json"]) if x["record_json"] else {}
-            r.update(origin=x["origin"], s_rule=x["s_rule"], span_start=x["span_start"], span_end=x["span_end"])
+            r.update(origin=x["origin"], s_rule=x["s_rule"], span_start=x["span_start"], span_end=x["span_end"],
+                     score=x["score"], threshold=x["threshold"], model=x["model"], features=x["features"])
             rows.append(r)
         rows.sort(key=lambda r: r.get("ts") or "")
         unresolved = c.execute("SELECT COUNT(*) FROM snapshot_member WHERE snapshot_id=? AND source=? AND "
@@ -311,8 +324,8 @@ class App:
                     [r["channel"] or "", f'Support tag: {r["category_l1"] or "none"} / {r["category_l2"] or "none"}'])
             ver = (f'v{r["app_version"]} → {r["release_id"]}' if r["release_id"] else
                    (f'v{r["app_version"]} (not in calendar)' if r["app_version"] else r["version_status"]))
-            why = (f'rule {e(r["s_rule"])}: {e(notes.get(r["s_rule"], ""))}' if r["origin"] == "rule"
-                   else "added by an analyst correction")
+            why = (f'rule {e(r["s_rule"])}: {e(notes.get(r["s_rule"], ""))}' if r["origin"] == "rule" else
+                   model_why(r) if r["origin"] == "model" else "added by an analyst correction")
             quotes.append(f'<li class="quote"><div class="qmeta"><a href="/record/{e(r["record_id"])}">'
                           f'{e(r["record_id"])}</a> · {e((r.get("ts") or "")[:16])} · '
                           f'{" · ".join(e(m) for m in meta if m)} · {e(ver)}</div><blockquote>{shown}</blockquote>'
@@ -397,7 +410,8 @@ class App:
         st = c.execute("SELECT * FROM record_status WHERE record_id=?", (rid,)).fetchone()
         ev = c.execute("SELECT * FROM assignment WHERE record_id=?", (rid,)).fetchall()
         txt = r["text"]
-        marks = sorted(((a["span_start"], a["span_end"]) for a in ev), key=lambda x: x[0])
+        marks = sorted(((a["span_start"], a["span_end"]) for a in ev if a["span_start"] is not None),
+                       key=lambda x: x[0])
         shown, pos = "", 0
         for s, en in marks:
             if s < pos:
@@ -406,9 +420,10 @@ class App:
             pos = en
         shown += e(txt[pos:]) if txt else '<span class="muted">(no text: a rating without a comment)</span>'
         rules = {rule["id"]: rule.get("note", "") for t in self.topics.values() for rule in t["rules"]}
-        ev_html = "".join(f'<li><b>{e(self.topic_label(a["topic"]))}</b> · rule {e(a["rule_id"])} '
-                          f'<span class="muted">({e(rules.get(a["rule_id"], ""))})</span> · matched “{e(a["matched"])}”'
-                          f' at {a["span_start"]}–{a["span_end"]} · taxonomy {e(a["taxonomy_version"])}</li>'
+        ev_html = "".join((f'<li><b>{e(self.topic_label(a["topic"]))}</b> · {model_why(a)}</li>' if a["model"] else
+                           f'<li><b>{e(self.topic_label(a["topic"]))}</b> · rule {e(a["rule_id"])} '
+                           f'<span class="muted">({e(rules.get(a["rule_id"], ""))})</span> · matched “{e(a["matched"])}”'
+                           f' at {a["span_start"]}–{a["span_end"]} · taxonomy {e(a["taxonomy_version"])}</li>')
                           for a in ev) or f'<li>No topic assigned · status: <b>{e(STATUS_LABEL.get(st["status"], st["status"]))}</b></li>'
         if st and st["near_miss"]:
             ev_html += (f'<li>Partial evidence, not counted: '
@@ -450,7 +465,7 @@ class App:
         snap = digest.latest_edition(c, week, published_only=True) or digest.latest_edition(c, week)
         items = c.execute("SELECT ai.stratum, sm.source, sm.record_id, sm.status, sm.near_miss, sm.record_json, "
                           "(SELECT GROUP_CONCAT(topic) FROM snapshot_assignment sa WHERE sa.snapshot_id=sm.snapshot_id "
-                          "AND sa.record_id=sm.record_id AND sa.origin='rule') AS topics FROM audit_item ai JOIN "
+                          "AND sa.record_id=sm.record_id AND sa.origin IN ('rule','model')) AS topics FROM audit_item ai JOIN "
                           "snapshot_member sm ON sm.snapshot_id=ai.snapshot_id AND sm.record_id=ai.record_id WHERE "
                           "ai.snapshot_id=? ORDER BY ai.stratum, sm.source", (snap["snapshot_id"],)).fetchall()
         unresolved = c.execute("SELECT COUNT(*) FROM snapshot_member WHERE snapshot_id=? AND COALESCE(near_miss,'')!=''",

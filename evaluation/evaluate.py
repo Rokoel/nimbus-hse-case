@@ -41,7 +41,7 @@ MODEL_FILES = ["nimbus/ingest.py", "nimbus/classify.py", "nimbus/taxonomy.json",
 
 SETS = {
     "test_v2": {"title": "Fresh test set v2", "split": "splits_v2.json", "ids": "test_ids",
-                "labels": "test_v2_labels.csv", "codebook": "codebook.md", "locked": True,
+                "labels": "test_v2_labels.csv", "codebook": "codebook_v1.1.md", "locked": True,
                 "role": "400 reviews + 400 chats never read during development, drawn from the held-out pilot "
                         "period; two independent blind stand-in readers per item, disagreements adjudicated by a "
                         "third. Scored once for the locked rules."},

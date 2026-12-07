@@ -1,0 +1,65 @@
+record_id,source,topic,gold,rules_v1.1,tfidf_word+char,score,text
+ch341379d,chat,cashback_rules,1,wrong,right,0.5929,"Hey. The transfer of $58.15 from 16 July is still processing. And another thing: my cashback for June is $4.84, it is usually around $21.40. Is this a mistake?"
+ch342439f,chat,payment_stuck,1,wrong,right,0.9932,good evening a payment was returned after a week why? wasted 19 minutes on this please check :(
+ch3f08a95,chat,cashback_rules,1,wrong,right,0.5254,"URGENT. The cashback for my pharmacies purchases was not credited, only $2.94 came. Nobody warned us. What should I do?"
+ch45b53fb,chat,payment_stuck,1,wrong,right,0.9987,"hello, i need help. a payment was returned after a week, why? reference pm-427572. it went through in the end, afer 12 nervous minutes. thanks in advance. reference pm-427572, 9 july."
+ch4658492,chat,payment_stuck,1,wrong,right,0.9947,"Hello, I need help. payment was returned after week, why? And another thing: when is pending cashback paid out? $24 of my money is gone. When will it be fixed?"
+ch49a534b,chat,payment_stuck,1,wrong,right,0.9996,"URGENT. A payment was returned after a week, why?"
+ch4d02f61,chat,home_navigation,0,right,wrong,0.273,"Hi, the app does not open after the update, white screen. Tried to pay Pedalo bike rental three times today and gave up. There is a workaround, but it takes three times as long."
+ch749fea7,chat,payment_stuck,1,wrong,right,0.9983,urgent a payment was returned after a week why? please check
+ch84c8312,chat,cashback_rules,1,wrong,right,0.8505,"Hello, cashback for my fuel purchases was not credited, only $6 came. Where can I see new cashback rules? Nobody told me about $10 cap. Also, I uploaded my ID 10 times already. Nobody warned us. Thanks in advance. reference is PM-826954."
+ch88c8c89,chat,cashback_missing,1,right,wrong,0.29,"Hi team, when is pending cashback paid out? That is $135.33 less than I was promised! Do I need to go to the office for this? Waiting for your reply!"
+ch8fbcfc3,chat,payment_stuck,1,wrong,right,0.9995,"Good morning. A payment was returned after a week, why?"
+ch97f9fae,chat,payment_stuck,1,wrong,right,0.7483,"So, hello, I need help. I did not get cashback for a purchase of $34 in groceries. Besides, A payment was returned after a week, why? Not the end of the world, but not what was promised. You can do better."
+ch9fea874,chat,payment_stuck,1,right,wrong,0.732,"Good morning, brightside Insurance says they did not receive my payment of $41.87 made on 24 July. Also, my transfer of $223 to a bank account has not arrived after 13 days. Could not pay at all, gave up. What should I do?"
+cha4be3ce,chat,payment_stuck,0,right,wrong,0.4755,Where can I download a receipt for my payment of $13.19?
+chb587d77,chat,cashback_rules,0,right,wrong,0.553,"good morning. why did i get no cashback for pharmacies this month? the cashback for my pharmacies purchases was not credited, only $4.92 came. paying used to take ten seconds. thanks in advance. i use orchard 14. 😡"
+chbced2f8,chat,cashback_missing,0,right,wrong,0.6271,When is pending cashback paid out?
+chce95047,chat,cashback_rules,1,right,wrong,0.0483,"hello, is it true that groceries is no longer in the programme? all i need is to make one payment. user since 2022. i am seriously thinking of closing the account. when will it be fixed? i use galaxia s9."
+chd1c8856,chat,payment_stuck,1,right,wrong,0.3611,Good evening. The spinner kept spinning after I confirmed $78.55 to AquaNet Water and now the balance is lower but there is no receipt.
+che08bb89,chat,cashback_rules,1,right,wrong,0.07,"GOOD MORNING, IS IT TRUE THAT FUEL IS NO LONGER IN THE PROGRAMME? CUSTOMER SINCE 2022. IT IS A FEW DOLLARS A MONTH, BUT IT IS MY MONEY. I AM TIRED OF WRITING TO YOU. WHEN WILL IT BE FIXED? :("
+che526a8d,chat,cashback_rules,1,wrong,right,0.9889,"Hey. My cashback for July is $3.87, it is usually around $25. Is this a mistake? The cashback for my pharmacies purchases was not credited, only $3.87 came. All I need is to make one payment."
+chf1cdfdb,chat,cashback_rules,1,wrong,right,0.6772,"Hello, I need help. Why did I get no cashback for fuel this month? Nobody warned us. What should I do?"
+chf3abc7a,chat,cashback_missing,0,wrong,right,0.3876,"Hi, when is pending cashback paid out? Not the end of the world, but not what was promised. Please check."
+chff39f54,chat,home_navigation,0,right,wrong,0.1629,"Honestly, hey. The app does not open after the update, white screen. There is a workaround, but it takes three times as long. When will it be fixed?"
+rv071360c,review,home_navigation,1,right,wrong,0.151,Why move everything that worked for years? Could not finish what I came for! Absolutely unacceptable!!!
+rv0994717,review,home_navigation,1,right,wrong,0.1067,"Roaming pack bought in app not activate. Also, I can not find where to top up in new layout. It is several dollars month, but it is my money. Not recommended."
+rv0a260b8,review,payment_stuck,1,wrong,right,0.972,support solved my problem in five minutes but biller not found payment returned after a week user since 2023 i pay my landline and my plan here
+rv0d294f8,review,home_navigation,0,right,wrong,0.1793,Let me hide banners from the home screen.
+rv0f88298,review,home_navigation,0,right,wrong,0.1715,"Too many pushes about offers. Irritating, but I can live with it. Absolutely unacceptable!!! Customer since 2020. 14 July, around 12:50!!!!!!"
+rv105f3d4,review,cashback_rules,0,right,wrong,0.2848,BUGGY AGAIN. NOT WHAT IT WAS A YEAR AGO. ONE STAR UNTIL IT IS FIXED. CUSTOMER SINCE 2023. :(
+rv1130feb,review,home_navigation,0,right,wrong,0.8107,Pinned shortcuts on the new home are great.
+rv1eddda9,review,cashback_rules,1,right,wrong,0.2082,"update: less cashback and more bugs. parking session did not start, got a fine. wasted 19 minutes on this. will change the rating when it works."
+rv20c0be0,review,payment_stuck,1,wrong,right,0.976,"Honest review. It asks me to log in again and again. Also, biller not found, payment returned after a week."
+rv26ccb6f,review,home_navigation,1,right,wrong,0.185,Used to love this app. Everything I use is now hidden three taps deep.
+rv2a43cef,review,payment_stuck,1,wrong,right,0.9967,"NOT HAPPY. FUEL PAYMENT FAILED AT THE PUMP. IT WENT THROUGH IN THE END, AFTER 9 NERVOUS MINUTES. DELETING THIS GARBAGE. SINCE 10 AUGUST."
+rv2d4c325,review,cashback_missing,1,right,wrong,0.2674,"pinned shortcuts on the new home are great. just one problem: feel cheated, the partner offer cashback of $122 never came. my whole family uses it. search finds my billers at once."
+rv3c8bef2,review,payment_stuck,1,right,wrong,0.3623,"Payment to AquaNet Water stuck for 5 days. Also, Support replies with templates that don't fit my question."
+rv47a4cee,review,home_navigation,1,right,wrong,0.2108,Two stars. Five stars for hide and seek. Found the pay button on day three. Fix it. User since 2021.
+rv65d922c,review,payment_stuck,1,wrong,right,0.9916,biller not found payment returned atfer a week it was $51 to voltera energy not recommended user sicne 2024
+rv66e93c4,review,cashback_rules,1,right,wrong,0.1081,"So, first you cut the cashback, now this. It asks me to log in again and again. Login loop: I enter the PIN, back to the login screen. Locked out of my own money for 5 days."
+rv82bcd14,review,cashback_rules,1,wrong,right,0.3721,"Well, paying used to take ten seconds, and the cashback is a joke now."
+rv8b7c706,review,cashback_rules,1,right,wrong,0.0378,Less cashback and more bugs. Charged twice for my Flex 15 plan renewal. Left without paying. I used to recommend this app. :(
+rv8f5926d,review,cashback_rules,1,right,wrong,0.1609,attention developers three agents three different answers and another thing: got $2.40 cashbback instead of the usual $18 it is a few dollars a month but it is my money happened on 28 july
+rv924e09c,review,home_navigation,1,right,wrong,0.3249,Okay so five stars for hide and seek. Found the pay button on day three.
+rv93c00f7,review,cashback_rules,0,right,wrong,0.5144,Nimbus Plus pays for my coffee. Mostly cashback for me.
+rva0d60a2,review,cashback_rules,1,right,wrong,0.0728,"Lower caps, fewer categories, same fees. On top of that, Support answered the next day."
+rvaa36ac1,review,payment_stuck,0,right,wrong,0.669,"plan rennewed twice, support says wait. $45 of my money is held. will change the rating when it works. app version 5.27.0."
+rvadd65b2,review,cashback_rules,1,right,wrong,0.0376,Nimbus Plus. Plus for whom? Fix it. With Nimbus since 2023.
+rvae78891,review,cashback_rules,1,right,wrong,0.1716,nimbus plus is a joke. all i need is to make one payment. i am seriously thinking of closing the account. one star until it is fixed. my phone is galxia a7.
+rvaf95b73,review,cashback_rules,1,right,wrong,0.3341,"Attention developers. Thanks for the generous $4 cashback, I'll try not to spend it all at once."
+rvb8ffcb2,review,cashback_rules,1,wrong,right,0.3847,They changed the categories in the small print.
+rvb923dbc,review,payment_stuck,1,right,wrong,0.1327,"So, notification says open the app, the app shows nothing. On top of that, payment is lost, $23.04 taken. There is a workaround, but it takes three times as long. Uninstalling."
+rvb923dbc,review,home_navigation,0,right,wrong,0.2099,"So, notification says open the app, the app shows nothing. On top of that, payment is lost, $23.04 taken. There is a workaround, but it takes three times as long. Uninstalling."
+rvbb65b53,review,payment_stuck,1,wrong,right,0.991,"WONDERFUL. TRULY A MASTERPIECE OF AN UPDATE. BILLER NOT FOUND, PAYMENT RETURNED AFTER A WEEK. UNINSTALLING. NOTICED IT ON 1 AUGUST."
+rvbc8581d,review,cashback_rules,1,right,wrong,0.1594,"you changed the rules quietly. feels like a trap. customer since 2025. not the end of the world, but not what was promised. app version 5.30.0."
+rvcb65ff8,review,home_navigation,1,right,wrong,0.2012,five stars for hide and seek found the pay button on day three happened on 30 august
+rvcd14db2,review,home_navigation,0,right,wrong,0.7323,The new home screen looks modern. With Nimbus since 2024.
+rvd25ab98,review,cashback_missing,1,right,wrong,0.0578,"Support replies with templates that don't fit my question. Besides, cashback pending forever. Will change rating when it works. App version 5.29.0."
+rvd7bebb5,review,payment_stuck,0,right,wrong,0.8276,"Transfer to a bank account takes 7 days. Reference PM-344680. It went through in the end, after 11 nervous minutes. Moving to Zephyr."
+rvdabefd4,review,cashback_missing,0,right,wrong,0.4416,"I joined this app for the cashback, now it is pennies. And another thing: inbox is full of things I can't delete. That is $5 less than I was promised."
+rvdbebfc9,review,home_navigation,1,right,wrong,0.1292,"Great update, now paying a bill is a treasure hunt. Moving to Zephyr."
+rve071fee,review,home_navigation,1,wrong,right,0.8898,"Search forgets what I looked for yesterday! There is a workaround, but it takes three times as long! Happened on 28 February! 🤬"
+rve854881,review,payment_stuck,0,right,wrong,0.8684,"Two stars. Parking map is outdated. It went through in the end, after 11 nervous minutes."
+rvea1dc3c,review,cashback_missing,0,right,wrong,0.438,"Well, add cashback for fuel."
+rvfdbfd05,review,cashback_rules,1,wrong,right,0.7004,"Really? Can't pay again, and the cashback is a joke now."

@@ -1,4 +1,4 @@
-# Nimbus labeling codebook v1.1
+# Nimbus labeling codebook v1.2
 
 This codebook defines the reference labels for the evaluation sets. v1.1 settles the boundary cases
 found after scoring v1.0 (listed under *Changes from v1.0* at the end); the definitions are otherwise unchanged.
@@ -59,9 +59,14 @@ Also included (v1.1):
 * freezing a card (the card-freeze feature) → not a stuck payment;
 * a payment *rejected* or *failed* with no hang, no pending state and no money taken or held, wrong biller,
   fees → `other_issue`;
+* an ordinary refund or return with no delay stated ("I returned the order and got a refund") → `other_issue`;
 * "It went through in the end, after N nervous minutes" **on its own**, with no payment named: it does not say
   what was waiting;
 * "Payments are broken (as usual)" with no detail → `vague`.
+
+Also included (v1.2): a payment that came back only after days or weeks, because the text identifies the
+payment's money as held up in the meantime ("A payment was returned after a week, why?", "Biller not found,
+payment returned after a week").
 
 **Positive:** "Payment stuck as pending over the weekend." · "My bill payment hangs in processing." ·
 "Payment to Lumen Internet pending for 6 days." · "Got error P-504 after the payment hung." ·
@@ -90,6 +95,10 @@ bill is a treasure hunt").
   things keep breaking", "You were busy redrawing the home screen and broke this") → label the other fault;
 * search *quality* (search cannot find a biller by name, a biller on page 3 of results) → `other_issue`;
 * customisation wishes and how-to questions ("Let me remove banners", "How do I pin a service?") → `no_issue`;
+* a generic question about how or where to download a receipt or statement ("Where can I download a receipt for
+  my payment of $13?") is a how-to request → `no_issue` (v1.2). It counts only when the text says the receipt
+  feature went missing or became hard to reach on the redesigned Home or menu ("Since the new home screen I
+  can't find where receipts went");
 * "Where is my plastic card?" (a physical card delivery) → `other_issue`;
 * "I found a way around it, but it takes twice as long" **on its own**;
 * praise ("Clean and simple main screen", "Everything is easy to find");
@@ -105,8 +114,10 @@ bill is a treasure hunt").
 
 **Include:** cashback the customer expected for a purchase, partner offer or campaign was not credited, is
 late, stays pending "forever", or did not double during a double-cashback promotion. A question about pending
-cashback counts when the same text complains that it has not arrived or is short (v1.1: "When is pending cashback
-paid out? That is $135 less than I was promised!").
+cashback counts only when the same text gives **explicit evidence of a shortfall or a delay** (v1.2): an amount
+less than promised, "still not paid after 3 weeks", "pending for a month" ("When is pending cashback paid out?
+That is $135 less than I was promised!"). Frustration alone is not that evidence: "When is pending cashback paid
+out? I am thinking of closing my account" and "... it is a few dollars, but it is my money" → `no_issue`.
 
 **Exclude:** referral, invite or welcome bonuses (Growth) → `other_issue`; questions about when pending
 cashback is paid, with no complaint → `no_issue`; cashback that is *lower because of the rules* → topic 4.
@@ -115,6 +126,7 @@ cashback is paid, with no complaint → `no_issue`; cashback that is *lower beca
 "Bought through a partner offer, no cashback." · "Feel cheated, the partner offer cashback of $22 never came." ·
 "Double cashback weeks, and my cashback did not double." · "Cashback for groceries never arrived."
 **Negative:** "Referral bonus promised, never paid." · "When is pending cashback paid out?" ·
+"When is pending cashback paid out? I am seriously thinking of closing the account." ·
 "Cashback actually arrives, $12 last month."
 
 ## Topic 4 · `cashback_rules` (owner: Loyalty; rules set by Finance)
@@ -142,10 +154,27 @@ The fresh test set (v2) is labeled **twice, independently**: two readers who see
 texts, not the rules, the predictions or each other's labels. Where they disagree, a third reader settles the
 item from the codebook and states the deciding rule. All three judgments are kept in
 `evaluation/data/labels/`. The v1 sets had one reader per item; that is why they are reported as provisional.
+From v1.2, development items labeled under an older version are **reconciled**: a new blind reading under
+v1.2 is compared with the earlier label, and a third reader settles every difference. Earlier labels, readers
+and reasons stay in the repository.
 If the codebook is silent on a case, the case is logged in `evaluation/results/known_failures.md` and the
 codebook is versioned up; labels are never changed to fit a prediction.
 
-## Changes from v1.0
+## Changes from v1.1 (v1.2)
+
+Proposed in `TFIDF_CLASSIFIER_PROPOSAL.md` (second audit) for the team to ratify, adopted here so that training
+labels can be reconciled; ratification is pending.
+
+* `cashback_missing`: a pending-cashback timing question needs explicit evidence of a shortfall or delay;
+  general frustration is not enough.
+* `payment_stuck`: a payment returned after days or weeks counts when the text identifies the payment's money
+  as delayed; an ordinary refund does not.
+* `home_navigation`: a generic receipt-download question is a how-to request (`no_issue`); a receipt feature that
+  went missing on the redesigned Home can be navigation trouble.
+* Reconciliation: development items labeled under v1.0 or v1.1 are re-read under v1.2 before they are used for
+  training; earlier labels and reasons are kept.
+
+## Changes from v1.0 (v1.1)
 
 * `payment_stuck`: confirmation requests, payee non-receipt or slow arrival, money held after a failed payment,
   and a named payment that "went through in the end" are included. These were the disputed cases in v1.

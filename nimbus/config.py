@@ -2,12 +2,18 @@
 from __future__ import annotations
 
 import datetime as dt
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PACK_ZIP = ROOT / "materials" / "case-06-nimbus-data.zip"
 PACK_PREFIX = "case-06-nimbus-data/"
 TAXONOMY = Path(__file__).resolve().parent / "taxonomy.json"
+# Which classifier feeds the digest. "rules" (taxonomy.json) is the released one; "tfidf" is the candidate from
+# TFIDF_CLASSIFIER_PROPOSAL.md, selected with `python run.py --classifier tfidf` or NIMBUS_CLASSIFIER=tfidf
+# (nimbus/classifiers.py).
+CLASSIFIER = os.environ.get("NIMBUS_CLASSIFIER", "rules")
+TFIDF_ARTIFACT = Path(__file__).resolve().parent / "models" / "tfidf.json"
 VAR_DIR = ROOT / "var"                      # generated, not committed
 DB_PATH = VAR_DIR / "nimbus.sqlite3"
 

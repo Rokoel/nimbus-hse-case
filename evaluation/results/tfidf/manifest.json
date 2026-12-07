@@ -1,0 +1,3499 @@
+{
+ "created": "2026-12-07T23:32:59",
+ "labels": {
+  "file": "dev_v1.2_labels.csv",
+  "sha256_16": "11029841ccc39d5f"
+ },
+ "codebook": {
+  "file": "codebook.md",
+  "sha256_16": "d11b75ffebbe3bc3"
+ },
+ "folds": {
+  "outer": 5,
+  "inner": 3,
+  "rule": "sha256('outer|' + template_group) % 5",
+  "assignment_sha256_16": "6cb05a702af9b988"
+ },
+ "dependencies": {
+  "python": "3.12.5",
+  "scikit-learn": "1.8.0",
+  "numpy": "1.26.4",
+  "scipy": "1.16.0"
+ },
+ "arms": {
+  "word": {
+   "vectorizers": [
+    [
+     "word",
+     [
+      1,
+      2
+     ]
+    ]
+   ],
+   "numnorm": false
+  },
+  "char": {
+   "vectorizers": [
+    [
+     "char_wb",
+     [
+      3,
+      5
+     ]
+    ]
+   ],
+   "numnorm": false
+  },
+  "word+char": {
+   "vectorizers": [
+    [
+     "word",
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     "char_wb",
+     [
+      3,
+      5
+     ]
+    ]
+   ],
+   "numnorm": false
+  },
+  "word+char+numtok": {
+   "vectorizers": [
+    [
+     "word",
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     "char_wb",
+     [
+      3,
+      5
+     ]
+    ]
+   ],
+   "numnorm": true
+  }
+ },
+ "grid": [
+  [
+   0.25,
+   "none"
+  ],
+  [
+   0.25,
+   "balanced"
+  ],
+  [
+   1.0,
+   "none"
+  ],
+  [
+   1.0,
+   "balanced"
+  ],
+  [
+   4.0,
+   "none"
+  ],
+  [
+   4.0,
+   "balanced"
+  ],
+  [
+   16.0,
+   "none"
+  ],
+  [
+   16.0,
+   "balanced"
+  ]
+ ],
+ "precision_target": 0.9,
+ "source_specific_threshold_min_groups": 20,
+ "band_factor_in_comparison": 0.5,
+ "items": {
+  "total": 2587,
+  "representative": 2000,
+  "enriched": 587,
+  "empty_texts": 73,
+  "template_groups": 1336
+ },
+ "positive_groups_per_fold": [
+  {
+   "fold": 0,
+   "records": 539,
+   "review/payment_stuck": [
+    4,
+    18
+   ],
+   "review/home_navigation": [
+    12,
+    18
+   ],
+   "review/cashback_missing": [
+    1,
+    18
+   ],
+   "review/cashback_rules": [
+    13,
+    17
+   ],
+   "chat/payment_stuck": [
+    9,
+    14
+   ],
+   "chat/home_navigation": [
+    4,
+    5
+   ],
+   "chat/cashback_missing": [
+    3,
+    5
+   ],
+   "chat/cashback_rules": [
+    0,
+    1
+   ]
+  },
+  {
+   "fold": 1,
+   "records": 455,
+   "review/payment_stuck": [
+    8,
+    16
+   ],
+   "review/home_navigation": [
+    11,
+    14
+   ],
+   "review/cashback_missing": [
+    1,
+    6
+   ],
+   "review/cashback_rules": [
+    8,
+    14
+   ],
+   "chat/payment_stuck": [
+    8,
+    12
+   ],
+   "chat/home_navigation": [
+    2,
+    3
+   ],
+   "chat/cashback_missing": [
+    10,
+    15
+   ],
+   "chat/cashback_rules": [
+    3,
+    4
+   ]
+  },
+  {
+   "fold": 2,
+   "records": 588,
+   "review/payment_stuck": [
+    7,
+    18
+   ],
+   "review/home_navigation": [
+    7,
+    13
+   ],
+   "review/cashback_missing": [
+    1,
+    10
+   ],
+   "review/cashback_rules": [
+    4,
+    6
+   ],
+   "chat/payment_stuck": [
+    11,
+    20
+   ],
+   "chat/home_navigation": [
+    3,
+    3
+   ],
+   "chat/cashback_missing": [
+    7,
+    20
+   ],
+   "chat/cashback_rules": [
+    1,
+    6
+   ]
+  },
+  {
+   "fold": 3,
+   "records": 553,
+   "review/payment_stuck": [
+    5,
+    17
+   ],
+   "review/home_navigation": [
+    6,
+    9
+   ],
+   "review/cashback_missing": [
+    2,
+    13
+   ],
+   "review/cashback_rules": [
+    16,
+    21
+   ],
+   "chat/payment_stuck": [
+    7,
+    10
+   ],
+   "chat/home_navigation": [
+    6,
+    6
+   ],
+   "chat/cashback_missing": [
+    8,
+    15
+   ],
+   "chat/cashback_rules": [
+    5,
+    8
+   ]
+  },
+  {
+   "fold": 4,
+   "records": 452,
+   "review/payment_stuck": [
+    4,
+    13
+   ],
+   "review/home_navigation": [
+    12,
+    20
+   ],
+   "review/cashback_missing": [
+    7,
+    21
+   ],
+   "review/cashback_rules": [
+    12,
+    17
+   ],
+   "chat/payment_stuck": [
+    10,
+    17
+   ],
+   "chat/home_navigation": [
+    2,
+    3
+   ],
+   "chat/cashback_missing": [
+    6,
+    14
+   ],
+   "chat/cashback_rules": [
+    8,
+    9
+   ]
+  }
+ ],
+ "results": {
+  "rules v1.1": {
+   "representative": {
+    "review/payment_stuck": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 28,
+     "tp": 22,
+     "fp": 0,
+     "fn": 6,
+     "fn_unresolved": 1,
+     "unresolved": 3,
+     "precision": 1.0,
+     "recall": 0.7857142857142857,
+     "precision_ci": [
+      0.8513,
+      1.0
+     ],
+     "recall_ci": [
+      0.6046,
+      0.8979
+     ],
+     "verdict": "fail"
+    },
+    "review/home_navigation": {
+     "records": 1000,
+     "positives": 60,
+     "positive_groups": 48,
+     "tp": 57,
+     "fp": 0,
+     "fn": 3,
+     "fn_unresolved": 0,
+     "unresolved": 11,
+     "precision": 1.0,
+     "recall": 0.95,
+     "precision_ci": [
+      0.9369,
+      1.0
+     ],
+     "recall_ci": [
+      0.863,
+      0.9829
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_missing": {
+     "records": 1000,
+     "positives": 14,
+     "positive_groups": 12,
+     "tp": 14,
+     "fp": 0,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 5,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.7847,
+      1.0
+     ],
+     "recall_ci": [
+      0.7847,
+      1.0
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/cashback_rules": {
+     "records": 1000,
+     "positives": 61,
+     "positive_groups": 53,
+     "tp": 58,
+     "fp": 0,
+     "fn": 3,
+     "fn_unresolved": 0,
+     "unresolved": 0,
+     "precision": 1.0,
+     "recall": 0.9508196721311475,
+     "precision_ci": [
+      0.9379,
+      1.0
+     ],
+     "recall_ci": [
+      0.8651,
+      0.9831
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 1000,
+     "positives": 56,
+     "positive_groups": 45,
+     "tp": 43,
+     "fp": 0,
+     "fn": 13,
+     "fn_unresolved": 0,
+     "unresolved": 21,
+     "precision": 1.0,
+     "recall": 0.7678571428571429,
+     "precision_ci": [
+      0.918,
+      1.0
+     ],
+     "recall_ci": [
+      0.6423,
+      0.859
+     ],
+     "verdict": "fail"
+    },
+    "chat/home_navigation": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 17,
+     "tp": 28,
+     "fp": 0,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.8794,
+      1.0
+     ],
+     "recall_ci": [
+      0.8794,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_missing": {
+     "records": 1000,
+     "positives": 42,
+     "positive_groups": 34,
+     "tp": 41,
+     "fp": 2,
+     "fn": 1,
+     "fn_unresolved": 0,
+     "unresolved": 0,
+     "precision": 0.9534883720930233,
+     "recall": 0.9761904761904762,
+     "precision_ci": [
+      0.8454,
+      0.9872
+     ],
+     "recall_ci": [
+      0.8768,
+      0.9958
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 1000,
+     "positives": 21,
+     "positive_groups": 17,
+     "tp": 15,
+     "fp": 0,
+     "fn": 6,
+     "fn_unresolved": 1,
+     "unresolved": 1,
+     "precision": 1.0,
+     "recall": 0.7142857142857143,
+     "precision_ci": [
+      0.7961,
+      1.0
+     ],
+     "recall_ci": [
+      0.5004,
+      0.8619
+     ],
+     "verdict": "fail"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "records": 300,
+     "positives": 63,
+     "positive_groups": 56,
+     "tp": 55,
+     "fp": 0,
+     "fn": 8,
+     "fn_unresolved": 1,
+     "unresolved": 1,
+     "precision": 1.0,
+     "recall": 0.873015873015873,
+     "precision_ci": [
+      0.9347,
+      1.0
+     ],
+     "recall_ci": [
+      0.7689,
+      0.9342
+     ],
+     "verdict": "pass"
+    },
+    "review/home_navigation": {
+     "records": 300,
+     "positives": 29,
+     "positive_groups": 27,
+     "tp": 29,
+     "fp": 0,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 12,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.883,
+      1.0
+     ],
+     "recall_ci": [
+      0.883,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_missing": {
+     "records": 300,
+     "positives": 81,
+     "positive_groups": 58,
+     "tp": 81,
+     "fp": 0,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 6,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.9547,
+      1.0
+     ],
+     "recall_ci": [
+      0.9547,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_rules": {
+     "records": 300,
+     "positives": 26,
+     "positive_groups": 24,
+     "tp": 25,
+     "fp": 0,
+     "fn": 1,
+     "fn_unresolved": 0,
+     "unresolved": 0,
+     "precision": 1.0,
+     "recall": 0.9615384615384616,
+     "precision_ci": [
+      0.8668,
+      1.0
+     ],
+     "recall_ci": [
+      0.8111,
+      0.9932
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 287,
+     "positives": 39,
+     "positive_groups": 34,
+     "tp": 28,
+     "fp": 0,
+     "fn": 11,
+     "fn_unresolved": 0,
+     "unresolved": 8,
+     "precision": 1.0,
+     "recall": 0.717948717948718,
+     "precision_ci": [
+      0.8794,
+      1.0
+     ],
+     "recall_ci": [
+      0.5622,
+      0.8346
+     ],
+     "verdict": "fail"
+    },
+    "chat/home_navigation": {
+     "records": 287,
+     "positives": 11,
+     "positive_groups": 6,
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.7412,
+      1.0
+     ],
+     "recall_ci": [
+      0.7412,
+      1.0
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "records": 287,
+     "positives": 74,
+     "positive_groups": 42,
+     "tp": 74,
+     "fp": 9,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 0,
+     "precision": 0.891566265060241,
+     "recall": 1.0,
+     "precision_ci": [
+      0.8066,
+      0.9419
+     ],
+     "recall_ci": [
+      0.9506,
+      1.0
+     ],
+     "verdict": "fail"
+    },
+    "chat/cashback_rules": {
+     "records": 287,
+     "positives": 22,
+     "positive_groups": 15,
+     "tp": 14,
+     "fp": 2,
+     "fn": 8,
+     "fn_unresolved": 0,
+     "unresolved": 0,
+     "precision": 0.875,
+     "recall": 0.6363636363636364,
+     "precision_ci": [
+      0.6398,
+      0.965
+     ],
+     "recall_ci": [
+      0.4295,
+      0.8027
+     ],
+     "verdict": "fail"
+    }
+   },
+   "choices": []
+  },
+  "TF-IDF baseline (earlier, stdlib)": {
+   "representative": {
+    "review/payment_stuck": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 28,
+     "tp": 22,
+     "fp": 3,
+     "fn": 6,
+     "fn_unresolved": 6,
+     "unresolved": 12,
+     "precision": 0.88,
+     "recall": 0.7857142857142857,
+     "precision_ci": [
+      0.7004,
+      0.9583
+     ],
+     "recall_ci": [
+      0.6046,
+      0.8979
+     ],
+     "verdict": "fail"
+    },
+    "review/home_navigation": {
+     "records": 1000,
+     "positives": 60,
+     "positive_groups": 48,
+     "tp": 47,
+     "fp": 6,
+     "fn": 13,
+     "fn_unresolved": 7,
+     "unresolved": 16,
+     "precision": 0.8867924528301887,
+     "recall": 0.7833333333333333,
+     "precision_ci": [
+      0.7742,
+      0.9471
+     ],
+     "recall_ci": [
+      0.6638,
+      0.8688
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_missing": {
+     "records": 1000,
+     "positives": 14,
+     "positive_groups": 12,
+     "tp": 12,
+     "fp": 2,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 7,
+     "precision": 0.8571428571428571,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.6006,
+      0.9599
+     ],
+     "recall_ci": [
+      0.6006,
+      0.9599
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_rules": {
+     "records": 1000,
+     "positives": 61,
+     "positive_groups": 53,
+     "tp": 53,
+     "fp": 1,
+     "fn": 8,
+     "fn_unresolved": 3,
+     "unresolved": 7,
+     "precision": 0.9814814814814815,
+     "recall": 0.8688524590163934,
+     "precision_ci": [
+      0.9023,
+      0.9967
+     ],
+     "recall_ci": [
+      0.762,
+      0.932
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 1000,
+     "positives": 56,
+     "positive_groups": 45,
+     "tp": 44,
+     "fp": 2,
+     "fn": 12,
+     "fn_unresolved": 7,
+     "unresolved": 26,
+     "precision": 0.9565217391304348,
+     "recall": 0.7857142857142857,
+     "precision_ci": [
+      0.8547,
+      0.988
+     ],
+     "recall_ci": [
+      0.6618,
+      0.8729
+     ],
+     "verdict": "fail"
+    },
+    "chat/home_navigation": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 17,
+     "tp": 23,
+     "fp": 4,
+     "fn": 5,
+     "fn_unresolved": 4,
+     "unresolved": 4,
+     "precision": 0.8518518518518519,
+     "recall": 0.8214285714285714,
+     "precision_ci": [
+      0.6752,
+      0.9408
+     ],
+     "recall_ci": [
+      0.6441,
+      0.9212
+     ],
+     "verdict": "fail"
+    },
+    "chat/cashback_missing": {
+     "records": 1000,
+     "positives": 42,
+     "positive_groups": 34,
+     "tp": 41,
+     "fp": 1,
+     "fn": 1,
+     "fn_unresolved": 0,
+     "unresolved": 9,
+     "precision": 0.9761904761904762,
+     "recall": 0.9761904761904762,
+     "precision_ci": [
+      0.8768,
+      0.9958
+     ],
+     "recall_ci": [
+      0.8768,
+      0.9958
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 1000,
+     "positives": 21,
+     "positive_groups": 17,
+     "tp": 18,
+     "fp": 2,
+     "fn": 3,
+     "fn_unresolved": 2,
+     "unresolved": 4,
+     "precision": 0.9,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.699,
+      0.9721
+     ],
+     "recall_ci": [
+      0.6536,
+      0.9502
+     ],
+     "verdict": "pass"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "records": 300,
+     "positives": 63,
+     "positive_groups": 56,
+     "tp": 52,
+     "fp": 0,
+     "fn": 11,
+     "fn_unresolved": 8,
+     "unresolved": 10,
+     "precision": 1.0,
+     "recall": 0.8253968253968254,
+     "precision_ci": [
+      0.9312,
+      1.0
+     ],
+     "recall_ci": [
+      0.7138,
+      0.8996
+     ],
+     "verdict": "pass"
+    },
+    "review/home_navigation": {
+     "records": 300,
+     "positives": 29,
+     "positive_groups": 27,
+     "tp": 23,
+     "fp": 3,
+     "fn": 6,
+     "fn_unresolved": 5,
+     "unresolved": 13,
+     "precision": 0.8846153846153846,
+     "recall": 0.7931034482758621,
+     "precision_ci": [
+      0.7102,
+      0.96
+     ],
+     "recall_ci": [
+      0.6161,
+      0.9015
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_missing": {
+     "records": 300,
+     "positives": 81,
+     "positive_groups": 58,
+     "tp": 74,
+     "fp": 1,
+     "fn": 7,
+     "fn_unresolved": 6,
+     "unresolved": 9,
+     "precision": 0.9866666666666667,
+     "recall": 0.9135802469135802,
+     "precision_ci": [
+      0.9283,
+      0.9976
+     ],
+     "recall_ci": [
+      0.8322,
+      0.9575
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_rules": {
+     "records": 300,
+     "positives": 26,
+     "positive_groups": 24,
+     "tp": 24,
+     "fp": 0,
+     "fn": 2,
+     "fn_unresolved": 2,
+     "unresolved": 11,
+     "precision": 1.0,
+     "recall": 0.9230769230769231,
+     "precision_ci": [
+      0.862,
+      1.0
+     ],
+     "recall_ci": [
+      0.7586,
+      0.9786
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 287,
+     "positives": 39,
+     "positive_groups": 34,
+     "tp": 35,
+     "fp": 2,
+     "fn": 4,
+     "fn_unresolved": 3,
+     "unresolved": 14,
+     "precision": 0.9459459459459459,
+     "recall": 0.8974358974358975,
+     "precision_ci": [
+      0.823,
+      0.985
+     ],
+     "recall_ci": [
+      0.7642,
+      0.9594
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 287,
+     "positives": 11,
+     "positive_groups": 6,
+     "tp": 10,
+     "fp": 0,
+     "fn": 1,
+     "fn_unresolved": 1,
+     "unresolved": 1,
+     "precision": 1.0,
+     "recall": 0.9090909090909091,
+     "precision_ci": [
+      0.7225,
+      1.0
+     ],
+     "recall_ci": [
+      0.6226,
+      0.9838
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "records": 287,
+     "positives": 74,
+     "positive_groups": 42,
+     "tp": 74,
+     "fp": 2,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 11,
+     "precision": 0.9736842105263158,
+     "recall": 1.0,
+     "precision_ci": [
+      0.909,
+      0.9928
+     ],
+     "recall_ci": [
+      0.9506,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 287,
+     "positives": 22,
+     "positive_groups": 15,
+     "tp": 22,
+     "fp": 4,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 4,
+     "precision": 0.8461538461538461,
+     "recall": 1.0,
+     "precision_ci": [
+      0.6647,
+      0.9385
+     ],
+     "recall_ci": [
+      0.8513,
+      1.0
+     ],
+     "verdict": "fail"
+    }
+   },
+   "choices": [
+    {
+     "fold": 0,
+     "topic": "payment_stuck",
+     "threshold": 0.802
+    },
+    {
+     "fold": 0,
+     "topic": "home_navigation",
+     "threshold": 0.557
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_missing",
+     "threshold": 0.597
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_rules",
+     "threshold": 0.504
+    },
+    {
+     "fold": 1,
+     "topic": "payment_stuck",
+     "threshold": 0.735
+    },
+    {
+     "fold": 1,
+     "topic": "home_navigation",
+     "threshold": 0.619
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_missing",
+     "threshold": 0.662
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_rules",
+     "threshold": 0.793
+    },
+    {
+     "fold": 2,
+     "topic": "payment_stuck",
+     "threshold": 0.911
+    },
+    {
+     "fold": 2,
+     "topic": "home_navigation",
+     "threshold": 0.642
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_missing",
+     "threshold": 0.727
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_rules",
+     "threshold": 0.557
+    },
+    {
+     "fold": 3,
+     "topic": "payment_stuck",
+     "threshold": 0.859
+    },
+    {
+     "fold": 3,
+     "topic": "home_navigation",
+     "threshold": 0.629
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_missing",
+     "threshold": 0.7
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_rules",
+     "threshold": 0.49
+    },
+    {
+     "fold": 4,
+     "topic": "payment_stuck",
+     "threshold": 0.734
+    },
+    {
+     "fold": 4,
+     "topic": "home_navigation",
+     "threshold": 0.745
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_missing",
+     "threshold": 0.649
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_rules",
+     "threshold": 0.605
+    }
+   ]
+  },
+  "TF-IDF word": {
+   "representative": {
+    "review/payment_stuck": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 28,
+     "tp": 24,
+     "fp": 2,
+     "fn": 4,
+     "fn_unresolved": 3,
+     "unresolved": 10,
+     "precision": 0.9230769230769231,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.7586,
+      0.9786
+     ],
+     "recall_ci": [
+      0.6851,
+      0.943
+     ],
+     "verdict": "pass"
+    },
+    "review/home_navigation": {
+     "records": 1000,
+     "positives": 60,
+     "positive_groups": 48,
+     "tp": 51,
+     "fp": 4,
+     "fn": 9,
+     "fn_unresolved": 5,
+     "unresolved": 19,
+     "precision": 0.9272727272727272,
+     "recall": 0.85,
+     "precision_ci": [
+      0.8274,
+      0.9714
+     ],
+     "recall_ci": [
+      0.7389,
+      0.919
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_missing": {
+     "records": 1000,
+     "positives": 14,
+     "positive_groups": 12,
+     "tp": 12,
+     "fp": 2,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 4,
+     "precision": 0.8571428571428571,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.6006,
+      0.9599
+     ],
+     "recall_ci": [
+      0.6006,
+      0.9599
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_rules": {
+     "records": 1000,
+     "positives": 61,
+     "positive_groups": 53,
+     "tp": 52,
+     "fp": 2,
+     "fn": 9,
+     "fn_unresolved": 6,
+     "unresolved": 42,
+     "precision": 0.9629629629629629,
+     "recall": 0.8524590163934426,
+     "precision_ci": [
+      0.8746,
+      0.9898
+     ],
+     "recall_ci": [
+      0.7428,
+      0.9204
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 1000,
+     "positives": 56,
+     "positive_groups": 45,
+     "tp": 48,
+     "fp": 3,
+     "fn": 8,
+     "fn_unresolved": 2,
+     "unresolved": 19,
+     "precision": 0.9411764705882353,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.8408,
+      0.9798
+     ],
+     "recall_ci": [
+      0.7426,
+      0.9258
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 17,
+     "tp": 27,
+     "fp": 3,
+     "fn": 1,
+     "fn_unresolved": 1,
+     "unresolved": 2,
+     "precision": 0.9,
+     "recall": 0.9642857142857143,
+     "precision_ci": [
+      0.7438,
+      0.9654
+     ],
+     "recall_ci": [
+      0.8229,
+      0.9937
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_missing": {
+     "records": 1000,
+     "positives": 42,
+     "positive_groups": 34,
+     "tp": 40,
+     "fp": 0,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 8,
+     "precision": 1.0,
+     "recall": 0.9523809523809523,
+     "precision_ci": [
+      0.9124,
+      1.0
+     ],
+     "recall_ci": [
+      0.8421,
+      0.9868
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 1000,
+     "positives": 21,
+     "positive_groups": 17,
+     "tp": 18,
+     "fp": 3,
+     "fn": 3,
+     "fn_unresolved": 3,
+     "unresolved": 22,
+     "precision": 0.8571428571428571,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.6536,
+      0.9502
+     ],
+     "recall_ci": [
+      0.6536,
+      0.9502
+     ],
+     "verdict": "fail"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "records": 300,
+     "positives": 63,
+     "positive_groups": 56,
+     "tp": 54,
+     "fp": 2,
+     "fn": 9,
+     "fn_unresolved": 5,
+     "unresolved": 5,
+     "precision": 0.9642857142857143,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.8788,
+      0.9902
+     ],
+     "recall_ci": [
+      0.7503,
+      0.923
+     ],
+     "verdict": "pass"
+    },
+    "review/home_navigation": {
+     "records": 300,
+     "positives": 29,
+     "positive_groups": 27,
+     "tp": 25,
+     "fp": 3,
+     "fn": 4,
+     "fn_unresolved": 4,
+     "unresolved": 12,
+     "precision": 0.8928571428571429,
+     "recall": 0.8620689655172413,
+     "precision_ci": [
+      0.728,
+      0.9629
+     ],
+     "recall_ci": [
+      0.6944,
+      0.945
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_missing": {
+     "records": 300,
+     "positives": 81,
+     "positive_groups": 58,
+     "tp": 77,
+     "fp": 1,
+     "fn": 4,
+     "fn_unresolved": 2,
+     "unresolved": 4,
+     "precision": 0.9871794871794872,
+     "recall": 0.9506172839506173,
+     "precision_ci": [
+      0.9309,
+      0.9977
+     ],
+     "recall_ci": [
+      0.8798,
+      0.9806
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_rules": {
+     "records": 300,
+     "positives": 26,
+     "positive_groups": 24,
+     "tp": 23,
+     "fp": 0,
+     "fn": 3,
+     "fn_unresolved": 3,
+     "unresolved": 26,
+     "precision": 1.0,
+     "recall": 0.8846153846153846,
+     "precision_ci": [
+      0.8569,
+      1.0
+     ],
+     "recall_ci": [
+      0.7102,
+      0.96
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 287,
+     "positives": 39,
+     "positive_groups": 34,
+     "tp": 37,
+     "fp": 2,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 8,
+     "precision": 0.9487179487179487,
+     "recall": 0.9487179487179487,
+     "precision_ci": [
+      0.8311,
+      0.9858
+     ],
+     "recall_ci": [
+      0.8311,
+      0.9858
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 287,
+     "positives": 11,
+     "positive_groups": 6,
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.7412,
+      1.0
+     ],
+     "recall_ci": [
+      0.7412,
+      1.0
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "records": 287,
+     "positives": 74,
+     "positive_groups": 42,
+     "tp": 74,
+     "fp": 1,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 9,
+     "precision": 0.9866666666666667,
+     "recall": 1.0,
+     "precision_ci": [
+      0.9283,
+      0.9976
+     ],
+     "recall_ci": [
+      0.9506,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 287,
+     "positives": 22,
+     "positive_groups": 15,
+     "tp": 22,
+     "fp": 5,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 14,
+     "precision": 0.8148148148148148,
+     "recall": 1.0,
+     "precision_ci": [
+      0.633,
+      0.9182
+     ],
+     "recall_ci": [
+      0.8513,
+      1.0
+     ],
+     "verdict": "fail"
+    }
+   },
+   "choices": [
+    {
+     "fold": 0,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.476905,
+     "per_source": {
+      "review": 0.369687,
+      "chat": 0.537458
+     },
+     "inner_positive_groups": {
+      "review": 24,
+      "chat": 36
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.157589,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 36,
+      "chat": 13
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.288597,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 31
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_rules",
+     "C": 4.0,
+     "class_weight": "balanced",
+     "threshold": 0.501253,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 40,
+      "chat": 17
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.69293,
+     "per_source": {
+      "review": 0.588472,
+      "chat": 0.69293
+     },
+     "inner_positive_groups": {
+      "review": 20,
+      "chat": 37
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.488055,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 37,
+      "chat": 15
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_missing",
+     "C": 4.0,
+     "class_weight": "none",
+     "threshold": 0.335888,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 24
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_rules",
+     "C": 0.25,
+     "class_weight": "balanced",
+     "threshold": 0.55716,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 45,
+      "chat": 14
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "payment_stuck",
+     "C": 4.0,
+     "class_weight": "balanced",
+     "threshold": 0.776657,
+     "per_source": {
+      "review": 0.795179,
+      "chat": 0.776657
+     },
+     "inner_positive_groups": {
+      "review": 21,
+      "chat": 34
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.452228,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 41,
+      "chat": 14
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.599522,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 27
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.491174,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 49,
+      "chat": 16
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.360646,
+     "per_source": {
+      "review": 0.286445,
+      "chat": 0.360646
+     },
+     "inner_positive_groups": {
+      "review": 23,
+      "chat": 38
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "home_navigation",
+     "C": 4.0,
+     "class_weight": "none",
+     "threshold": 0.168208,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 42,
+      "chat": 11
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.317562,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 10,
+      "chat": 26
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.443029,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 37,
+      "chat": 12
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.642018,
+     "per_source": {
+      "review": 0.642018,
+      "chat": 0.562034
+     },
+     "inner_positive_groups": {
+      "review": 24,
+      "chat": 35
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.521,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 36,
+      "chat": 15
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.397583,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 5,
+      "chat": 28
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.448844,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 41,
+      "chat": 9
+     }
+    }
+   ]
+  },
+  "TF-IDF char": {
+   "representative": {
+    "review/payment_stuck": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 28,
+     "tp": 26,
+     "fp": 3,
+     "fn": 2,
+     "fn_unresolved": 2,
+     "unresolved": 7,
+     "precision": 0.896551724137931,
+     "recall": 0.9285714285714286,
+     "precision_ci": [
+      0.7361,
+      0.9642
+     ],
+     "recall_ci": [
+      0.7735,
+      0.9802
+     ],
+     "verdict": "fail"
+    },
+    "review/home_navigation": {
+     "records": 1000,
+     "positives": 60,
+     "positive_groups": 48,
+     "tp": 48,
+     "fp": 4,
+     "fn": 12,
+     "fn_unresolved": 10,
+     "unresolved": 18,
+     "precision": 0.9230769230769231,
+     "recall": 0.8,
+     "precision_ci": [
+      0.8183,
+      0.9697
+     ],
+     "recall_ci": [
+      0.6822,
+      0.8817
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_missing": {
+     "records": 1000,
+     "positives": 14,
+     "positive_groups": 12,
+     "tp": 11,
+     "fp": 1,
+     "fn": 3,
+     "fn_unresolved": 2,
+     "unresolved": 6,
+     "precision": 0.9166666666666666,
+     "recall": 0.7857142857142857,
+     "precision_ci": [
+      0.6461,
+      0.9851
+     ],
+     "recall_ci": [
+      0.5241,
+      0.9243
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_rules": {
+     "records": 1000,
+     "positives": 61,
+     "positive_groups": 53,
+     "tp": 49,
+     "fp": 3,
+     "fn": 12,
+     "fn_unresolved": 8,
+     "unresolved": 16,
+     "precision": 0.9423076923076923,
+     "recall": 0.8032786885245902,
+     "precision_ci": [
+      0.8436,
+      0.9802
+     ],
+     "recall_ci": [
+      0.6869,
+      0.8837
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 1000,
+     "positives": 56,
+     "positive_groups": 45,
+     "tp": 50,
+     "fp": 2,
+     "fn": 6,
+     "fn_unresolved": 4,
+     "unresolved": 17,
+     "precision": 0.9615384615384616,
+     "recall": 0.8928571428571429,
+     "precision_ci": [
+      0.8702,
+      0.9894
+     ],
+     "recall_ci": [
+      0.7853,
+      0.95
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 17,
+     "tp": 27,
+     "fp": 2,
+     "fn": 1,
+     "fn_unresolved": 1,
+     "unresolved": 4,
+     "precision": 0.9310344827586207,
+     "recall": 0.9642857142857143,
+     "precision_ci": [
+      0.7804,
+      0.9809
+     ],
+     "recall_ci": [
+      0.8229,
+      0.9937
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_missing": {
+     "records": 1000,
+     "positives": 42,
+     "positive_groups": 34,
+     "tp": 39,
+     "fp": 2,
+     "fn": 3,
+     "fn_unresolved": 1,
+     "unresolved": 4,
+     "precision": 0.9512195121951219,
+     "recall": 0.9285714285714286,
+     "precision_ci": [
+      0.8386,
+      0.9865
+     ],
+     "recall_ci": [
+      0.8099,
+      0.9754
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 1000,
+     "positives": 21,
+     "positive_groups": 17,
+     "tp": 18,
+     "fp": 5,
+     "fn": 3,
+     "fn_unresolved": 1,
+     "unresolved": 4,
+     "precision": 0.782608695652174,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.581,
+      0.9034
+     ],
+     "recall_ci": [
+      0.6536,
+      0.9502
+     ],
+     "verdict": "fail"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "records": 300,
+     "positives": 63,
+     "positive_groups": 56,
+     "tp": 57,
+     "fp": 0,
+     "fn": 6,
+     "fn_unresolved": 4,
+     "unresolved": 6,
+     "precision": 1.0,
+     "recall": 0.9047619047619048,
+     "precision_ci": [
+      0.9369,
+      1.0
+     ],
+     "recall_ci": [
+      0.8074,
+      0.9556
+     ],
+     "verdict": "pass"
+    },
+    "review/home_navigation": {
+     "records": 300,
+     "positives": 29,
+     "positive_groups": 27,
+     "tp": 25,
+     "fp": 5,
+     "fn": 4,
+     "fn_unresolved": 3,
+     "unresolved": 8,
+     "precision": 0.8333333333333334,
+     "recall": 0.8620689655172413,
+     "precision_ci": [
+      0.6644,
+      0.9266
+     ],
+     "recall_ci": [
+      0.6944,
+      0.945
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_missing": {
+     "records": 300,
+     "positives": 81,
+     "positive_groups": 58,
+     "tp": 75,
+     "fp": 1,
+     "fn": 6,
+     "fn_unresolved": 5,
+     "unresolved": 8,
+     "precision": 0.9868421052631579,
+     "recall": 0.9259259259259259,
+     "precision_ci": [
+      0.9292,
+      0.9977
+     ],
+     "recall_ci": [
+      0.8477,
+      0.9656
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_rules": {
+     "records": 300,
+     "positives": 26,
+     "positive_groups": 24,
+     "tp": 23,
+     "fp": 1,
+     "fn": 3,
+     "fn_unresolved": 3,
+     "unresolved": 21,
+     "precision": 0.9583333333333334,
+     "recall": 0.8846153846153846,
+     "precision_ci": [
+      0.7976,
+      0.9926
+     ],
+     "recall_ci": [
+      0.7102,
+      0.96
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 287,
+     "positives": 39,
+     "positive_groups": 34,
+     "tp": 38,
+     "fp": 0,
+     "fn": 1,
+     "fn_unresolved": 0,
+     "unresolved": 5,
+     "precision": 1.0,
+     "recall": 0.9743589743589743,
+     "precision_ci": [
+      0.9082,
+      1.0
+     ],
+     "recall_ci": [
+      0.8682,
+      0.9955
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 287,
+     "positives": 11,
+     "positive_groups": 6,
+     "tp": 11,
+     "fp": 1,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 9,
+     "precision": 0.9166666666666666,
+     "recall": 1.0,
+     "precision_ci": [
+      0.6461,
+      0.9851
+     ],
+     "recall_ci": [
+      0.7412,
+      1.0
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "records": 287,
+     "positives": 74,
+     "positive_groups": 42,
+     "tp": 72,
+     "fp": 3,
+     "fn": 2,
+     "fn_unresolved": 2,
+     "unresolved": 8,
+     "precision": 0.96,
+     "recall": 0.972972972972973,
+     "precision_ci": [
+      0.8889,
+      0.9863
+     ],
+     "recall_ci": [
+      0.9067,
+      0.9926
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 287,
+     "positives": 22,
+     "positive_groups": 15,
+     "tp": 21,
+     "fp": 5,
+     "fn": 1,
+     "fn_unresolved": 1,
+     "unresolved": 7,
+     "precision": 0.8076923076923077,
+     "recall": 0.9545454545454546,
+     "precision_ci": [
+      0.6212,
+      0.9149
+     ],
+     "recall_ci": [
+      0.782,
+      0.9919
+     ],
+     "verdict": "fail"
+    }
+   },
+   "choices": [
+    {
+     "fold": 0,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.672585,
+     "per_source": {
+      "review": 0.672585,
+      "chat": 0.709564
+     },
+     "inner_positive_groups": {
+      "review": 24,
+      "chat": 36
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.658515,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 36,
+      "chat": 13
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.516924,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 31
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.531788,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 40,
+      "chat": 17
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.631716,
+     "per_source": {
+      "review": 0.476818,
+      "chat": 0.704322
+     },
+     "inner_positive_groups": {
+      "review": 20,
+      "chat": 37
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.564622,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 37,
+      "chat": 15
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.661821,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 24
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_rules",
+     "C": 4.0,
+     "class_weight": "balanced",
+     "threshold": 0.768445,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 45,
+      "chat": 14
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.839387,
+     "per_source": {
+      "review": 0.793101,
+      "chat": 0.842853
+     },
+     "inner_positive_groups": {
+      "review": 21,
+      "chat": 34
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.465051,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 41,
+      "chat": 14
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.365898,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 27
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.262285,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 49,
+      "chat": 16
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.392639,
+     "per_source": {
+      "review": 0.260742,
+      "chat": 0.512007
+     },
+     "inner_positive_groups": {
+      "review": 23,
+      "chat": 38
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.528463,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 42,
+      "chat": 11
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.80107,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 10,
+      "chat": 26
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.552109,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 37,
+      "chat": 12
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.630936,
+     "per_source": {
+      "review": 0.651276,
+      "chat": 0.630936
+     },
+     "inner_positive_groups": {
+      "review": 24,
+      "chat": 35
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.579422,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 36,
+      "chat": 15
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.446876,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 5,
+      "chat": 28
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_rules",
+     "C": 4.0,
+     "class_weight": "none",
+     "threshold": 0.169127,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 41,
+      "chat": 9
+     }
+    }
+   ]
+  },
+  "TF-IDF word+char": {
+   "representative": {
+    "review/payment_stuck": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 28,
+     "tp": 25,
+     "fp": 3,
+     "fn": 3,
+     "fn_unresolved": 2,
+     "unresolved": 4,
+     "precision": 0.8928571428571429,
+     "recall": 0.8928571428571429,
+     "precision_ci": [
+      0.728,
+      0.9629
+     ],
+     "recall_ci": [
+      0.728,
+      0.9629
+     ],
+     "verdict": "fail"
+    },
+    "review/home_navigation": {
+     "records": 1000,
+     "positives": 60,
+     "positive_groups": 48,
+     "tp": 51,
+     "fp": 5,
+     "fn": 9,
+     "fn_unresolved": 5,
+     "unresolved": 11,
+     "precision": 0.9107142857142857,
+     "recall": 0.85,
+     "precision_ci": [
+      0.8074,
+      0.9613
+     ],
+     "recall_ci": [
+      0.7389,
+      0.919
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_missing": {
+     "records": 1000,
+     "positives": 14,
+     "positive_groups": 12,
+     "tp": 12,
+     "fp": 2,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 4,
+     "precision": 0.8571428571428571,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.6006,
+      0.9599
+     ],
+     "recall_ci": [
+      0.6006,
+      0.9599
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_rules": {
+     "records": 1000,
+     "positives": 61,
+     "positive_groups": 53,
+     "tp": 52,
+     "fp": 2,
+     "fn": 9,
+     "fn_unresolved": 4,
+     "unresolved": 7,
+     "precision": 0.9629629629629629,
+     "recall": 0.8524590163934426,
+     "precision_ci": [
+      0.8746,
+      0.9898
+     ],
+     "recall_ci": [
+      0.7428,
+      0.9204
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 1000,
+     "positives": 56,
+     "positive_groups": 45,
+     "tp": 48,
+     "fp": 1,
+     "fn": 8,
+     "fn_unresolved": 4,
+     "unresolved": 16,
+     "precision": 0.9795918367346939,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.8931,
+      0.9964
+     ],
+     "recall_ci": [
+      0.7426,
+      0.9258
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 17,
+     "tp": 28,
+     "fp": 2,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 1,
+     "precision": 0.9333333333333333,
+     "recall": 1.0,
+     "precision_ci": [
+      0.7868,
+      0.9815
+     ],
+     "recall_ci": [
+      0.8794,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_missing": {
+     "records": 1000,
+     "positives": 42,
+     "positive_groups": 34,
+     "tp": 40,
+     "fp": 2,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 3,
+     "precision": 0.9523809523809523,
+     "recall": 0.9523809523809523,
+     "precision_ci": [
+      0.8421,
+      0.9868
+     ],
+     "recall_ci": [
+      0.8421,
+      0.9868
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 1000,
+     "positives": 21,
+     "positive_groups": 17,
+     "tp": 18,
+     "fp": 1,
+     "fn": 3,
+     "fn_unresolved": 0,
+     "unresolved": 4,
+     "precision": 0.9473684210526315,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.7536,
+      0.9906
+     ],
+     "recall_ci": [
+      0.6536,
+      0.9502
+     ],
+     "verdict": "pass"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "records": 300,
+     "positives": 63,
+     "positive_groups": 56,
+     "tp": 57,
+     "fp": 0,
+     "fn": 6,
+     "fn_unresolved": 4,
+     "unresolved": 6,
+     "precision": 1.0,
+     "recall": 0.9047619047619048,
+     "precision_ci": [
+      0.9369,
+      1.0
+     ],
+     "recall_ci": [
+      0.8074,
+      0.9556
+     ],
+     "verdict": "pass"
+    },
+    "review/home_navigation": {
+     "records": 300,
+     "positives": 29,
+     "positive_groups": 27,
+     "tp": 26,
+     "fp": 3,
+     "fn": 3,
+     "fn_unresolved": 1,
+     "unresolved": 9,
+     "precision": 0.896551724137931,
+     "recall": 0.896551724137931,
+     "precision_ci": [
+      0.7361,
+      0.9642
+     ],
+     "recall_ci": [
+      0.7361,
+      0.9642
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_missing": {
+     "records": 300,
+     "positives": 81,
+     "positive_groups": 58,
+     "tp": 80,
+     "fp": 1,
+     "fn": 1,
+     "fn_unresolved": 1,
+     "unresolved": 2,
+     "precision": 0.9876543209876543,
+     "recall": 0.9876543209876543,
+     "precision_ci": [
+      0.9333,
+      0.9978
+     ],
+     "recall_ci": [
+      0.9333,
+      0.9978
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_rules": {
+     "records": 300,
+     "positives": 26,
+     "positive_groups": 24,
+     "tp": 23,
+     "fp": 0,
+     "fn": 3,
+     "fn_unresolved": 3,
+     "unresolved": 10,
+     "precision": 1.0,
+     "recall": 0.8846153846153846,
+     "precision_ci": [
+      0.8569,
+      1.0
+     ],
+     "recall_ci": [
+      0.7102,
+      0.96
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 287,
+     "positives": 39,
+     "positive_groups": 34,
+     "tp": 38,
+     "fp": 1,
+     "fn": 1,
+     "fn_unresolved": 0,
+     "unresolved": 4,
+     "precision": 0.9743589743589743,
+     "recall": 0.9743589743589743,
+     "precision_ci": [
+      0.8682,
+      0.9955
+     ],
+     "recall_ci": [
+      0.8682,
+      0.9955
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 287,
+     "positives": 11,
+     "positive_groups": 6,
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.7412,
+      1.0
+     ],
+     "recall_ci": [
+      0.7412,
+      1.0
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "records": 287,
+     "positives": 74,
+     "positive_groups": 42,
+     "tp": 74,
+     "fp": 3,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 10,
+     "precision": 0.961038961038961,
+     "recall": 1.0,
+     "precision_ci": [
+      0.8916,
+      0.9867
+     ],
+     "recall_ci": [
+      0.9506,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 287,
+     "positives": 22,
+     "positive_groups": 15,
+     "tp": 22,
+     "fp": 4,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 2,
+     "precision": 0.8461538461538461,
+     "recall": 1.0,
+     "precision_ci": [
+      0.6647,
+      0.9385
+     ],
+     "recall_ci": [
+      0.8513,
+      1.0
+     ],
+     "verdict": "fail"
+    }
+   },
+   "choices": [
+    {
+     "fold": 0,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.751217,
+     "per_source": {
+      "review": 0.553011,
+      "chat": 0.813289
+     },
+     "inner_positive_groups": {
+      "review": 24,
+      "chat": 36
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.506158,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 36,
+      "chat": 13
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.381629,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 31
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.133591,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 40,
+      "chat": 17
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.676593,
+     "per_source": {
+      "review": 0.619211,
+      "chat": 0.749103
+     },
+     "inner_positive_groups": {
+      "review": 20,
+      "chat": 37
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.447122,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 37,
+      "chat": 15
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_missing",
+     "C": 4.0,
+     "class_weight": "none",
+     "threshold": 0.321425,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 24
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_rules",
+     "C": 4.0,
+     "class_weight": "balanced",
+     "threshold": 0.722244,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 45,
+      "chat": 14
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.604474,
+     "per_source": {
+      "review": 0.482862,
+      "chat": 0.664175
+     },
+     "inner_positive_groups": {
+      "review": 21,
+      "chat": 34
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.133037,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 41,
+      "chat": 14
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.447583,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 27
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.48395,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 49,
+      "chat": 16
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.459658,
+     "per_source": {
+      "review": 0.209201,
+      "chat": 0.459658
+     },
+     "inner_positive_groups": {
+      "review": 23,
+      "chat": 38
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.16182,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 42,
+      "chat": 11
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.378827,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 10,
+      "chat": 26
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.183456,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 37,
+      "chat": 12
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.619346,
+     "per_source": {
+      "review": 0.619346,
+      "chat": 0.735394
+     },
+     "inner_positive_groups": {
+      "review": 24,
+      "chat": 35
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.198484,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 36,
+      "chat": 15
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.285732,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 5,
+      "chat": 28
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.191402,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 41,
+      "chat": 9
+     }
+    }
+   ]
+  },
+  "TF-IDF word+char+numtok": {
+   "representative": {
+    "review/payment_stuck": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 28,
+     "tp": 25,
+     "fp": 3,
+     "fn": 3,
+     "fn_unresolved": 3,
+     "unresolved": 8,
+     "precision": 0.8928571428571429,
+     "recall": 0.8928571428571429,
+     "precision_ci": [
+      0.728,
+      0.9629
+     ],
+     "recall_ci": [
+      0.728,
+      0.9629
+     ],
+     "verdict": "fail"
+    },
+    "review/home_navigation": {
+     "records": 1000,
+     "positives": 60,
+     "positive_groups": 48,
+     "tp": 51,
+     "fp": 5,
+     "fn": 9,
+     "fn_unresolved": 7,
+     "unresolved": 12,
+     "precision": 0.9107142857142857,
+     "recall": 0.85,
+     "precision_ci": [
+      0.8074,
+      0.9613
+     ],
+     "recall_ci": [
+      0.7389,
+      0.919
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_missing": {
+     "records": 1000,
+     "positives": 14,
+     "positive_groups": 12,
+     "tp": 12,
+     "fp": 2,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 4,
+     "precision": 0.8571428571428571,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.6006,
+      0.9599
+     ],
+     "recall_ci": [
+      0.6006,
+      0.9599
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_rules": {
+     "records": 1000,
+     "positives": 61,
+     "positive_groups": 53,
+     "tp": 52,
+     "fp": 2,
+     "fn": 9,
+     "fn_unresolved": 5,
+     "unresolved": 10,
+     "precision": 0.9629629629629629,
+     "recall": 0.8524590163934426,
+     "precision_ci": [
+      0.8746,
+      0.9898
+     ],
+     "recall_ci": [
+      0.7428,
+      0.9204
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 1000,
+     "positives": 56,
+     "positive_groups": 45,
+     "tp": 48,
+     "fp": 1,
+     "fn": 8,
+     "fn_unresolved": 3,
+     "unresolved": 19,
+     "precision": 0.9795918367346939,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.8931,
+      0.9964
+     ],
+     "recall_ci": [
+      0.7426,
+      0.9258
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 1000,
+     "positives": 28,
+     "positive_groups": 17,
+     "tp": 28,
+     "fp": 2,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 1,
+     "precision": 0.9333333333333333,
+     "recall": 1.0,
+     "precision_ci": [
+      0.7868,
+      0.9815
+     ],
+     "recall_ci": [
+      0.8794,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_missing": {
+     "records": 1000,
+     "positives": 42,
+     "positive_groups": 34,
+     "tp": 41,
+     "fp": 2,
+     "fn": 1,
+     "fn_unresolved": 0,
+     "unresolved": 7,
+     "precision": 0.9534883720930233,
+     "recall": 0.9761904761904762,
+     "precision_ci": [
+      0.8454,
+      0.9872
+     ],
+     "recall_ci": [
+      0.8768,
+      0.9958
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 1000,
+     "positives": 21,
+     "positive_groups": 17,
+     "tp": 18,
+     "fp": 2,
+     "fn": 3,
+     "fn_unresolved": 1,
+     "unresolved": 5,
+     "precision": 0.9,
+     "recall": 0.8571428571428571,
+     "precision_ci": [
+      0.699,
+      0.9721
+     ],
+     "recall_ci": [
+      0.6536,
+      0.9502
+     ],
+     "verdict": "pass"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "records": 300,
+     "positives": 63,
+     "positive_groups": 56,
+     "tp": 56,
+     "fp": 0,
+     "fn": 7,
+     "fn_unresolved": 6,
+     "unresolved": 6,
+     "precision": 1.0,
+     "recall": 0.8888888888888888,
+     "precision_ci": [
+      0.9358,
+      1.0
+     ],
+     "recall_ci": [
+      0.788,
+      0.9451
+     ],
+     "verdict": "pass"
+    },
+    "review/home_navigation": {
+     "records": 300,
+     "positives": 29,
+     "positive_groups": 27,
+     "tp": 27,
+     "fp": 3,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 8,
+     "precision": 0.9,
+     "recall": 0.9310344827586207,
+     "precision_ci": [
+      0.7438,
+      0.9654
+     ],
+     "recall_ci": [
+      0.7804,
+      0.9809
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_missing": {
+     "records": 300,
+     "positives": 81,
+     "positive_groups": 58,
+     "tp": 79,
+     "fp": 1,
+     "fn": 2,
+     "fn_unresolved": 2,
+     "unresolved": 4,
+     "precision": 0.9875,
+     "recall": 0.9753086419753086,
+     "precision_ci": [
+      0.9325,
+      0.9978
+     ],
+     "recall_ci": [
+      0.9144,
+      0.9932
+     ],
+     "verdict": "pass"
+    },
+    "review/cashback_rules": {
+     "records": 300,
+     "positives": 26,
+     "positive_groups": 24,
+     "tp": 25,
+     "fp": 0,
+     "fn": 1,
+     "fn_unresolved": 1,
+     "unresolved": 9,
+     "precision": 1.0,
+     "recall": 0.9615384615384616,
+     "precision_ci": [
+      0.8668,
+      1.0
+     ],
+     "recall_ci": [
+      0.8111,
+      0.9932
+     ],
+     "verdict": "pass"
+    },
+    "chat/payment_stuck": {
+     "records": 287,
+     "positives": 39,
+     "positive_groups": 34,
+     "tp": 37,
+     "fp": 0,
+     "fn": 2,
+     "fn_unresolved": 1,
+     "unresolved": 7,
+     "precision": 1.0,
+     "recall": 0.9487179487179487,
+     "precision_ci": [
+      0.9059,
+      1.0
+     ],
+     "recall_ci": [
+      0.8311,
+      0.9858
+     ],
+     "verdict": "pass"
+    },
+    "chat/home_navigation": {
+     "records": 287,
+     "positives": 11,
+     "positive_groups": 6,
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.7412,
+      1.0
+     ],
+     "recall_ci": [
+      0.7412,
+      1.0
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "records": 287,
+     "positives": 74,
+     "positive_groups": 42,
+     "tp": 74,
+     "fp": 3,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 5,
+     "precision": 0.961038961038961,
+     "recall": 1.0,
+     "precision_ci": [
+      0.8916,
+      0.9867
+     ],
+     "recall_ci": [
+      0.9506,
+      1.0
+     ],
+     "verdict": "pass"
+    },
+    "chat/cashback_rules": {
+     "records": 287,
+     "positives": 22,
+     "positive_groups": 15,
+     "tp": 22,
+     "fp": 4,
+     "fn": 0,
+     "fn_unresolved": 0,
+     "unresolved": 2,
+     "precision": 0.8461538461538461,
+     "recall": 1.0,
+     "precision_ci": [
+      0.6647,
+      0.9385
+     ],
+     "recall_ci": [
+      0.8513,
+      1.0
+     ],
+     "verdict": "fail"
+    }
+   },
+   "choices": [
+    {
+     "fold": 0,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.343287,
+     "per_source": {
+      "review": 0.203054,
+      "chat": 0.678045
+     },
+     "inner_positive_groups": {
+      "review": 24,
+      "chat": 36
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.562049,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 36,
+      "chat": 13
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.374722,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 31
+     }
+    },
+    {
+     "fold": 0,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.390807,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 40,
+      "chat": 17
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.694825,
+     "per_source": {
+      "review": 0.547898,
+      "chat": 0.694825
+     },
+     "inner_positive_groups": {
+      "review": 20,
+      "chat": 37
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.399682,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 37,
+      "chat": 15
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_missing",
+     "C": 4.0,
+     "class_weight": "balanced",
+     "threshold": 0.633089,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 24
+     }
+    },
+    {
+     "fold": 1,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.310552,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 45,
+      "chat": 14
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "payment_stuck",
+     "C": 4.0,
+     "class_weight": "balanced",
+     "threshold": 0.892132,
+     "per_source": {
+      "review": 0.802817,
+      "chat": 0.901604
+     },
+     "inner_positive_groups": {
+      "review": 21,
+      "chat": 34
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.139985,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 41,
+      "chat": 14
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.235506,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 11,
+      "chat": 27
+     }
+    },
+    {
+     "fold": 2,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.52045,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 49,
+      "chat": 16
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.735365,
+     "per_source": {
+      "review": 0.595986,
+      "chat": 0.839645
+     },
+     "inner_positive_groups": {
+      "review": 23,
+      "chat": 38
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.39993,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 42,
+      "chat": 11
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_missing",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.398855,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 10,
+      "chat": 26
+     }
+    },
+    {
+     "fold": 3,
+     "topic": "cashback_rules",
+     "C": 16.0,
+     "class_weight": "none",
+     "threshold": 0.177384,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 37,
+      "chat": 12
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "payment_stuck",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.591516,
+     "per_source": {
+      "review": 0.647671,
+      "chat": 0.591516
+     },
+     "inner_positive_groups": {
+      "review": 24,
+      "chat": 35
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "home_navigation",
+     "C": 16.0,
+     "class_weight": "balanced",
+     "threshold": 0.48697,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 36,
+      "chat": 15
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_missing",
+     "C": 4.0,
+     "class_weight": "balanced",
+     "threshold": 0.596389,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 5,
+      "chat": 28
+     }
+    },
+    {
+     "fold": 4,
+     "topic": "cashback_rules",
+     "C": 4.0,
+     "class_weight": "balanced",
+     "threshold": 0.463346,
+     "per_source": null,
+     "inner_positive_groups": {
+      "review": 41,
+      "chat": 9
+     }
+    }
+   ]
+  }
+ },
+ "seconds": 51.0
+}

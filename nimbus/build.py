@@ -13,13 +13,12 @@ import os
 import time
 from pathlib import Path
 
-from . import __version__, config, db, digest, ingest
-from .classify import Classifier
+from . import __version__, classifiers, config, db, digest, ingest
 
 PKG = Path(__file__).resolve().parent
 # Every input that changes derived data. A change to any of them triggers a staged rebuild on start.
-DERIVED_INPUTS = ("__init__.py", "config.py", "db.py", "ingest.py", "classify.py", "digest.py", "build.py",
-                  "taxonomy.json", "real_words.txt")
+DERIVED_INPUTS = ("__init__.py", "config.py", "db.py", "ingest.py", "classify.py", "classifiers.py", "tfidf.py",
+                  "digest.py", "build.py", "taxonomy.json", "real_words.txt")
 # Human records and frozen editions: carried over by every rebuild, never regenerated.
 PRESERVED = ("snapshot", "snapshot_member", "snapshot_assignment", "snapshot_count", "audit_item",
              "correction", "decision")
@@ -32,6 +31,10 @@ def fingerprint() -> str:
         h.update(name.encode())
         h.update((PKG / name).read_bytes())
     h.update(__version__.encode())
+    # the classifier in use and, when there is one, the model artifact (vocabulary, weights, thresholds)
+    h.update(f"classifier={config.CLASSIFIER}".encode())
+    if config.TFIDF_ARTIFACT.exists():
+        h.update(config.TFIDF_ARTIFACT.read_bytes())
     return h.hexdigest()
 
 
@@ -111,9 +114,9 @@ def ensure_db(force: bool = False, log=print):
         stage.commit()
         log(f"  imported {sum(b.rows_loaded for b in pack.batches):,} records ({len(pack.quarantine)} quarantined, "
             f"{sum(b.rows_duplicate for b in pack.batches)} duplicates dropped)")
-        clf = Classifier()
+        clf = classifiers.load()
         digest.classify_all(stage, clf)
-        log(f"  classified with taxonomy {clf.version}")
+        log(f"  classified with {'model ' if getattr(clf, 'kind', 'rules') != 'rules' else 'taxonomy '}{clf.version}")
         if live.exists():
             kept = _carry_over(stage, live, log)
             log(f"  carried over {kept} frozen editions, analyst corrections and lead decisions unchanged")
@@ -133,7 +136,7 @@ def ensure_db(force: bool = False, log=print):
     except PermissionError:
         raise SystemExit("The database is in use by another running copy of the app. Close it and start again; "
                          "the live database was not changed.")
-    for f in _db_files(live)[1:]:
+    for f in _db_files(live)[1:] + _db_files(stage_path)[1:]:    # stale WAL/SHM of the old and the staged file
         if f.exists():
             f.unlink()
     conn = db.connect(live)

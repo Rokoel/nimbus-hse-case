@@ -3,6 +3,7 @@
     python run.py                # Windows: py run.py
     python run.py --rebuild      # rebuild from the data pack
     python run.py --port 9000 --no-browser
+    python run.py --classifier tfidf   # the TF-IDF candidate, in its own database (var/nimbus-tfidf.sqlite3)
 """
 import argparse
 import sys
@@ -14,7 +15,7 @@ import errno  # noqa: E402
 import threading  # noqa: E402
 import webbrowser  # noqa: E402
 
-from nimbus import build, web  # noqa: E402
+from nimbus import build, config, web  # noqa: E402
 
 
 def main() -> None:
@@ -24,7 +25,17 @@ def main() -> None:
     ap.add_argument("--rebuild", action="store_true", help="rebuild the database from the data pack")
     ap.add_argument("--no-browser", action="store_true", help="do not open a browser window")
     ap.add_argument("--build-only", action="store_true", help="build the database and exit")
+    ap.add_argument("--classifier", choices=("rules", "tfidf"), default=None,
+                    help="rules (released, default) or tfidf (candidate; uses its own database)")
     args = ap.parse_args()
+    if args.classifier:
+        config.CLASSIFIER = args.classifier
+    if config.CLASSIFIER != "rules":
+        if not config.TFIDF_ARTIFACT.exists():
+            sys.exit(f"No model artifact at {config.TFIDF_ARTIFACT}: run evaluation/train_tfidf.py first.")
+        config.DB_PATH = config.VAR_DIR / f"nimbus-{config.CLASSIFIER}.sqlite3"
+        print(f"Candidate classifier '{config.CLASSIFIER}': using {config.DB_PATH.name}, separate from the "
+              f"released digest.")
 
     build.ensure_db(force=args.rebuild)
     if args.build_only:

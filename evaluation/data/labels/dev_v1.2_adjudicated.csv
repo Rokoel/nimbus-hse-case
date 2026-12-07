@@ -1,0 +1,44 @@
+record_id,topics,residual,rule
+ch8fbcfc3,payment_stuck,,payment_stuck v1.2: a payment returned after a week counts as held-up money.
+ch3808bc3,,no_issue,Information question about where to see fees; the added frustration states no concrete problem (no_issue).
+rv5ced7de,home_navigation,,home_navigation v1.1: recent searches disappearing counts as a familiar item that vanished.
+rv468f433,home_navigation,,home_navigation v1.1: recent searches that disappeared count.
+ch749fea7,payment_stuck,,payment_stuck v1.2: a payment returned after a week counts as held-up money.
+ch5d477b4,,no_issue,Information question about where to see fees; the added frustration states no concrete problem (no_issue).
+chab2f0b3,,no_issue,cashback_missing v1.2: pending-cashback question with frustration only (closing account) is no_issue.
+ch45b53fb,payment_stuck,,payment_stuck v1.2: a payment returned after a week counts as held-up money.
+chf3abc7a,,no_issue,cashback_missing v1.2: pending-cashback question without an explicit amount or delay is frustration only.
+ch00a046c,,no_issue,Information question about a fee change with no problem stated (no_issue).
+chfbdb630,payment_stuck,,payment_stuck v1.1: the named ticket purchase went through in the end after a wait.
+rv0a260b8,payment_stuck,,payment_stuck v1.2: biller not found and payment returned after a week counts; resolved problems still count.
+chb711239,,no_issue,cashback_missing v1.2: 'a few dollars but it is my money' is frustration only.
+ch8f86450,,no_issue,Information question about where to see fees; the added frustration states no concrete problem (no_issue).
+rva22c46d,home_navigation,,home_navigation v1.1: recent searches disappearing counts as a familiar item that vanished.
+ch00de594,cashback_missing;cashback_rules,,No cashback credited for a category is cashback_missing; much lower than the usual amount is cashback_rules.
+rv8863a86,,no_issue,A bare number states no problem; unhappiness cannot be inferred from the rating (evidence not guesswork).
+rv88bc868,,no_issue,Punctuation-only text is present but states no problem (no_issue rather than empty).
+ch4658492,payment_stuck;cashback_missing,,Payment returned after a week (payment_stuck v1.2) and pending cashback with an explicit $24 shortfall (cashback_missing v1.2).
+ch4e8cd34,payment_stuck,,payment_stuck v1.1: the named parking payment did not start and went through only after a wait.
+rvbb65b53,payment_stuck,,payment_stuck v1.2: biller not found and payment returned after a week counts; sarcasm counts.
+rva7b9d47,,no_issue,A bare 'no' states no problem and no clear unhappiness (no_issue).
+cha4be3ce,,no_issue,home_navigation exclude v1.2: a generic receipt-download question is a how-to request.
+rv65d922c,payment_stuck,,payment_stuck v1.2: biller not found and payment returned after a week counts.
+ch9dcda8a,payment_stuck,,payment_stuck v1.1: the named ticket purchase went through in the end after a wait.
+chf018d7d,cashback_missing,,Fuel cashback not credited is cashback_missing; the is-it-true pharmacies question is a rules question without a complaint.
+chd74e0f7,cashback_missing;cashback_rules,,No cashback credited for fuel is cashback_missing; much lower than the usual amount is cashback_rules.
+ch5e0e19b,,vague,Unhappy about an unsolved problem that is never named (vague).
+chc552869,,no_issue,cashback_missing v1.2: pending-cashback question with frustration only (closing account) is no_issue.
+chd9c8e2d,,no_issue,Welcome-bonus timing question with frustration only states no problem (no_issue).
+chd861a6a,,other_issue,Pending-cashback question is frustration only (v1.2); app not opening after the update (white screen) is other_issue.
+ch239e911,,no_issue,home_navigation exclude v1.2: a generic receipt-download question is a how-to request.
+ch79d1de1,cashback_missing;cashback_rules,,Wanting old conditions back is cashback_rules; groceries cashback not credited is cashback_missing.
+ch077dfa0,,no_issue,cashback_missing v1.2: pending-cashback question without an explicit amount or delay is frustration only.
+ch6929552,,other_issue,Asking when the identity verification problem will be fixed reports a verification problem (other_issue).
+rve071fee,home_navigation,,home_navigation v1.1: recent searches disappearing counts; the workaround is not on its own.
+rv31749ab,,no_issue,Punctuation-only text is present but states no problem (no_issue rather than empty).
+rv5d21d43,,vague,Blaming the redesign without a stated finding or reaching problem gives too little detail (vague).
+ch0d91910,cashback_missing,,No groceries cashback with $5.98 less than promised is cashback_missing; the is-it-true pharmacies question is a rules question without a complaint; card delivery is not a topic.
+rv085646e,,no_issue,A lukewarm remark states no problem (no_issue).
+rv8c48e9a,,no_issue,A lukewarm remark states no problem (no_issue).
+chb2e94bc,,no_issue,Information question about a fee change with no problem stated (no_issue).
+rv2a167f4,,no_issue,A bare number states no problem; unhappiness cannot be inferred from the rating (evidence not guesswork).
