@@ -1,0 +1,4 @@
+- 2026-12-07T20:36:42: scored test, pilot with code/rules aaf1e5ae73c9647f, taxonomy 1.0.0
+- 2026-12-07T20:43:06: scored test, pilot with code/rules aaf1e5ae73c9647f, taxonomy 1.0.0
+- 2026-12-07T20:43:07: scored pilot with code/rules aaf1e5ae73c9647f, taxonomy 1.0.0
+- Note added 2026-12-07: the 20:43:06 line is a reproduction run, made while packaging (only db.py and web.py had changed; neither is part of the locked hash). Same code/rules hash, same labels, identical numbers. The test set was looked at once, at 20:36:42. From here on, evaluate.py labels such re-runs itself.

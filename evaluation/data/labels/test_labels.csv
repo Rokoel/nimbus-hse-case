@@ -1,0 +1,801 @@
+record_id,topics,residual,labeler,note
+rv7628590,,no_issue,stand-in-A,
+ch780cee2,,other_issue,stand-in-A,transfer to wrong number
+chbf78425,,other_issue,stand-in-A,bank transfer delayed; transfers excluded from payment_stuck
+chfe5dd1d,,no_issue,stand-in-A,
+ch92038d0,,other_issue,stand-in-A,unresolved-by-support complaint = concrete non-topic problem
+ch1cd9fdf,,no_issue,stand-in-A,
+chb77fe55,,vague,stand-in-A,
+ch27f49bd,,vague,stand-in-A,"""Help"" alone: implies a problem, no detail"
+ch78e9071,,other_issue,stand-in-A,verification
+rvc9d4538,,no_issue,stand-in-A,
+rv726e6f1,,no_issue,stand-in-A,
+ch2d88df3,,other_issue,stand-in-A,
+ch965a446,,no_issue,stand-in-A,
+ch448d905,,no_issue,stand-in-A,cancel-payment question; no problem or hang stated
+rv720896d,,no_issue,stand-in-A,feature wish
+chb02a6b8,,other_issue,stand-in-A,
+rv5066ef7,,no_issue,stand-in-A,
+rvdf547b8,,no_issue,stand-in-A,
+chcc228eb,,other_issue,stand-in-A,
+rv7f1a288,,no_issue,stand-in-A,
+ch8ba6a69,,no_issue,stand-in-A,
+chd157d63,,other_issue,stand-in-A,referral bonus excluded
+rv99400f6,,other_issue,stand-in-A,welcome bonus is Growth -> other_issue
+rv19cf459,cashback_rules,,stand-in-A,
+rv21ef2bd,,other_issue,stand-in-A,notifications; workaround line not navigation
+cha376ba8,,other_issue,stand-in-A,transfer to wrong number
+ch8cacb37,,other_issue,stand-in-A,
+rva8b6f4b,,no_issue,stand-in-A,
+rv03d3b87,,no_issue,stand-in-A,
+chd98b92f,,other_issue,stand-in-A,login/PIN; no payment hang stated
+ch68e7525,,no_issue,stand-in-A,how-to question
+rv47222e1,,no_issue,stand-in-A,
+rv31e5a95,,other_issue,stand-in-A,fees
+ch0dd7fba,payment_stuck,,stand-in-A,
+rv85e2418,,no_issue,stand-in-A,
+ch322e688,,other_issue,stand-in-A,
+rv98ddf84,,other_issue,stand-in-A,
+rv1dae7b7,,vague,stand-in-A,
+rv6267c4b,,vague,stand-in-A,unspecified grievance; could be fees or cashback
+rv4fde115,,no_issue,stand-in-A,
+rv947e7cd,,empty,stand-in-A,
+ch15826fc,cashback_missing,,stand-in-A,
+ch92cc60e,cashback_missing,,stand-in-A,
+rvbced3ca,,empty,stand-in-A,
+rvcf4bb6a,,no_issue,stand-in-A,
+chadc1918,,no_issue,stand-in-A,
+rv0d17cff,,no_issue,stand-in-A,
+chfbddbf7,,no_issue,stand-in-A,
+ch69d12fa,,other_issue,stand-in-A,
+ch00770a2,cashback_rules,,stand-in-A,"""Nobody told me about the $10 cap"" positive example"
+chc0c8d4c,,no_issue,stand-in-A,
+ch03663b9,,no_issue,stand-in-A,
+ch6c6d008,,other_issue,stand-in-A,
+che24e777,,no_issue,stand-in-A,
+rv03439d0,,other_issue,stand-in-A,card declined
+rv04ad4f3,,no_issue,stand-in-A,
+chc47a80f,,other_issue,stand-in-A,ticket bought but won't open; not a hang
+che6243ab,,other_issue,stand-in-A,
+rv7eb3092,,empty,stand-in-A,
+rv866c82d,,other_issue,stand-in-A,
+rvf3423a8,,vague,stand-in-A,
+ch382d2ac,,other_issue,stand-in-A,
+chd6b41fc,,no_issue,stand-in-A,
+ch65b4d73,,other_issue,stand-in-A,
+rvbf93fb3,,other_issue,stand-in-A,search quality excluded from navigation
+rva873fd1,,no_issue,stand-in-A,
+ch2b6e756,,other_issue,stand-in-A,parking session failed to start; no hang/pending stated
+ch0d62a4a,,no_issue,stand-in-A,
+rvbb7ea3f,,no_issue,stand-in-A,
+rva6c21a2,,no_issue,stand-in-A,
+chc0d7cb9,,no_issue,stand-in-A,
+ch9acb769,,other_issue,stand-in-A,
+ch4507b05,,no_issue,stand-in-A,
+rvef74939,,other_issue,stand-in-A,app size
+rv476cc57,,no_issue,stand-in-A,
+ch28d550e,,other_issue,stand-in-A,
+rvdac7cd7,,empty,stand-in-A,
+ch849a604,,other_issue,stand-in-A,verification pending excluded
+rv5b5fa93,home_navigation,,stand-in-A,
+chb1cd7a8,,other_issue,stand-in-A,
+rv6043f8c,,no_issue,stand-in-A,
+rv633844a,,no_issue,stand-in-A,
+chdfd1fe4,,other_issue,stand-in-A,
+rv67d0f8f,,no_issue,stand-in-A,
+ch14fd91d,,other_issue,stand-in-A,
+rvf6d327f,,no_issue,stand-in-A,
+ch4d3401d,,other_issue,stand-in-A,fee change question -> fees
+rve6e0b86,,no_issue,stand-in-A,
+ch1ff8026,,no_issue,stand-in-A,how-to question about receipts; not 'where did it go'
+ch598cf96,,other_issue,stand-in-A,
+rvaafa986,,no_issue,stand-in-A,
+rv514a3dd,,vague,stand-in-A,
+ch3496002,,no_issue,stand-in-A,
+cheb39f3a,,no_issue,stand-in-A,
+ch03fe156,,other_issue,stand-in-A,fees
+rv0aa08eb,,no_issue,stand-in-A,
+chb344891,,no_issue,stand-in-A,
+ch08606c5,,no_issue,stand-in-A,
+rv9b91a8d,,no_issue,stand-in-A,
+rvba62bca,,other_issue,stand-in-A,
+rv7385db3,,no_issue,stand-in-A,
+ch17f82af,,other_issue,stand-in-A,
+rv4665c4a,,no_issue,stand-in-A,
+ch98bc6ee,,other_issue,stand-in-A,payment fails; no hang/pending stated
+rva92a830,,no_issue,stand-in-A,
+rve981f75,,other_issue,stand-in-A,redesign blamed for other fault (navigation exclusion)
+ch960db27,,other_issue,stand-in-A,payment fails; no hang/pending stated
+chdf30481,,other_issue,stand-in-A,
+rvdaf54cc,payment_stuck,,stand-in-A,
+che1bebe4,,other_issue,stand-in-A,
+rvbe984ec,,no_issue,stand-in-A,
+ch1dfc624,,no_issue,stand-in-A,
+ch0fb91fb,,no_issue,stand-in-A,
+chdb8b7a4,,no_issue,stand-in-A,praise; negation rule
+rv59f09a5,,no_issue,stand-in-A,
+rv257b987,,other_issue,stand-in-A,outdated FAQ; not a finding problem
+ch5df9717,,no_issue,stand-in-A,
+cheada08d,,other_issue,stand-in-A,transfer in review excluded
+rv65d922c,,other_issue,stand-in-A,biller not found/returned; wrong-biller exclusion
+ch94e8c89,,other_issue,stand-in-A,
+ch5b8f6e8,,no_issue,stand-in-A,
+rvcf2853f,,no_issue,stand-in-A,
+rv5289123,,no_issue,stand-in-A,
+rvfbcf45c,,other_issue,stand-in-A,
+ch6298002,,other_issue,stand-in-A,
+rv2dbb89f,,other_issue,stand-in-A,payment gave up without hang stated; login issue
+rv5afd87e,,other_issue,stand-in-A,
+rv7d25c66,,no_issue,stand-in-A,
+ch3f6b007,,other_issue,stand-in-A,
+ch21fab2a,,no_issue,stand-in-A,card-freeze how-to
+ch3872ed3,,other_issue,stand-in-A,
+rv7ec85bd,,vague,stand-in-A,
+rva0c301a,home_navigation,,stand-in-A,
+rv4ded36b,,vague,stand-in-A,
+rv49e57b4,,other_issue,stand-in-A,
+ch779b836,payment_stuck,,stand-in-A,
+ch4d0b63a,,no_issue,stand-in-A,
+rv2267aff,,no_issue,stand-in-A,
+chd49a775,,other_issue,stand-in-A,
+rvfb1d411,,other_issue,stand-in-A,start-up freeze excluded
+ch8b2f88a,,no_issue,stand-in-A,
+rvffd2fe6,,no_issue,stand-in-A,neutral remark about support; no problem stated
+rvb273a18,,no_issue,stand-in-A,
+rve5fcc39,,no_issue,stand-in-A,
+chf3251e3,,other_issue,stand-in-A,
+rv420f5cc,,other_issue,stand-in-A,slow app; payment gave up without hang stated
+ch7c96934,,other_issue,stand-in-A,
+rv19119d8,payment_stuck,,stand-in-A,
+rv7dc2651,,empty,stand-in-A,
+rv5d3c341,,no_issue,stand-in-A,
+ch40876c2,,other_issue,stand-in-A,
+chd15d2dc,,other_issue,stand-in-A,support non-response = concrete non-topic problem
+ch6a67503,,other_issue,stand-in-A,
+rvf7cc8e4,,no_issue,stand-in-A,
+rvb42fc2d,,no_issue,stand-in-A,
+rv0f0d74b,,no_issue,stand-in-A,
+rved00dd1,,empty,stand-in-A,
+ch6542f3f,,other_issue,stand-in-A,plan change delay not a stated payment hang
+rv9f8f2b5,,no_issue,stand-in-A,
+rvc11a42b,,no_issue,stand-in-A,
+rvb9f42a7,,no_issue,stand-in-A,
+rv4010fe4,,no_issue,stand-in-A,
+ch3a13804,,other_issue,stand-in-A,
+ch66aae66,,no_issue,stand-in-A,rules question without complaint
+ch19f4782,,no_issue,stand-in-A,
+rv3bc158a,,no_issue,stand-in-A,
+rv8d25a60,,vague,stand-in-A,spam-like loss claim with no detail
+rv1ad38a8,,no_issue,stand-in-A,
+rv310538e,,vague,stand-in-A,"""why"" alone"
+rv73a24a3,home_navigation,,stand-in-A,
+rvf49e49e,,no_issue,stand-in-A,
+che8220b7,,other_issue,stand-in-A,
+rv36913da,,other_issue,stand-in-A,
+rvddaa5a2,payment_stuck,,stand-in-A,biller payment took days; money out with unclear status
+che020cf2,,other_issue,stand-in-A,transfer processing excluded
+chbca95db,,other_issue,stand-in-A,chat closed without answer = concrete non-topic problem
+rv0bb60e8,,other_issue,stand-in-A,
+rv931ea61,,no_issue,stand-in-A,
+rv5550e3d,,other_issue,stand-in-A,redesign blamed for login fault
+rv623f506,,no_issue,stand-in-A,
+rv5de8b7b,,other_issue,stand-in-A,search quality excluded
+rvf9de9fd,,no_issue,stand-in-A,
+chb5ed85b,,other_issue,stand-in-A,
+rv4ed7ac0,,vague,stand-in-A,unhappy plea with no detail
+rvea4f55a,payment_stuck,,stand-in-A,
+ch9921b55,payment_stuck,,stand-in-A,
+rv9bd7054,,no_issue,stand-in-A,
+ch4f3d329,,no_issue,stand-in-A,
+che16a89c,,no_issue,stand-in-A,
+ch81b7bc9,,other_issue,stand-in-A,referral pending excluded
+rv7d270b6,,no_issue,stand-in-A,
+ch9f3b0e1,,no_issue,stand-in-A,
+ch128e206,,no_issue,stand-in-A,
+ch73440ee,,other_issue,stand-in-A,
+rv1cdfd52,,no_issue,stand-in-A,
+ch3b146af,,other_issue,stand-in-A,parking failed to start; no hang/pending stated
+rv543b822,,other_issue,stand-in-A,slow app
+ch9dcda8a,,other_issue,stand-in-A,"""went through after N minutes"" not tied to a payment hang"
+rv62a685c,,no_issue,stand-in-A,
+ch942bb02,payment_stuck,,stand-in-A,payment status unclear
+rvaa6f56a,payment_stuck,,stand-in-A,
+cha7898fc,,no_issue,stand-in-A,
+rve0eda7f,,other_issue,stand-in-A,
+ch39dadad,,other_issue,stand-in-A,
+che99fadc,cashback_missing,,stand-in-A,
+ch5678488,,no_issue,stand-in-A,cancel-payment question; no problem stated
+chf55e254,,no_issue,stand-in-A,
+ch5ee546f,,other_issue,stand-in-A,transfer review excluded
+chc0ec988,,other_issue,stand-in-A,paid but no policy delivered; no hang/pending stated
+rvf83cccd,,other_issue,stand-in-A,biller missing from list ~ search-quality exclusion
+rv49c09a1,,other_issue,stand-in-A,support queue wait = concrete non-topic problem
+rve7044bc,,no_issue,stand-in-A,
+rvd7bebb5,,other_issue,stand-in-A,bank transfer delay excluded
+chaaba104,,other_issue,stand-in-A,
+ch40f0178,,no_issue,stand-in-A,how-to (pin service) excluded
+rv8fe7727,cashback_missing,,stand-in-A,
+ch862b458,,other_issue,stand-in-A,
+chab949f2,,other_issue,stand-in-A,referral pending excluded
+ch7a52dce,,no_issue,stand-in-A,
+ch6e38049,,other_issue,stand-in-A,
+ch3b57f90,,no_issue,stand-in-A,
+rvddc3a3b,,no_issue,stand-in-A,
+rv9efb258,,no_issue,stand-in-A,
+rv2670704,,other_issue,stand-in-A,fees + login
+rv0d294f8,,no_issue,stand-in-A,customisation wish excluded
+rv93b5c52,,no_issue,stand-in-A,
+rv803a772,,no_issue,stand-in-A,
+rv6de42ac,,no_issue,stand-in-A,
+rvaa36ac1,,other_issue,stand-in-A,double plan renewal; no hang/pending stated
+ch725def0,,no_issue,stand-in-A,
+rvabdc068,,no_issue,stand-in-A,
+rve09abf9,,vague,stand-in-A,
+che59c86c,,other_issue,stand-in-A,search quality excluded
+cha0c2c48,,other_issue,stand-in-A,
+ch421349a,,no_issue,stand-in-A,
+rv504a3ce,,empty,stand-in-A,
+rv68979e7,,empty,stand-in-A,
+chd3765ce,,no_issue,stand-in-A,
+rvfc21536,,no_issue,stand-in-A,
+rv6dbcc2c,,no_issue,stand-in-A,
+ch6c2c128,,other_issue,stand-in-A,
+ch4658492,,other_issue,stand-in-A,returned payment + cashback timing question; no hang stated
+ch2ef3a25,,other_issue,stand-in-A,transfer processing excluded
+ch3f79d09,,other_issue,stand-in-A,
+ch5717e26,,no_issue,stand-in-A,
+ch6add1a6,,no_issue,stand-in-A,
+rvf18aeb7,,other_issue,stand-in-A,fees
+chf6e7fd9,,no_issue,stand-in-A,
+rv493f1a9,,no_issue,stand-in-A,
+chd9e66f4,,no_issue,stand-in-A,
+rv2178368,,no_issue,stand-in-A,
+ch3e19ed4,,other_issue,stand-in-A,
+chc105737,,no_issue,stand-in-A,
+rv9536d41,,other_issue,stand-in-A,
+chdf3590b,,other_issue,stand-in-A,
+rv8cf92bb,,no_issue,stand-in-A,
+chcef78af,,no_issue,stand-in-A,
+ch1369392,,no_issue,stand-in-A,
+rv3f06bc2,,empty,stand-in-A,
+rve2c7fb9,,no_issue,stand-in-A,
+ch488216e,,no_issue,stand-in-A,
+ch837b419,,no_issue,stand-in-A,
+rvc0c0ac1,,empty,stand-in-A,
+rv3aed5b3,,no_issue,stand-in-A,
+rv3a5e689,,no_issue,stand-in-A,feature wish
+rve451d8e,,empty,stand-in-A,
+ch42cb312,payment_stuck,,stand-in-A,
+ch3e9a52d,,other_issue,stand-in-A,
+ch082c2a8,,no_issue,stand-in-A,
+rvdcd0c15,,vague,stand-in-A,
+ch762f102,,no_issue,stand-in-A,
+rv04a5e74,,vague,stand-in-A,"""Payments don't work as usual"" = vague example"
+rv0f95b63,,no_issue,stand-in-A,
+chd886620,,no_issue,stand-in-A,
+rv28cd7b7,,other_issue,stand-in-A,
+rvfaeb99d,home_navigation,,stand-in-A,
+rv2a36c67,,other_issue,stand-in-A,
+rvcabf44e,,no_issue,stand-in-A,customisation wish excluded
+rv50de3bb,,empty,stand-in-A,
+ch812d19c,,other_issue,stand-in-A,
+rv027a907,,no_issue,stand-in-A,
+rv113a4a7,,no_issue,stand-in-A,
+rvcd2759e,,no_issue,stand-in-A,
+chd4f8ce8,,no_issue,stand-in-A,
+rv86d83f8,home_navigation,,stand-in-A,
+rv79bbeed,cashback_missing,,stand-in-A,
+ch53b544d,,no_issue,stand-in-A,
+rv591d02e,,no_issue,stand-in-A,
+rvef25e15,,other_issue,stand-in-A,"""slow"" names a performance problem"
+rv8717a00,,vague,stand-in-A,
+rv0a260b8,,other_issue,stand-in-A,biller not found/returned; wrong-biller exclusion
+ch803e903,,no_issue,stand-in-A,
+ch7d5f603,,no_issue,stand-in-A,
+rv28c312f,,no_issue,stand-in-A,
+rvfc50a49,,no_issue,stand-in-A,
+rv3417256,,other_issue,stand-in-A,
+chaae2372,,other_issue,stand-in-A,support reply wait = concrete non-topic problem
+rv63f90fd,,vague,stand-in-A,
+rvd8ea3c9,,no_issue,stand-in-A,
+rv0f24236,,no_issue,stand-in-A,
+rv3d3fba4,,no_issue,stand-in-A,
+ch1b86137,,no_issue,stand-in-A,
+chcc19a48,,other_issue,stand-in-A,
+rv36c30a7,,no_issue,stand-in-A,
+rv33d2c4d,,vague,stand-in-A,spam-like loss claim with no detail
+ch3fa41ea,,other_issue,stand-in-A,support non-response = concrete non-topic problem
+chd20f801,,no_issue,stand-in-A,
+rvcd14db2,,no_issue,stand-in-A,
+chd203086,,no_issue,stand-in-A,
+ch79c5172,,no_issue,stand-in-A,
+ch0fc1cda,,other_issue,stand-in-A,chat closed without answer = concrete non-topic problem
+rvc8ec154,,empty,stand-in-A,
+rvaedb71b,,no_issue,stand-in-A,
+chccb191d,home_navigation,,stand-in-A,codebook positive: where is the list of all services
+rv2aaf82c,home_navigation,,stand-in-A,
+ch9c354ba,,other_issue,stand-in-A,
+chb1aa7fa,,other_issue,stand-in-A,transfer processing excluded
+rvb707bd3,,empty,stand-in-A,
+rvb1c9656,,vague,stand-in-A,"""no"" alone read as negative"
+rv54d65fa,,vague,stand-in-A,
+ch67ebe9a,,other_issue,stand-in-A,
+chacf8c29,,other_issue,stand-in-A,
+rv4a0eb63,,no_issue,stand-in-A,
+ch67cd7c5,,other_issue,stand-in-A,unresolved-by-support complaint = concrete non-topic problem
+rv9eed59e,,no_issue,stand-in-A,
+rv0da88c8,,other_issue,stand-in-A,redesign blamed for other fault
+rv644eb16,,no_issue,stand-in-A,
+rv80b1d26,,other_issue,stand-in-A,
+rv168b3ba,,other_issue,stand-in-A,
+che3af75c,,no_issue,stand-in-A,
+chefeec2f,,other_issue,stand-in-A,fees
+ch4f926e4,,no_issue,stand-in-A,cancel-payment question; no problem stated
+ch05e563f,,other_issue,stand-in-A,parking failed to start; no hang/pending stated
+ch8a9f256,,vague,stand-in-A,"""Help"" alone: implies a problem, no detail"
+chc3c42d9,,other_issue,stand-in-A,
+rv5cf1f36,,other_issue,stand-in-A,transfer limits complaint
+rve071fee,,other_issue,stand-in-A,search quality; workaround line alone not navigation
+ch2e23d9d,,no_issue,stand-in-A,
+ch1a797ef,,no_issue,stand-in-A,
+ch96e22ef,,other_issue,stand-in-A,support non-response = concrete non-topic problem
+ch44bee91,,no_issue,stand-in-A,
+chfac91bf,,no_issue,stand-in-A,how-to question about receipts
+chff07779,payment_stuck,,stand-in-A,
+ch894e5b2,payment_stuck,,stand-in-A,biller did not receive; money out with unclear status
+rv00f861a,,empty,stand-in-A,
+ch4e8cd34,,other_issue,stand-in-A,"parking failed; ""went through after N minutes"" no stated hang"
+chfd17f99,,other_issue,stand-in-A,
+ch094a3dc,,no_issue,stand-in-A,
+rvadd65b2,cashback_rules,,stand-in-A,Nimbus Plus downgrade complaint
+rv3e603ac,,other_issue,stand-in-A,
+ch1c7a9f2,,other_issue,stand-in-A,
+rv966071b,,no_issue,stand-in-A,
+ch80bf4c4,,other_issue,stand-in-A,
+rvf600901,,empty,stand-in-A,
+ch077b02f,,no_issue,stand-in-A,
+chfd1f29d,,other_issue,stand-in-A,
+rv071360c,home_navigation,,stand-in-A,everything moved + could not finish task
+chd5ed96c,,vague,stand-in-A,"""Payments don't work again"" vague; verification is a question"
+cha06d6b3,,vague,stand-in-A,
+ch998de25,cashback_missing,,stand-in-A,
+ch2560a93,cashback_missing,,stand-in-A,not credited/partial; no rules reason stated
+ch72434c8,,no_issue,stand-in-A,
+ch53ca841,,no_issue,stand-in-A,
+rv8c60ce6,,empty,stand-in-A,
+rvd81ecf8,payment_stuck;cashback_rules,,stand-in-A,cashback cut + biller payment took 8 days
+ch1666d15,,other_issue,stand-in-A,
+ch2b813a7,,other_issue,stand-in-A,
+che5a2bd7,home_navigation,,stand-in-A,codebook positive: where is the list of all services
+rvd7a398e,home_navigation,,stand-in-A,
+chdbe9079,,other_issue,stand-in-A,
+chf40ea53,,no_issue,stand-in-A,
+ch94501b4,,other_issue,stand-in-A,support reply wait = concrete non-topic problem
+chec6a22a,home_navigation,,stand-in-A,
+ch4092153,,other_issue,stand-in-A,
+rv8aa71c3,,other_issue,stand-in-A,random logout concrete; payments part vague
+chd4c9b31,,other_issue,stand-in-A,
+chfe6a17c,cashback_missing,,stand-in-A,
+ch6d462c0,,other_issue,stand-in-A,
+ch375dd3f,,no_issue,stand-in-A,
+chf0bfc1a,,other_issue,stand-in-A,parking failed to start; no hang/pending stated
+ch178140a,,no_issue,stand-in-A,
+ch606a0be,,other_issue,stand-in-A,
+che7df0c3,,no_issue,stand-in-A,
+rv1c76b7e,,no_issue,stand-in-A,
+ch67f93bc,,no_issue,stand-in-A,
+ch4a91549,home_navigation,,stand-in-A,codebook positive: where is the list of all services
+chd9d59b2,,other_issue,stand-in-A,
+rv5c13251,,no_issue,stand-in-A,
+ch7d64664,,no_issue,stand-in-A,
+ch12e463f,cashback_missing,,stand-in-A,
+ch12f6c59,,other_issue,stand-in-A,
+ch4998971,,no_issue,stand-in-A,
+rva72eeaa,home_navigation,,stand-in-A,
+ch0c7465b,,other_issue,stand-in-A,
+chf4ecdba,,no_issue,stand-in-A,
+rv11d1436,,other_issue,stand-in-A,transfer delay
+ch64aa944,,other_issue,stand-in-A,
+chb3edab8,cashback_missing,,stand-in-A,
+rvd4ff545,,other_issue,stand-in-A,search quality excluded
+chb1f43bb,,no_issue,stand-in-A,
+rvf628468,,other_issue,stand-in-B,workaround on its own excluded; app shows nothing
+chadb4f83,,other_issue,stand-in-B,transfer under review excluded
+rv6c13b3a,,no_issue,stand-in-B,
+rv1b9c5fd,,no_issue,stand-in-B,feature wish
+rv318c873,,empty,stand-in-B,
+rvfc2b3dc,cashback_rules,,stand-in-B,lower than usual for same spending
+rv06a5ee8,,other_issue,stand-in-B,
+chb2d6f6d,,no_issue,stand-in-B,
+ch4a9c33a,,no_issue,stand-in-B,
+rv4fb0718,,no_issue,stand-in-B,
+rvfd3e3fe,,no_issue,stand-in-B,
+chf8521fe,,other_issue,stand-in-B,
+rv0f438f8,,no_issue,stand-in-B,
+ch8c7791c,,other_issue,stand-in-B,
+chbc38edf,,no_issue,stand-in-B,
+rvd3f4558,,vague,stand-in-B,scam-recovery spam; no concrete issue named
+ch983757e,,no_issue,stand-in-B,
+rv647c452,,no_issue,stand-in-B,
+rv74cd64b,,other_issue,stand-in-B,
+rvfd9a31f,,other_issue,stand-in-B,slowness is a nameable issue; not vague
+rveb91cc4,payment_stuck,,stand-in-B,
+rv74ea84a,,empty,stand-in-B,
+rv39a2a45,,other_issue,stand-in-B,
+che42b843,payment_stuck,,stand-in-B,
+ch86ba881,,no_issue,stand-in-B,
+ch6ac5efc,,other_issue,stand-in-B,support closed chat = concrete problem
+rv8fc91d2,,no_issue,stand-in-B,
+rv3d035d0,home_navigation,,stand-in-B,
+rv3fbae43,,no_issue,stand-in-B,
+ch9cbb420,,no_issue,stand-in-B,
+chfd28592,,other_issue,stand-in-B,
+ch34cd15a,,other_issue,stand-in-B,
+ch28f5089,,other_issue,stand-in-B,support delay counted as concrete problem
+ch7e1de55,cashback_missing,,stand-in-B,
+cha0de115,,other_issue,stand-in-B,
+ch2d52b5f,,other_issue,stand-in-B,
+ch5268089,,no_issue,stand-in-B,
+rv4f18183,,no_issue,stand-in-B,gibberish text; no problem stated
+rv63f9da2,,no_issue,stand-in-B,
+ch4c3ceaf,,no_issue,stand-in-B,
+chdefd56d,,other_issue,stand-in-B,
+rv900d04f,,no_issue,stand-in-B,
+rvab758a7,,other_issue,stand-in-B,crash named so not vague
+rvdbebfc9,home_navigation,,stand-in-B,sarcasm: paying a bill is a treasure hunt
+chce95047,cashback_rules,,stand-in-B,question reports category removal
+chb5b0a97,,other_issue,stand-in-B,
+ch1d0793b,payment_stuck;cashback_missing,,stand-in-B,failed payment but money still held = pending
+chd1c8856,payment_stuck,,stand-in-B,
+rvb6019a7,,vague,stand-in-B,
+chf722f9a,,no_issue,stand-in-B,
+rv1d46c9b,,no_issue,stand-in-B,
+rvf73cf1e,home_navigation;cashback_rules,,stand-in-B,
+rvaf5328e,,empty,stand-in-B,
+rvc1fd366,,no_issue,stand-in-B,
+chdb513e5,,no_issue,stand-in-B,
+chf1f2421,,other_issue,stand-in-B,
+rv53c004d,,empty,stand-in-B,
+rv22ee2c5,,no_issue,stand-in-B,
+chc6ee4f4,,other_issue,stand-in-B,
+ched6561e,home_navigation,,stand-in-B,
+che508079,,no_issue,stand-in-B,pending-cashback question; only tone not complaint
+rvf2a1e1b,cashback_rules,,stand-in-B,
+rve90c558,,no_issue,stand-in-B,
+ch5156785,,other_issue,stand-in-B,referral bonus excluded
+chbd4418b,,other_issue,stand-in-B,
+ch7fec236,,no_issue,stand-in-B,
+ch1016bc7,,other_issue,stand-in-B,
+ch3ab557d,,no_issue,stand-in-B,
+ch1258d52,,no_issue,stand-in-B,
+rv7f2133e,,empty,stand-in-B,
+chae8bf35,cashback_missing,,stand-in-B,
+rv21f3e0b,,other_issue,stand-in-B,
+rv814cf7a,payment_stuck,,stand-in-B,
+chca637c0,,no_issue,stand-in-B,customisation wish
+rv0928c42,,no_issue,stand-in-B,
+chd82ba81,,other_issue,stand-in-B,
+rva00b2b2,,other_issue,stand-in-B,
+rva6015c3,,no_issue,stand-in-B,
+rv53a7c30,,no_issue,stand-in-B,
+rv4558850,,no_issue,stand-in-B,
+cha32f5d1,,other_issue,stand-in-B,
+ch4804b60,,no_issue,stand-in-B,
+rv7a770a9,,other_issue,stand-in-B,
+rv9bf3891,,no_issue,stand-in-B,
+rva5f198f,,no_issue,stand-in-B,
+rvc7d4927,,other_issue,stand-in-B,
+rv35be325,,no_issue,stand-in-B,
+rve9634cd,,other_issue,stand-in-B,search quality excluded
+rv27011fd,,no_issue,stand-in-B,
+ch160286e,,other_issue,stand-in-B,
+rv42ba8b7,,no_issue,stand-in-B,
+cha7e5758,,other_issue,stand-in-B,
+rvbddea7f,payment_stuck,,stand-in-B,
+chb25dea6,,other_issue,stand-in-B,
+rvd4e5aa7,,no_issue,stand-in-B,
+chc8ccef9,,other_issue,stand-in-B,bought pack not activated; no hang or pending
+chb2e94bc,,other_issue,stand-in-B,fees
+rv105f3d4,,vague,stand-in-B,
+rvf230fff,,other_issue,stand-in-B,transfer hangs in review excluded
+chc89d810,payment_stuck,,stand-in-B,unsure payment went through = status unclear
+ch5fad12e,,other_issue,stand-in-B,referral pending excluded
+rv987dde9,,no_issue,stand-in-B,
+ch886b802,,other_issue,stand-in-B,
+ch94631e6,payment_stuck,,stand-in-B,
+rvbf8634e,,no_issue,stand-in-B,
+rve2b6f51,,no_issue,stand-in-B,
+cha518024,,no_issue,stand-in-B,
+rvffb3907,,other_issue,stand-in-B,
+ch9f4ecf7,cashback_rules,,stand-in-B,
+ch02c3bf3,,other_issue,stand-in-B,could not pay = failed; no hang stated
+rvfea8907,home_navigation,,stand-in-B,
+ch346f500,cashback_missing,,stand-in-B,
+cha0a80f2,,no_issue,stand-in-B,
+rv48dc793,,no_issue,stand-in-B,
+rv8fb5812,,no_issue,stand-in-B,
+ch658b8b2,,no_issue,stand-in-B,
+ch71ae5cf,,no_issue,stand-in-B,
+rvb44a77f,,other_issue,stand-in-B,
+rvb079374,,no_issue,stand-in-B,
+ch1366d96,,no_issue,stand-in-B,
+rvc085a9d,,no_issue,stand-in-B,
+rvc136051,,no_issue,stand-in-B,
+rv0507013,,other_issue,stand-in-B,
+chb05c1e0,,no_issue,stand-in-B,
+rv46045dc,,other_issue,stand-in-B,
+rv6b11b15,,no_issue,stand-in-B,
+rv67f1659,home_navigation,,stand-in-B,
+ch00a046c,,other_issue,stand-in-B,fee change question
+ch8fbcfc3,,other_issue,stand-in-B,returned payment; no explicit pending state
+rvf2faac0,,no_issue,stand-in-B,
+che199b23,cashback_missing,,stand-in-B,
+rv8aab7c0,payment_stuck,,stand-in-B,money taken; payment never completed
+rvb35de8d,,no_issue,stand-in-B,
+ch9d678ce,,other_issue,stand-in-B,transfer; went-through phrase on its own
+rve5c4875,,other_issue,stand-in-B,app bloat named; not vague
+rv9c0a177,home_navigation,,stand-in-B,
+chc1a220e,,no_issue,stand-in-B,
+ch7cd62b1,,vague,stand-in-B,
+ch077dfa0,cashback_missing,,stand-in-B,pending-cashback question plus 'not what was promised' complaint
+rv88151d2,,no_issue,stand-in-B,
+ch6bfbe84,,no_issue,stand-in-B,
+rv2a7baf2,,no_issue,stand-in-B,
+rvf45cc19,,other_issue,stand-in-B,
+rv4a57ec1,,no_issue,stand-in-B,
+rv21387e4,,no_issue,stand-in-B,
+rv9c6bb59,,empty,stand-in-B,
+ch503ef3d,,other_issue,stand-in-B,
+rvf7a3318,,vague,stand-in-B,angry emoji = unhappy without detail
+ch259963d,payment_stuck,,stand-in-B,parking went through after 18 min; context says what waited
+ch4c0193b,,other_issue,stand-in-B,
+che51ddf0,,other_issue,stand-in-B,
+rv9322203,,no_issue,stand-in-B,
+rvae0cd0a,,other_issue,stand-in-B,
+ch594c6f2,,other_issue,stand-in-B,gave up paying = failed; no hang stated
+rv5dc7b54,,no_issue,stand-in-B,
+ch5c8c6af,,no_issue,stand-in-B,
+rv5d2320f,home_navigation,,stand-in-B,
+ch2347372,,no_issue,stand-in-B,
+ch6c0e5f4,,other_issue,stand-in-B,
+ch587ecef,,no_issue,stand-in-B,
+ch932cc2b,,no_issue,stand-in-B,
+chc934879,,other_issue,stand-in-B,
+rvdc9b4e9,,other_issue,stand-in-B,
+ch3c21b11,,other_issue,stand-in-B,
+rvbec3f00,,no_issue,stand-in-B,
+rv7fde0fb,,no_issue,stand-in-B,
+rv8a1d5b6,,vague,stand-in-B,
+rv29a1b2e,,no_issue,stand-in-B,
+ch826e242,,other_issue,stand-in-B,support delay
+ch833ddfb,,no_issue,stand-in-B,
+chf54b21e,,other_issue,stand-in-B,
+rve37bc16,,empty,stand-in-B,
+ch59e1a2d,,no_issue,stand-in-B,
+rv7671baa,,no_issue,stand-in-B,
+rv711fa87,,no_issue,stand-in-B,
+ch8c71f03,,no_issue,stand-in-B,
+rv079c931,,no_issue,stand-in-B,
+rv1c157aa,,no_issue,stand-in-B,
+rv879552d,home_navigation,,stand-in-B,
+chf66f0eb,,other_issue,stand-in-B,
+rv0b98da8,,empty,stand-in-B,
+chff7a70e,,other_issue,stand-in-B,
+ch01846de,,no_issue,stand-in-B,
+ch48903b6,payment_stuck;home_navigation,,stand-in-B,payment status unclear + saved billers not found
+rva5c914b,home_navigation,,stand-in-B,buttons moved
+ch717ab1b,,no_issue,stand-in-B,
+chf7c1fbb,,no_issue,stand-in-B,
+rvb26ca72,,no_issue,stand-in-B,
+rvb1370a4,,vague,stand-in-B,
+rv4e0503e,home_navigation,,stand-in-B,
+rv97f516c,,no_issue,stand-in-B,
+rv6aae093,,vague,stand-in-B,
+ch587fcbd,,no_issue,stand-in-B,
+chdfd4dce,,other_issue,stand-in-B,
+rv1005b3e,,no_issue,stand-in-B,
+rv0ed4a71,home_navigation,,stand-in-B,
+rv518175f,,no_issue,stand-in-B,
+ch52af447,,other_issue,stand-in-B,
+ch7020dcb,,other_issue,stand-in-B,
+ch5f27971,,no_issue,stand-in-B,
+rvf3f6966,,no_issue,stand-in-B,
+ch164a740,,no_issue,stand-in-B,
+rv20db40a,,vague,stand-in-B,angry emoji = unhappy without detail
+ch88c8c89,cashback_missing,,stand-in-B,pending question plus '$ less than promised' complaint
+chae9dcbe,,other_issue,stand-in-B,
+rvb27556e,,vague,stand-in-B,
+ch01977ff,,other_issue,stand-in-B,plastic card delivery excluded
+rvbeb9347,,no_issue,stand-in-B,
+chd903e14,,no_issue,stand-in-B,
+ch1f3163a,,other_issue,stand-in-B,
+ch161d78d,payment_stuck,,stand-in-B,
+rve8baed1,,no_issue,stand-in-B,
+ch86a5d5a,,other_issue,stand-in-B,transfer processing excluded
+ch753bc5a,,other_issue,stand-in-B,
+rva6494e3,cashback_missing,,stand-in-B,
+rv6662de4,,no_issue,stand-in-B,
+ch8e7a09f,payment_stuck,,stand-in-B,failed payment but money still held = pending
+cha4b736d,,other_issue,stand-in-B,
+ch27b5fd5,,other_issue,stand-in-B,plan change not a payment
+chbdc3178,,other_issue,stand-in-B,
+ch91d935e,,no_issue,stand-in-B,
+ch241c186,,other_issue,stand-in-B,
+ch7182be8,,other_issue,stand-in-B,
+rve28c4bf,,empty,stand-in-B,
+ch95e53b2,,other_issue,stand-in-B,
+ch7bab99d,payment_stuck,,stand-in-B,failed at pump but money held = pending
+rvc7e16e5,,no_issue,stand-in-B,
+rvcc38ea1,,no_issue,stand-in-B,
+chca70375,,other_issue,stand-in-B,
+ch4571e37,,no_issue,stand-in-B,
+ch2885f5e,,no_issue,stand-in-B,
+ch711ea95,,other_issue,stand-in-B,
+chd4c8a9f,,other_issue,stand-in-B,
+rv4c59e23,,no_issue,stand-in-B,
+ch2056ec2,home_navigation,,stand-in-B,
+rvcd83893,,other_issue,stand-in-B,
+chf46f400,,other_issue,stand-in-B,double renewal not due to frozen payment
+chfb24253,,other_issue,stand-in-B,
+rv9d3e9e6,,other_issue,stand-in-B,search quality excluded
+rv4fbc065,,empty,stand-in-B,
+rv5b8a926,cashback_missing,,stand-in-B,
+checec849,,no_issue,stand-in-B,
+rv80ff1e6,,no_issue,stand-in-B,
+rvf159212,,no_issue,stand-in-B,
+ch33cc4a3,,other_issue,stand-in-B,
+rvdf8d27d,,no_issue,stand-in-B,
+chf78e937,,other_issue,stand-in-B,
+ch1d25395,,other_issue,stand-in-B,
+rv3f021df,cashback_missing,,stand-in-B,
+rv6f07d7d,,vague,stand-in-B,
+ch54a5910,,no_issue,stand-in-B,
+chbc80a73,,no_issue,stand-in-B,
+rvc642760,,vague,stand-in-B,
+ch0976338,,no_issue,stand-in-B,
+ch04d80d7,,other_issue,stand-in-B,
+rvd856951,,no_issue,stand-in-B,
+ch0cf920d,,other_issue,stand-in-B,
+chce4ddee,payment_stuck,,stand-in-B,unsure payment went through = status unclear
+rv34709ab,,no_issue,stand-in-B,
+ch88f2e0c,,no_issue,stand-in-B,
+rvcce355b,,no_issue,stand-in-B,
+ch1db6c14,,other_issue,stand-in-B,
+rv2d4c325,cashback_missing,,stand-in-B,
+chb3a1186,,other_issue,stand-in-B,
+che83a17c,,other_issue,stand-in-B,
+chbf97428,,no_issue,stand-in-B,
+rv91644ea,,no_issue,stand-in-B,
+rvadb397a,,no_issue,stand-in-B,
+rv2159281,,no_issue,stand-in-B,
+chc5c5917,,other_issue,stand-in-B,
+rv5998606,,no_issue,stand-in-B,
+ch749fea7,,other_issue,stand-in-B,returned payment; no explicit pending state
+rvfec10f5,,empty,stand-in-B,
+rvb5f6e8c,,no_issue,stand-in-B,
+rv65688a0,cashback_rules,,stand-in-B,much lower for same spending
+rv2b87840,,vague,stand-in-B,
+rvd44d2b9,,no_issue,stand-in-B,
+chb7238cd,,other_issue,stand-in-B,
+rvfd1982a,,no_issue,stand-in-B,
+rv5a9e6d8,,no_issue,stand-in-B,
+rve1667d3,,no_issue,stand-in-B,
+ch79d1de1,cashback_rules,,stand-in-B,'only $2 came' = reduced not missing (topic 4)
+rv2aba6cc,,vague,stand-in-B,
+ch0b41a16,,other_issue,stand-in-B,
+rv303ee44,,other_issue,stand-in-B,
+rvf0a071d,,vague,stand-in-B,
+ch04405ee,,no_issue,stand-in-B,
+ch8a9e7cf,,other_issue,stand-in-B,
+rvdf308ed,,no_issue,stand-in-B,
+rvf0c0972,cashback_rules,,stand-in-B,
+rv6c03c1d,,no_issue,stand-in-B,
+rv2a4401a,,no_issue,stand-in-B,
+rv6307f06,payment_stuck,,stand-in-B,
+ch88793a3,,other_issue,stand-in-B,
+rv1994ef0,,no_issue,stand-in-B,
+rv0156656,,other_issue,stand-in-B,
+rvad2ae50,,no_issue,stand-in-B,
+cha969b7f,,other_issue,stand-in-B,
+ch8dc73de,,other_issue,stand-in-B,
+rv0994717,home_navigation,,stand-in-B,
+chbe8d0da,,other_issue,stand-in-B,
+rva400002,,empty,stand-in-B,
+ch33f9be2,payment_stuck,,stand-in-B,
+ch41ac44c,,other_issue,stand-in-B,
+rv95a3df7,,no_issue,stand-in-B,
+ch6218f88,,other_issue,stand-in-B,
+rv59a3ea0,,other_issue,stand-in-B,support delay
+rv427dd94,,no_issue,stand-in-B,
+ch80bb30f,,other_issue,stand-in-B,
+ch8100e96,cashback_missing,,stand-in-B,
+ch7089d48,,other_issue,stand-in-B,
+ch40e3a29,,other_issue,stand-in-B,
+rv00af9c6,,no_issue,stand-in-B,
+ch37baea6,,other_issue,stand-in-B,search quality excluded
+rv508d0e5,,no_issue,stand-in-B,
+ch1f26dec,,other_issue,stand-in-B,
+ch74c45da,,no_issue,stand-in-B,
+chff39f54,,other_issue,stand-in-B,
+rv5e563c3,,other_issue,stand-in-B,
+rv1d1fca2,,no_issue,stand-in-B,
+rv6d76f72,,no_issue,stand-in-B,punctuation only; not empty
+rv694aef5,,no_issue,stand-in-B,
+rv985a7ec,,no_issue,stand-in-B,
+rv21a4d93,,no_issue,stand-in-B,
+rva82ae75,,no_issue,stand-in-B,
+ch883f70d,,no_issue,stand-in-B,
+ch65e0436,,other_issue,stand-in-B,
+rv804ce29,,no_issue,stand-in-B,
+rv0f4d60a,,vague,stand-in-B,
+ch8d311a3,,no_issue,stand-in-B,
+chd50e06b,,other_issue,stand-in-B,parking session not started; no hang or pending
+rv0bb764d,,no_issue,stand-in-B,
+chf8dc0e6,,other_issue,stand-in-B,
+rv2d0fc0e,,other_issue,stand-in-B,app bloat named; not vague
+rva7b9d47,,no_issue,stand-in-B,bare 'no'; no unhappiness stated
+ch299ee9f,,other_issue,stand-in-B,welcome bonus excluded
+ch0a37032,,no_issue,stand-in-B,
+ch6ee2442,,no_issue,stand-in-B,
+rv89c249b,home_navigation,,stand-in-B,
+ch6c2fcf7,,other_issue,stand-in-B,
+ch4f89a36,,other_issue,stand-in-B,support delay
+che2f999e,,no_issue,stand-in-B,
+rve7e12fb,,no_issue,stand-in-B,
+cheb54231,,other_issue,stand-in-B,support delay
+rva5050de,,other_issue,stand-in-B,referral excluded
+ch4217495,home_navigation,,stand-in-B,
+rv163667f,,other_issue,stand-in-B,fees
+rv90fe382,home_navigation,,stand-in-B,
+ch992a2e7,,no_issue,stand-in-B,
+rv26ccb6f,home_navigation,,stand-in-B,
+rv68f3e2b,,other_issue,stand-in-B,redesign blamed for transfer delay
+rvd82433d,,other_issue,stand-in-B,
+ch3a417b9,,other_issue,stand-in-B,
+rv008bcb7,,other_issue,stand-in-B,
+chf7ae0d9,,no_issue,stand-in-B,
+rv963721e,,no_issue,stand-in-B,
+che08bb89,cashback_rules,,stand-in-B,
+ch9d8b453,,other_issue,stand-in-B,
+ch0429e9c,,no_issue,stand-in-B,
+ch2a3349d,,no_issue,stand-in-B,
+ch9c90027,,no_issue,stand-in-B,
+rve3934fb,,no_issue,stand-in-B,
+rvcd0929d,,no_issue,stand-in-B,
+rv51eec5f,,vague,stand-in-B,eye-roll emoji = unhappy without detail
+rv97d7252,,other_issue,stand-in-B,referral excluded
+ch5f93a19,,other_issue,stand-in-B,
+rv21ba979,,no_issue,stand-in-B,
+rvd60ce04,,vague,stand-in-B,
+rv2f77f0f,,no_issue,stand-in-B,
+rvfbe12bb,,empty,stand-in-B,
+rvd05b2ce,,no_issue,stand-in-B,
+che7d34c9,,other_issue,stand-in-B,
+ch83d93cc,,no_issue,stand-in-B,
+rv8b3441f,,no_issue,stand-in-B,
+rv623e228,,no_issue,stand-in-B,
+rv44f4fed,,other_issue,stand-in-B,
+rvbb18bf4,,other_issue,stand-in-B,start-up freeze excluded
+rv38e7b83,home_navigation,,stand-in-B,
+cha7b83c2,,other_issue,stand-in-B,
+rvc9156cf,,vague,stand-in-B,
+rva4c23b7,,no_issue,stand-in-B,
+chd6f5f2c,,no_issue,stand-in-B,
+ch927fc68,,vague,stand-in-B,bare 'Help'; problem implied but not named
+rva1548ed,cashback_rules,,stand-in-B,
+rv4526100,,no_issue,stand-in-B,
+ch4279538,,no_issue,stand-in-B,
+ch2629486,payment_stuck,,stand-in-B,biller did not receive payment = did not complete
+ch461902b,,other_issue,stand-in-B,fees
+rv2fc8f9e,,vague,stand-in-B,
+rv90cc5b4,cashback_rules,,stand-in-B,
+chfa9c0d2,,other_issue,stand-in-B,
+rv0adb399,,vague,stand-in-B,
+chcedddeb,,other_issue,stand-in-B,
+rvd3ca0e1,,other_issue,stand-in-B,
+rv36ee589,,no_issue,stand-in-B,
+rv1d73695,,no_issue,stand-in-B,
+rvc9340c6,,no_issue,stand-in-B,
+ch8579916,home_navigation,,stand-in-B,
+rvf847769,,vague,stand-in-B,
+rv7fe0904,,no_issue,stand-in-B,

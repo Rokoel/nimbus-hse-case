@@ -1,0 +1,401 @@
+record_id,topics,residual,labeler,note
+rv6ec3e08,,no_issue,stand-in-C,
+rv4a8336a,,no_issue,stand-in-C,
+ch91ca038,,no_issue,stand-in-C,question about pending cashback without complaint
+rvc154c6c,,other_issue,stand-in-C,hidden fees -> other_issue
+rv4ebccf1,,no_issue,stand-in-C,
+rv773d69e,,no_issue,stand-in-C,home screen customisation wish
+rveb32eb0,,empty,stand-in-C,
+rvd981d7e,,vague,stand-in-C,
+chb56071a,,no_issue,stand-in-C,card-freeze how-to question
+cha085352,,other_issue,stand-in-C,unanswered support is a concrete problem outside topics
+rva07af39,,other_issue,stand-in-C,
+ch8764025,payment_stuck,,stand-in-C,payment status unclear (needs confirmation it went through)
+che9f9ff3,,other_issue,stand-in-C,person-to-person transfer excluded
+chff74132,,no_issue,stand-in-C,
+rv5482cb0,,other_issue,stand-in-C,inconsistent support answers
+ch2f080df,payment_stuck,,stand-in-C,"failed at pump but money held = pending hold, not plain failure"
+chdef5de3,,other_issue,stand-in-C,verification/ID upload
+ch78ad1de,,other_issue,stand-in-C,verification pending excluded
+rv892e281,,no_issue,stand-in-C,
+rv858ddb6,,no_issue,stand-in-C,
+rv798cbff,,other_issue,stand-in-C,slow app; workaround phrase alone is not navigation
+chb967c8d,,other_issue,stand-in-C,transfer processing excluded
+ch11c874d,cashback_rules,,stand-in-C,
+rv1e3afaa,,no_issue,stand-in-C,
+rv2296e1e,,other_issue,stand-in-C,inconsistent support answers
+chfca03e3,,other_issue,stand-in-C,crash; workaround phrase alone is not navigation
+rvcc974c8,,no_issue,stand-in-C,
+rv801b714,,no_issue,stand-in-C,
+ch5b18a33,payment_stuck,,stand-in-C,"failed at pump but money held = pending hold, not plain failure"
+ch582c2a8,,no_issue,stand-in-C,
+chc826364,,no_issue,stand-in-C,
+rv58754d4,,empty,stand-in-C,
+rv1bf5758,,no_issue,stand-in-C,
+rv39bdac5,cashback_rules,,stand-in-C,
+rv5f715f5,cashback_missing,,stand-in-C,
+ch775cfac,,no_issue,stand-in-C,
+ch534e413,,no_issue,stand-in-C,
+ch3af2b37,,no_issue,stand-in-C,
+rvcd19a96,,no_issue,stand-in-C,
+rv5ed6f85,,vague,stand-in-C,
+chafd39cd,,other_issue,stand-in-C,waiting for support reply
+ch3e91788,payment_stuck,,stand-in-C,
+rv87bcdbe,,no_issue,stand-in-C,
+ch853a754,,other_issue,stand-in-C,support delay; unexplained $66 shortfall
+rv852b544,,other_issue,stand-in-C,
+rvfee140d,cashback_rules,,stand-in-C,
+rv02446db,,no_issue,stand-in-C,cashback category wish
+ch3212b0b,,other_issue,stand-in-C,virtual card payment fails without hang
+rva28d7e4,,no_issue,stand-in-C,
+cha726344,,vague,stand-in-C,
+ch351dd34,,no_issue,stand-in-C,
+ch4189a38,,no_issue,stand-in-C,
+rv30fc374,,no_issue,stand-in-C,
+ch9000eda,,other_issue,stand-in-C,app freeze/slowness without a payment
+rv2c928e9,,other_issue,stand-in-C,unwanted ad notifications
+ch923bd68,,no_issue,stand-in-C,
+chc52f01d,,no_issue,stand-in-C,
+rv4e6adee,,no_issue,stand-in-C,
+ch98929a4,,no_issue,stand-in-C,
+rv92107ed,,no_issue,stand-in-C,
+rvd943374,,other_issue,stand-in-C,policy not delivered after purchase; no hang/pending stated
+ch59ad57b,cashback_rules,,stand-in-C,
+ch5221543,,no_issue,stand-in-C,
+chd137ee0,payment_stuck,,stand-in-C,payment status unclear (needs confirmation it went through)
+rve816723,,no_issue,stand-in-C,
+rv93c00f7,,no_issue,stand-in-C,
+rv341fe6f,,other_issue,stand-in-C,
+rv1cb99a2,,empty,stand-in-C,
+rv80f9f75,,other_issue,stand-in-C,
+ch076cfba,,other_issue,stand-in-C,QR scanner fails to start; no payment hang
+chdffc7cd,,other_issue,stand-in-C,purchased pack not activated; no hang/pending stated
+rvb955a41,,vague,stand-in-C,bait and switch without naming what changed
+rv2f2724c,home_navigation,,stand-in-C,cluttered home (banners/stories) blocking payments
+ch6a90b03,,no_issue,stand-in-C,
+ch45fa101,,no_issue,stand-in-C,
+chc43310c,,other_issue,stand-in-C,verification pending excluded
+ch0bd0e70,,other_issue,stand-in-C,
+rve3a59a8,cashback_rules,,stand-in-C,
+ch308c078,,other_issue,stand-in-C,plastic card delivery excluded
+ch8c7f57c,payment_stuck,,stand-in-C,
+ch4aa3195,,no_issue,stand-in-C,
+ch831a328,,other_issue,stand-in-C,
+rv469bc96,cashback_rules,,stand-in-C,
+rvb79009e,,empty,stand-in-C,
+rv38cb431,,no_issue,stand-in-C,
+ch51d1670,,other_issue,stand-in-C,transfer review / document rejected
+rv66e93c4,cashback_rules,,stand-in-C,"""first you cut the cashback"" is a rules complaint"
+ch68569ad,,other_issue,stand-in-C,plan switch not applied
+rv23ac3c0,,no_issue,stand-in-C,
+rv9b74972,,no_issue,stand-in-C,
+ch2496140,,other_issue,stand-in-C,bank transfer excluded
+ch061a42c,,no_issue,stand-in-C,
+rv88bc868,,no_issue,stand-in-C,"""..."" is text with no problem; not strictly empty"
+ch5f43a9f,,other_issue,stand-in-C,verification / cannot log in
+ch93ae40f,,no_issue,stand-in-C,
+rv9646e8d,,other_issue,stand-in-C,transfer in review excluded
+rve403b42,home_navigation,,stand-in-C,hub described as confusing
+ch9ffe4fc,,no_issue,stand-in-C,
+ch71ca269,home_navigation,,stand-in-C,request to bring back old home screen
+rv0836d4d,,other_issue,stand-in-C,splash-screen freeze; redesign blamed only
+rv402b68a,,no_issue,stand-in-C,
+ch0d411af,,other_issue,stand-in-C,unanswered support is a concrete problem outside topics
+ch04117e4,,other_issue,stand-in-C,fee complaint
+ch0f676fb,,no_issue,stand-in-C,"how-to question, nothing gone/moved (cf. ""where can I see rules"")"
+cha4d06ac,,other_issue,stand-in-C,person transfer to wrong number
+ch499c716,payment_stuck,,stand-in-C,payment status unclear and money gone
+ch8397871,,other_issue,stand-in-C,
+chf0735bf,,other_issue,stand-in-C,verification pending excluded
+rv037e90d,,no_issue,stand-in-C,
+rv3bbdf83,,no_issue,stand-in-C,
+rv41b0d70,,no_issue,stand-in-C,
+ch6abce5b,,other_issue,stand-in-C,
+rv6d9ff26,,no_issue,stand-in-C,
+chf696943,,other_issue,stand-in-C,
+ch8b9ceb8,,no_issue,stand-in-C,
+rv180abc3,cashback_rules,,stand-in-C,
+ch624d74c,,other_issue,stand-in-C,person transfer to wrong number
+ch5227564,,other_issue,stand-in-C,
+rv9c4999b,,other_issue,stand-in-C,transfer stuck in review excluded
+rvf2a3d01,,no_issue,stand-in-C,
+rv0e63749,,empty,stand-in-C,
+ch94c2ded,,no_issue,stand-in-C,
+ch7e074db,,no_issue,stand-in-C,
+rv7681aa0,,no_issue,stand-in-C,
+ch892efca,,no_issue,stand-in-C,
+ch443a875,,no_issue,stand-in-C,verification duration question; no problem stated
+ch66ebcf8,payment_stuck,,stand-in-C,"failed at pump but money held = pending hold, not plain failure"
+rve0a87fc,,no_issue,stand-in-C,
+ch359e283,,vague,stand-in-C,
+ch683a9c7,,no_issue,stand-in-C,
+rv594733a,,empty,stand-in-C,
+rvd3a328b,,no_issue,stand-in-C,praise: cashback arrives
+ch0085559,,other_issue,stand-in-C,plan switch not applied
+rv7867994,,other_issue,stand-in-C,billed for old plan
+rv3c4549f,,other_issue,stand-in-C,push spam
+rvc28574c,,other_issue,stand-in-C,
+ch4327546,,other_issue,stand-in-C,
+ch9882396,,vague,stand-in-C,
+rv0447051,cashback_rules,,stand-in-C,
+rvc9639a3,,no_issue,stand-in-C,
+ch9e2aa29,cashback_missing,,stand-in-C,
+rvff0ba0e,,no_issue,stand-in-C,
+ch52582e7,,other_issue,stand-in-C,
+rv22d14eb,,no_issue,stand-in-C,
+ch9189344,,other_issue,stand-in-C,QR scanner fails to start; no payment hang
+ch942ecf9,,no_issue,stand-in-C,
+chf68c581,,other_issue,stand-in-C,
+rv9de9179,,no_issue,stand-in-C,
+ch56bd547,,no_issue,stand-in-C,
+rvea1dc3c,,no_issue,stand-in-C,cashback category wish
+ch04012ab,,no_issue,stand-in-C,how-to pin a service excluded
+ch3041c19,,other_issue,stand-in-C,card delivery + scanner black screen; no payment hang
+rv3c9ef80,,no_issue,stand-in-C,
+ch1a3c259,,no_issue,stand-in-C,
+chc62ddae,,other_issue,stand-in-C,verification/ID upload
+rvd263f07,,other_issue,stand-in-C,help search quality excluded from navigation
+ch7686914,,no_issue,stand-in-C,
+ch344bd18,,other_issue,stand-in-C,virtual card payment fails without hang
+rvd25ab98,cashback_missing,,stand-in-C,
+ch9bbbd99,,other_issue,stand-in-C,waiting for support reply
+ch9461d2d,,no_issue,stand-in-C,
+rvb0b5e0d,,no_issue,stand-in-C,"""1"" alone states no problem"
+rv6ed2af7,,no_issue,stand-in-C,
+rva4c4eba,,other_issue,stand-in-C,splash-screen freeze; workaround phrase alone
+rvbbef03d,,empty,stand-in-C,
+cha0df259,home_navigation,,stand-in-C,
+ch35347cd,,other_issue,stand-in-C,
+rv0d752d6,,no_issue,stand-in-C,
+rva0d60a2,cashback_rules,,stand-in-C,
+rvdb9203c,,empty,stand-in-C,
+rvf21b863,,no_issue,stand-in-C,
+rv449ac7c,,no_issue,stand-in-C,
+rvb0fadbe,,no_issue,stand-in-C,
+ch536e207,cashback_missing,,stand-in-C,
+ch74f3e6c,home_navigation,,stand-in-C,
+chd46b5e0,,no_issue,stand-in-C,
+ch6b06486,,other_issue,stand-in-C,bought ticket does not open; no hang/pending
+ch71cb28a,,no_issue,stand-in-C,
+rv35a4547,home_navigation,,stand-in-C,
+rvf8a433e,,no_issue,stand-in-C,
+ch0b52b93,,other_issue,stand-in-C,
+ch85e7e2b,,no_issue,stand-in-C,
+ch1c57210,cashback_missing,,stand-in-C,
+rvd9f77d9,,no_issue,stand-in-C,
+chf5aea00,cashback_rules,,stand-in-C,
+ch6c0496c,,no_issue,stand-in-C,
+ch66cf3b4,home_navigation,,stand-in-C,
+ch8d4bcc3,home_navigation,,stand-in-C,
+rv82ddf26,,no_issue,stand-in-C,
+rv9c5c34d,,other_issue,stand-in-C,fees
+ch6928082,,other_issue,stand-in-C,fee + crash
+ch8606200,,no_issue,stand-in-C,
+rvf6fe594,,other_issue,stand-in-C,inconsistent support answers
+chd9c8e2d,,other_issue,stand-in-C,welcome bonus complaint (Growth) -> other_issue
+rv52eb281,,other_issue,stand-in-C,double charge from auto-renewal; no frozen payment
+chb1849f5,,other_issue,stand-in-C,
+rv4ba75dc,,no_issue,stand-in-C,
+chfe1bb2e,,other_issue,stand-in-C,bank transfer excluded
+rve89f759,,other_issue,stand-in-C,
+rv9b8e8d6,,vague,stand-in-C,
+rv2ac70cf,,no_issue,stand-in-C,
+chba4f334,,no_issue,stand-in-C,
+ch2779300,,no_issue,stand-in-C,
+rv7d204a7,,other_issue,stand-in-C,virtual card not accepted online
+rv616fa44,,no_issue,stand-in-C,
+rvf3e679f,,other_issue,stand-in-C,help articles unhelpful
+chb8e7211,,other_issue,stand-in-C,bought ticket does not open; no hang/pending
+chc4f8bc1,,other_issue,stand-in-C,transfer processing excluded
+rv8cce1d5,,no_issue,stand-in-C,
+che1c7ec9,,other_issue,stand-in-C,late reminders are notifications not stuck payments
+rv924c8a3,,other_issue,stand-in-C,QR scanner black screen; no payment hang
+ch4603773,,other_issue,stand-in-C,verification pending + home feed freeze without payment
+rvf25e4d1,,no_issue,stand-in-C,
+rvbb598f8,,no_issue,stand-in-C,
+chaed5220,,other_issue,stand-in-C,
+rva22c46d,,other_issue,stand-in-C,search quality/history excluded from navigation
+ch940150f,,other_issue,stand-in-C,fee change
+rvec2e610,,vague,stand-in-C,negative emoji = unhappy without detail
+rv8c48e9a,,no_issue,stand-in-C,lukewarm neutral remark; no problem stated
+ch592540e,cashback_missing,,stand-in-C,fuel cashback not credited
+ch36aa70c,,no_issue,stand-in-C,
+rv8b7c706,cashback_rules,,stand-in-C,"""less cashback"" = reduced cashback; double charge not frozen"
+chcc7918d,,no_issue,stand-in-C,
+ch2df78a7,cashback_rules,,stand-in-C,
+rvaed11b0,,no_issue,stand-in-C,
+ch8f7b668,,no_issue,stand-in-C,how-to receipt question; nothing gone/moved
+chb1392d2,,other_issue,stand-in-C,referral bonus excluded
+ch7ab8f73,,other_issue,stand-in-C,virtual card payment fails without hang
+ch8186202,,other_issue,stand-in-C,plan change delayed
+rv479f1f7,home_navigation,,stand-in-C,
+rv926bb56,,no_issue,stand-in-C,
+rvc9dc83b,,other_issue,stand-in-C,redesign blamed for login fault
+rvc9bcb57,cashback_rules,,stand-in-C,
+ch0e1e3c8,payment_stuck,,stand-in-C,
+rv40a88b8,,other_issue,stand-in-C,
+chc742bbd,,other_issue,stand-in-C,fee change
+ch8ccc8a2,,other_issue,stand-in-C,policy not delivered after purchase; no hang/pending stated
+ch4609e71,,other_issue,stand-in-C,auto-renewal double charge; no frozen payment
+che267d1c,,other_issue,stand-in-C,
+ch75e8842,,other_issue,stand-in-C,fee change
+ch859c1ad,,no_issue,stand-in-C,
+rv572ca9c,,no_issue,stand-in-C,
+ch6b82d7d,,other_issue,stand-in-C,transfer review excluded
+rv6d460d9,,no_issue,stand-in-C,
+rv47a4cee,home_navigation,,stand-in-C,sarcasm: found pay button on day three
+rv133f231,cashback_rules,,stand-in-C,
+rv156d709,,no_issue,stand-in-C,
+ch3287331,,no_issue,stand-in-C,
+rv89cf653,cashback_rules,,stand-in-C,
+rv37415c3,,no_issue,stand-in-C,
+chdb40d3c,,other_issue,stand-in-C,
+rv3d8a028,,no_issue,stand-in-C,
+ch55943fb,,other_issue,stand-in-C,
+ch1ff8c17,,other_issue,stand-in-C,
+rvd370e13,,no_issue,stand-in-C,
+ch0ef8b60,,other_issue,stand-in-C,transfer processing excluded
+rva0124a6,,no_issue,stand-in-C,
+ch68f37a8,,other_issue,stand-in-C,verification/ID upload
+ch5fc5fdd,,other_issue,stand-in-C,late reminders are notifications not stuck payments
+ch74066e5,,no_issue,stand-in-C,
+chb9e5c22,,no_issue,stand-in-C,"how-to question, nothing gone/moved (cf. ""where can I see rules"")"
+cha4e9761,,no_issue,stand-in-C,question; no problem stated
+rv57d2866,,no_issue,stand-in-C,
+rva6115c3,,other_issue,stand-in-C,support stalling for weeks
+rv31749ab,,no_issue,stand-in-C,"""..."" is text with no problem; not strictly empty"
+rv00f60e4,,no_issue,stand-in-C,
+ch4b4f82b,cashback_missing,,stand-in-C,
+rvcc4fdbe,,no_issue,stand-in-C,"""1"" alone states no problem"
+chb098370,,no_issue,stand-in-C,
+ch2de3e1a,,no_issue,stand-in-C,
+chadee505,,other_issue,stand-in-C,
+ch7525452,,other_issue,stand-in-C,
+rvc6c3ea1,,no_issue,stand-in-C,
+rv88e28f4,,no_issue,stand-in-C,
+rv920285b,,other_issue,stand-in-C,
+ch7a7c8ea,,no_issue,stand-in-C,
+rv2a167f4,,no_issue,stand-in-C,"""1"" alone states no problem"
+chdebfa76,,other_issue,stand-in-C,verification/ID upload
+ch038f0c6,,other_issue,stand-in-C,referral bonus excluded
+rv4cb4fe0,,no_issue,stand-in-C,
+ch2962e06,,other_issue,stand-in-C,
+rv2b32807,,other_issue,stand-in-C,
+rv9d1dd94,,other_issue,stand-in-C,
+chb0cee12,,other_issue,stand-in-C,fee change
+chb87ebd4,,no_issue,stand-in-C,
+rv3ed7202,,no_issue,stand-in-C,
+che7e18af,,other_issue,stand-in-C,
+ch473360e,,other_issue,stand-in-C,purchased pack not activated; no hang/pending stated
+chb203748,,no_issue,stand-in-C,
+ch8a29377,,other_issue,stand-in-C,bank transfer excluded
+cha4d94ad,,other_issue,stand-in-C,
+rvfe93cae,,no_issue,stand-in-C,
+ch4aea617,,no_issue,stand-in-C,
+ch8319c1b,,other_issue,stand-in-C,
+rv59bcca9,,no_issue,stand-in-C,
+rv21ad3d5,,no_issue,stand-in-C,
+rve1f28d8,home_navigation,,stand-in-C,hub described as confusing
+rva2fecd4,payment_stuck,,stand-in-C,redesign blame excluded; stuck bill payment labeled
+rva09ef18,,other_issue,stand-in-C,contactless failure; no hang
+cha9bdaa2,,no_issue,stand-in-C,
+rvdf6bb24,,no_issue,stand-in-C,
+rvaf98d35,,no_issue,stand-in-C,
+rv94e1ac1,,no_issue,stand-in-C,
+rv3d3c389,,no_issue,stand-in-C,
+rvb42c647,,empty,stand-in-C,
+rv03aa6af,,empty,stand-in-C,
+rvdd7dc3c,payment_stuck,,stand-in-C,"parking paid, biller got nothing = status unclear; redesign blame ignored"
+ch45b53fb,,other_issue,stand-in-C,"returned payment; ""nervous minutes"" phrase alone not evidence"
+rv663731d,,other_issue,stand-in-C,virtual card not accepted online
+rvb7431df,,other_issue,stand-in-C,
+rv5ced7de,,other_issue,stand-in-C,search quality/history excluded from navigation
+rvafd6380,,vague,stand-in-C,
+rvb8ecc2f,,no_issue,stand-in-C,
+rv3b7d1ed,,no_issue,stand-in-C,
+chaa95ab0,,other_issue,stand-in-C,
+rvdb0e441,,vague,stand-in-C,"""broken as usual""; ""bonus"" not identifiable as cashback"
+rv30d0fdc,,no_issue,stand-in-C,
+rv8d83ff0,,no_issue,stand-in-C,
+ch19ca2f2,,other_issue,stand-in-C,
+ch33d6eda,,no_issue,stand-in-C,
+chd35b74c,,no_issue,stand-in-C,verification duration question; tone not evidence
+rv1f70c1f,,no_issue,stand-in-C,
+rv7a38d45,,vague,stand-in-C,
+cha58caf7,,other_issue,stand-in-C,login + referral pending excluded
+rv0f3bc00,,no_issue,stand-in-C,
+chc9f9cdd,,no_issue,stand-in-C,
+rv193d7f7,,no_issue,stand-in-C,
+che596957,,other_issue,stand-in-C,
+ch3cc699e,,other_issue,stand-in-C,fee complaint
+ch33256cc,,no_issue,stand-in-C,welcome bonus question without complaint
+cha9490c1,,no_issue,stand-in-C,
+ch1fba37d,,other_issue,stand-in-C,
+rvb9c144a,,no_issue,stand-in-C,
+rv052dfed,cashback_rules,,stand-in-C,
+ch1da9c44,,other_issue,stand-in-C,
+ch6d16179,,other_issue,stand-in-C,parking session not started; no hang/pending stated
+rva1d3e34,cashback_missing,,stand-in-C,
+chfcb8366,,other_issue,stand-in-C,
+rv41c05b5,,vague,stand-in-C,
+ch9767cf3,,no_issue,stand-in-C,
+ch7922ca4,,no_issue,stand-in-C,how-to question; nothing gone/moved
+rv085646e,,no_issue,stand-in-C,lukewarm neutral remark; no problem stated
+rv25e23a0,,no_issue,stand-in-C,
+ch78adde9,,other_issue,stand-in-C,
+rv4d813b9,,no_issue,stand-in-C,
+rv958115d,,no_issue,stand-in-C,
+chb882285,,no_issue,stand-in-C,"how-to question, nothing gone/moved (cf. ""where can I see rules"")"
+ch32892a8,,other_issue,stand-in-C,transfer processing excluded
+ch3338bd1,,other_issue,stand-in-C,search cannot find biller = search quality
+rvaaed9e3,,no_issue,stand-in-C,"""1"" alone states no problem"
+rv8863a86,,no_issue,stand-in-C,"""1"" alone states no problem"
+rv403a97e,,no_issue,stand-in-C,
+ch678f959,cashback_missing;cashback_rules,,stand-in-C,not credited + wants old conditions; separate evidence each
+rv20f84e6,,empty,stand-in-C,
+rv42ce6bc,,empty,stand-in-C,
+chff8d9a2,,other_issue,stand-in-C,
+chcc6ab65,payment_stuck,,stand-in-C,
+ch7721833,,other_issue,stand-in-C,referral bonus excluded
+rvd2023f7,,no_issue,stand-in-C,
+rv281f4de,home_navigation,,stand-in-C,
+ch5a202d5,,no_issue,stand-in-C,
+rv4f23a93,,no_issue,stand-in-C,
+chbe01c42,,other_issue,stand-in-C,
+rvce4c861,cashback_rules,,stand-in-C,
+rvd377514,,no_issue,stand-in-C,
+rv468f433,,other_issue,stand-in-C,search history lost = search issue not a moved feature
+chbd0daeb,,other_issue,stand-in-C,referral bonus excluded
+rv112c34c,,no_issue,stand-in-C,
+rva62a100,home_navigation,,stand-in-C,
+ch0884798,,no_issue,stand-in-C,
+chdffa150,,no_issue,stand-in-C,
+rv531e048,,no_issue,stand-in-C,
+rv3b9c4d2,cashback_rules,,stand-in-C,
+rv26fe34f,,no_issue,stand-in-C,
+chf194600,,no_issue,stand-in-C,
+ch7e7e318,,other_issue,stand-in-C,unresolved support across chats; underlying problem unnamed
+chb8495c7,,no_issue,stand-in-C,
+rvc3de2b8,,empty,stand-in-C,
+rv87ac1fd,,no_issue,stand-in-C,
+chd6e7c42,,vague,stand-in-C,
+rvd8f8903,cashback_missing,,stand-in-C,
+ch975e807,,other_issue,stand-in-C,person transfer to wrong number
+rv6302111,,no_issue,stand-in-C,
+rv844598c,,no_issue,stand-in-C,praise: easy to find
+rv4bf03a2,,empty,stand-in-C,
+rva50448e,,other_issue,stand-in-C,
+rv125ac5f,,other_issue,stand-in-C,redesign blamed for slowness/battery
+ch51736e6,,other_issue,stand-in-C,referral bonus excluded
+ch2c73616,,no_issue,stand-in-C,
+ch4368ce7,,other_issue,stand-in-C,
+ch01066a5,,other_issue,stand-in-C,
+chf7b1068,,other_issue,stand-in-C,
+rv5fd3435,,no_issue,stand-in-C,
+rv45a91a9,home_navigation,,stand-in-C,
+rvfa58f62,cashback_rules,,stand-in-C,
+rvfe4565b,,no_issue,stand-in-C,
+rvbb65b53,,other_issue,stand-in-C,biller not found / returned payment excluded
+ch5ea0e3f,,other_issue,stand-in-C,
+rv75dddfe,cashback_rules,,stand-in-C,
+ch2b00505,,no_issue,stand-in-C,

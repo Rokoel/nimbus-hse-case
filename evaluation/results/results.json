@@ -1,0 +1,603 @@
+{
+ "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, priority topics",
+ "threshold": {
+  "precision": 0.9,
+  "recall": 0.8,
+  "source": "spec / architecture board"
+ },
+ "versions": {
+  "app_version": "1.0.0",
+  "code_and_rules_sha256_16": "aaf1e5ae73c9647f",
+  "taxonomy_version": "1.0.0",
+  "codebook": "evaluation/codebook.md v1.0",
+  "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
+  "split_seed": "nimbus-split-v1",
+  "labels": "Claude stand-in labelers A/B (test), C (pilot); see README",
+  "python": "3.9.6",
+  "scored_at": "2026-12-07T20:43:07"
+ },
+ "test_window": [
+  "2026-01-05",
+  "2026-07-05"
+ ],
+ "pilot_window": [
+  "2026-07-06",
+  "2026-08-30"
+ ],
+ "pilot_period": {
+  "weeks": 8,
+  "records_in_pack": {
+   "review": 6206,
+   "chat": 1030
+  },
+  "estimated_real_records": 731560,
+  "labeled_sample": {
+   "review": 200,
+   "chat": 200
+  }
+ },
+ "rows": [
+  {
+   "set": "test",
+   "scope": "pooled",
+   "source": "review",
+   "topic": "all four topics",
+   "positives": 52,
+   "predicted": 44,
+   "tp": 44,
+   "fp": 0,
+   "fn": 8,
+   "precision": 1.0,
+   "precision_ci": [
+    0.9197,
+    1.0
+   ],
+   "recall": 0.8462,
+   "recall_ci": [
+    0.7248,
+    0.9199
+   ],
+   "meets_threshold": true,
+   "thin": false,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "pooled",
+   "source": "chat",
+   "topic": "all four topics",
+   "positives": 50,
+   "predicted": 36,
+   "tp": 35,
+   "fp": 1,
+   "fn": 15,
+   "precision": 0.9722,
+   "precision_ci": [
+    0.8583,
+    0.9951
+   ],
+   "recall": 0.7,
+   "recall_ci": [
+    0.5625,
+    0.809
+   ],
+   "meets_threshold": false,
+   "thin": false,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "pooled",
+   "source": "both",
+   "topic": "all four topics",
+   "positives": 102,
+   "predicted": 80,
+   "tp": 79,
+   "fp": 1,
+   "fn": 23,
+   "precision": 0.9875,
+   "precision_ci": [
+    0.9325,
+    0.9978
+   ],
+   "recall": 0.7745,
+   "recall_ci": [
+    0.6843,
+    0.8448
+   ],
+   "meets_threshold": false,
+   "thin": false,
+   "records": 800
+  },
+  {
+   "set": "test",
+   "scope": "topic",
+   "source": "review",
+   "topic": "payment_stuck",
+   "positives": 11,
+   "predicted": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 5,
+   "precision": 1.0,
+   "precision_ci": [
+    0.6097,
+    1.0
+   ],
+   "recall": 0.5455,
+   "recall_ci": [
+    0.2801,
+    0.7873
+   ],
+   "meets_threshold": false,
+   "thin": true,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "topic",
+   "source": "review",
+   "topic": "home_navigation",
+   "positives": 25,
+   "predicted": 24,
+   "tp": 24,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "precision_ci": [
+    0.862,
+    1
+   ],
+   "recall": 0.96,
+   "recall_ci": [
+    0.8046,
+    0.9929
+   ],
+   "meets_threshold": true,
+   "thin": false,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_missing",
+   "positives": 6,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 0.8333,
+   "recall_ci": [
+    0.4365,
+    0.9699
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_rules",
+   "positives": 10,
+   "predicted": 9,
+   "tp": 9,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "precision_ci": [
+    0.7008,
+    1
+   ],
+   "recall": 0.9,
+   "recall_ci": [
+    0.5958,
+    0.9821
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "positives": 20,
+   "predicted": 9,
+   "tp": 9,
+   "fp": 0,
+   "fn": 11,
+   "precision": 1.0,
+   "precision_ci": [
+    0.7008,
+    1
+   ],
+   "recall": 0.45,
+   "recall_ci": [
+    0.2582,
+    0.6579
+   ],
+   "meets_threshold": false,
+   "thin": false,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "home_navigation",
+   "positives": 9,
+   "predicted": 7,
+   "tp": 7,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "precision_ci": [
+    0.6457,
+    1
+   ],
+   "recall": 0.7778,
+   "recall_ci": [
+    0.4526,
+    0.9368
+   ],
+   "meets_threshold": false,
+   "thin": true,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "positives": 16,
+   "predicted": 15,
+   "tp": 14,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.9333,
+   "precision_ci": [
+    0.7018,
+    0.9881
+   ],
+   "recall": 0.875,
+   "recall_ci": [
+    0.6398,
+    0.965
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 400
+  },
+  {
+   "set": "test",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "positives": 5,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5655,
+    1
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 400
+  },
+  {
+   "set": "pilot",
+   "scope": "pooled",
+   "source": "review",
+   "topic": "all four topics",
+   "positives": 32,
+   "predicted": 31,
+   "tp": 30,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.9677,
+   "precision_ci": [
+    0.8381,
+    0.9943
+   ],
+   "recall": 0.9375,
+   "recall_ci": [
+    0.7985,
+    0.9827
+   ],
+   "meets_threshold": true,
+   "thin": false,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "pooled",
+   "source": "chat",
+   "topic": "all four topics",
+   "positives": 26,
+   "predicted": 20,
+   "tp": 20,
+   "fp": 0,
+   "fn": 6,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8389,
+    1
+   ],
+   "recall": 0.7692,
+   "recall_ci": [
+    0.5795,
+    0.8897
+   ],
+   "meets_threshold": false,
+   "thin": false,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "pooled",
+   "source": "both",
+   "topic": "all four topics",
+   "positives": 58,
+   "predicted": 51,
+   "tp": 50,
+   "fp": 1,
+   "fn": 8,
+   "precision": 0.9804,
+   "precision_ci": [
+    0.897,
+    0.9965
+   ],
+   "recall": 0.8621,
+   "recall_ci": [
+    0.7507,
+    0.9284
+   ],
+   "meets_threshold": true,
+   "thin": false,
+   "records": 400
+  },
+  {
+   "set": "pilot",
+   "scope": "topic",
+   "source": "review",
+   "topic": "payment_stuck",
+   "positives": 2,
+   "predicted": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "precision_ci": [
+    0.2065,
+    1
+   ],
+   "recall": 0.5,
+   "recall_ci": [
+    0.0945,
+    0.9055
+   ],
+   "meets_threshold": false,
+   "thin": true,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "topic",
+   "source": "review",
+   "topic": "home_navigation",
+   "positives": 9,
+   "predicted": 9,
+   "tp": 8,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.8889,
+   "precision_ci": [
+    0.565,
+    0.9801
+   ],
+   "recall": 0.8889,
+   "recall_ci": [
+    0.565,
+    0.9801
+   ],
+   "meets_threshold": false,
+   "thin": true,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_missing",
+   "positives": 4,
+   "predicted": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5101,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5101,
+    1
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_rules",
+   "positives": 17,
+   "predicted": 17,
+   "tp": 17,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8157,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.8157,
+    1
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "positives": 10,
+   "predicted": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 6,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5101,
+    1
+   ],
+   "recall": 0.4,
+   "recall_ci": [
+    0.1682,
+    0.6873
+   ],
+   "meets_threshold": false,
+   "thin": true,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "home_navigation",
+   "positives": 5,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5655,
+    1
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "positives": 6,
+   "predicted": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.6097,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.6097,
+    1.0
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 200
+  },
+  {
+   "set": "pilot",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "positives": 5,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5655,
+    1
+   ],
+   "meets_threshold": true,
+   "thin": true,
+   "records": 200
+  }
+ ],
+ "residual": {
+  "test": {
+   "records_with_no_topic_in_both": 702,
+   "status_agreement": 562,
+   "confusion": {
+    "empty -> empty": 30,
+    "no_issue -> no_issue": 302,
+    "no_issue -> other_issue": 42,
+    "no_issue -> vague": 1,
+    "other_issue -> no_issue": 54,
+    "other_issue -> other_issue": 218,
+    "other_issue -> vague": 10,
+    "vague -> no_issue": 23,
+    "vague -> other_issue": 10,
+    "vague -> vague": 12
+   }
+  },
+  "pilot": {
+   "records_with_no_topic_in_both": 342,
+   "status_agreement": 277,
+   "confusion": {
+    "empty -> empty": 14,
+    "no_issue -> no_issue": 155,
+    "no_issue -> other_issue": 18,
+    "no_issue -> vague": 2,
+    "other_issue -> no_issue": 30,
+    "other_issue -> other_issue": 104,
+    "other_issue -> vague": 6,
+    "vague -> no_issue": 4,
+    "vague -> other_issue": 5,
+    "vague -> vague": 4
+   }
+  }
+ }
+}

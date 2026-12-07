@@ -1,0 +1,130 @@
+{
+  "version": "1.0.0",
+  "codebook": "evaluation/codebook.md v1.0",
+  "notes": "Patterns run on lower-cased text after typo-tolerant anchor normalisation. {NAME} expands to lexicon[NAME]. Gaps use {GAP} so a rule never crosses a sentence. 'unless' is checked against the sentence that holds the match.",
+  "anchors": ["payment", "payments", "paying", "purchase", "cashback", "pending", "processing", "stuck",
+              "confirm", "confirmation", "frozen", "freezes", "hangs", "anything", "redesign", "layout",
+              "screen", "categories", "credited", "arrived", "never", "cannot", "partner", "verification",
+              "transfer", "nothing", "minutes", "buried", "hidden", "moved", "quickpay", "dropped",
+              "programme", "cheated", "promised", "double", "conditions", "instead", "usual", "generous",
+              "button", "restart", "through", "search", "money", "everything", "navigation", "shortcuts",
+              "services", "settings", "where", "find"],
+  "lexicon": {
+    "GAP": "(?:[^.!?\\n]|(?<=\\d)\\.(?=\\d))",
+    "PAYW": "payments?|paying|paid|pay|purchase|top-?up|transaction",
+    "STALL": "stuck|hangs?|hung|hanging|frozen|froze|freez(?:es|ing)|pending|processing|spinning|stuck halfway",
+    "NOT_PAY": "verification|transfer|cashback|referral|bonus|card|splash",
+    "CB": "cash ?back",
+    "NAV": "home ?screen|main screen|layout|menu|design|redesign|navigation|hub",
+    "CANT": "can'?t|cannot|can not|could ?n'?t|could not|unable to|hard to|impossible to|not able to|cant"
+  },
+  "topics": [
+    {
+      "id": "payment_stuck",
+      "support_category": "Payment not completed",
+      "label": "Payment stuck or not completed",
+      "owner": "Payments",
+      "summary": "An in-app payment or purchase hung, stayed pending/processing or its status stayed unclear.",
+      "rules": [
+        {"id": "PS1", "pattern": "\\b(?:{PAYW})\\b(?:(?!{NOT_PAY}){GAP}){0,45}?\\b(?:{STALL})\\b", "negatable": true,
+         "note": "payment word, then a stalled state in the same sentence, no transfer/verification/cashback in between"},
+        {"id": "PS2", "pattern": "\\b(?:{STALL})\\b(?:(?!{NOT_PAY}){GAP}){0,30}?\\b(?:payments?|pay|paying)\\b", "negatable": true,
+         "note": "stalled state, then a payment word ('the confirmation screen hangs every time I pay')"},
+        {"id": "PS3", "pattern": "\\bconfirm(?:ation)?\\b(?: screen| button| flow)?{GAP}{0,25}?\\b(?:hangs?|hung|stuck|frozen|freezes|does nothing)\\b",
+         "note": "the confirmation step hangs"},
+        {"id": "PS4", "pattern": "\\b(?:hangs?|hung|stuck|freezes)\\b{GAP}{0,25}?\\bpress(?:ed)? confirm\\b",
+         "note": "hangs after pressing confirm"},
+        {"id": "PS5", "pattern": "\\bmoney gone\\b{GAP}{0,25}?\\b(?:frozen|stuck|hangs?|spinning)\\b",
+         "note": "'Paid for parking, money gone, screen frozen' (the case's user quote)"},
+        {"id": "PS6", "pattern": "\\brestart\\w*\\b{GAP}{0,40}?\\bpayment went through\\b",
+         "note": "had to restart the app to see whether a payment went through"},
+        {"id": "PS7", "pattern": "\\bpaid twice because\\b{GAP}{0,40}?\\b(?:froze|frozen|hung|stuck)\\b",
+         "note": "double payment caused by a frozen confirmation"}
+      ],
+      "near_miss": "\\b(?:{PAYW})\\b{GAP}{0,40}\\b(?:broken|fail\\w*|error|not work\\w*|problem|issue|slow|went through)\\b"
+    },
+    {
+      "id": "home_navigation",
+      "support_category": "Cannot find a feature",
+      "label": "Can't find features on Home / navigation",
+      "owner": "Home",
+      "summary": "A feature, button or screen is hard to find, moved or buried; navigation described as confusing; old layout wanted back.",
+      "rules": [
+        {"id": "HN1", "pattern": "\\b(?:{CANT})\\s+(?:\\w+\\s+){0,2}?find\\b", "unless": "\\bsearch\\b|\\bbillers?\\b|\\bresults\\b|\\bplastic card\\b",
+         "note": "cannot find X (search-quality complaints excluded)"},
+        {"id": "HN2", "pattern": "\\btook (?:me )?[\\w.]+ (?:more )?(?:minutes?|hours?|days?) to find\\b",
+         "note": "took me N minutes to find X"},
+        {"id": "HN3", "pattern": "\\bfound the [\\w &]{2,20}? on day\\b",
+         "note": "found the pay button on day three"},
+        {"id": "HN4", "pattern": "\\b(?:quickpay|scan & pay|button|buttons|tab|menu|shortcuts?|feature|icons?|transfers|payments)\\b{GAP}{0,25}?\\b(?:moved|vanished|disappeared|is gone|are gone)\\b",
+         "note": "a feature moved or vanished"},
+        {"id": "HN5", "pattern": "\\bwhy move\\b|\\bmove buttons\\b|\\bmoved (?:everything|all the buttons)\\b",
+         "note": "complaint about buttons being moved"},
+        {"id": "HN6", "pattern": "\\b(?:buried|hidden)\\b{GAP}{0,30}?\\b(?:taps? deep|menu|all services|somewhere)\\b",
+         "note": "everything is buried three taps deep / under All services"},
+        {"id": "HN7", "pattern": "\\bsearch is (?:now )?the only way to (?:find|reach|get to|open)\\b",
+         "note": "search is now the only way to reach a feature"},
+        {"id": "HN8", "pattern": "\\b(?:new )?(?:{NAV})\\b{GAP}{0,25}?\\b(?:a mess|messy|confusing|a maze|maze|cluttered|chaos)\\b",
+         "note": "the new home screen/layout is confusing, a maze, a mess"},
+        {"id": "HN9", "pattern": "\\b(?:bring back|give us back|give me back|return|get)\\b{GAP}{0,12}?\\bthe old (?:home ?screen|menu|layout|design|app)\\b",
+         "note": "bring back the old layout"},
+        {"id": "HN10", "pattern": "\\bwhere did (?:my |the |all )?[\\w &-]{2,30}? go\\b",
+         "note": "where did my shortcuts go?"},
+        {"id": "HN11", "pattern": "\\bwhere (?:is|are) (?:the |my )?(?:list of all services|payments tab|bottom menu|notification settings|settings|shortcuts|catalogue|menu|[\\w]+ (?:button|tab))\\b",
+         "note": "where is the list of all services? (app features only; not 'where is my plastic card')"}
+      ],
+      "near_miss": "\\b(?:redesign|new home ?screen|new layout|new design|new menu)\\b"
+    },
+    {
+      "id": "cashback_missing",
+      "support_category": "Missing cashback or bonus",
+      "label": "Cashback not credited",
+      "owner": "Loyalty",
+      "summary": "Expected cashback for a purchase, partner offer or campaign was not credited, is late or did not double.",
+      "rules": [
+        {"id": "CM1", "pattern": "\\b(?:{CB})\\b{GAP}{0,45}?\\b(?:never (?:arrived|came|credited)|not (?:been )?credited|nothing was credited|is missing|missing|pending forever|did not (?:come|arrive|double)|didn'?t (?:come|arrive|double)|never came|not double)\\b",
+         "note": "cashback ... never arrived / not credited / pending forever / did not double"},
+        {"id": "CM2", "pattern": "\\bpartner offer\\b{GAP}{0,15}?\\bno (?:{CB})\\b",
+         "note": "bought through a partner offer, no cashback"},
+        {"id": "CM3", "pattern": "\\b(?:i )?(?:did not|didn'?t|not) get (?:any |my |the )?(?:{CB})\\b|\\bget no (?:{CB})\\b",
+         "note": "I did not get cashback for a purchase"},
+        {"id": "CM4", "pattern": "\\bpartner offer promised (?:{CB})\\b",
+         "note": "the partner offer promised cashback, nothing was credited"}
+      ],
+      "near_miss": "\\b(?:{CB})\\b{GAP}{0,40}\\b(?:where is|late|wrong|problem|not (?:credited|received|paid|arrived)|never|cheated|scam)\\b"
+    },
+    {
+      "id": "cashback_rules",
+      "support_category": "Programme rules",
+      "label": "Cashback programme rules (caps, categories, rates)",
+      "owner": "Loyalty (rules set by Finance)",
+      "summary": "Complaints about the cashback rules or their change: lower caps, fewer categories, lower rates, Nimbus Plus.",
+      "rules": [
+        {"id": "CR1", "pattern": "\\blower caps?\\b|\\bfewer categories\\b|\\bthe cap is now\\b|\\btold (?:me|us) about the \\$?[\\d.]+ cap\\b",
+         "note": "lower caps, fewer categories"},
+        {"id": "CR2", "pattern": "\\bdropped from \\d+(?:\\.\\d+)? ?% to \\d+(?:\\.\\d+)? ?%",
+         "note": "cashback on fuel dropped from 5% to 2%"},
+        {"id": "CR3", "pattern": "\\bnew categories are useless\\b|\\bcategories i never use\\b|\\bless (?:{CB})\\b|\\b(?:{CB}) (?:slashed|cut|was cut)\\b|\\bcut (?:the |our |my )?(?:{CB})\\b",
+         "note": "less cashback, cashback cut or slashed"},
+        {"id": "CR4", "pattern": "\\bno longer counts? (?:for|towards) (?:{CB})\\b|\\bno longer in the programme\\b",
+         "note": "a category no longer counts for cashback"},
+        {"id": "CR5", "pattern": "\\b(?:nimbus plus|the new programme|the new program) is (?:a |an )?(?:downgrade|joke|scam|rip-?off)\\b",
+         "note": "Nimbus Plus is a downgrade"},
+        {"id": "CR6", "pattern": "\\bchanged the (?:rules|categories|conditions) quietly\\b|\\bcheated by the new (?:{CB} )?rules\\b|\\bold (?:{CB} )?conditions back\\b",
+         "note": "rules changed quietly; old conditions wanted back"},
+        {"id": "CR7", "pattern": "\\b(?:{CB}) instead of the usual\\b|\\b(?:{CB}) came to \\$",
+         "note": "cashback much lower than usual for the same spending"},
+        {"id": "CR8", "pattern": "\\bfor the (?:{CB}), now (?:it is|it's) pennies\\b|\\bfor the (?:{CB}), now there is none\\b",
+         "note": "joined for the cashback, now it is pennies"},
+        {"id": "CR9", "pattern": "\\bthanks for (?:the )?generous \\$?[\\d.]+ (?:{CB})\\b",
+         "note": "sarcasm about a tiny cashback"}
+      ],
+      "near_miss": "\\b(?:{CB}|nimbus plus|programme|categories|cap)\\b{GAP}{0,40}\\b(?:rules?|changed|cheated|scam|worse|downgrade)\\b"
+    }
+  ],
+  "residual": {
+    "no_issue": "^(?:[^a-z]*|.*\\b(?:great|love|loving|good|excellent|perfect|awesome|amazing|convenient|handy|thanks?|thank you|five stars|5 stars|well done|recommend|works (?:well|great|fine|every time)|easy|fast|simple|saved me|top|nice|best|happy|solid|ok|okay|fine)\\b.*)$",
+    "problem": "\\b(?:error|can'?t|cannot|can not|could not|couldn'?t|not|never|no longer|fail\\w*|blocked|stuck|pending|crash\\w*|broken|wrong|missing|late|slow|doesn'?t|won'?t|didn'?t|refund|charged|fees?|scam|cheat\\w*|waiting|why|problem|issue|lost|hangs?|freez\\w*|logged out|log in|login|declined|returned|outdated|unusable|bug\\w*|tiny|useless|spam|garbage|disappointed)\\b",
+    "vague": "^\\W*(?:bad|terrible|awful|horrible|worst(?: app)?(?: ever)?|scam(?: app)?|cheated|garbage|trash|useless|broken again|nothing works|so,? nothing works|disappointed|not happy|meh|payments are broken(?: as usual)?|[a-z]+ is broken|fix it|fix your app|do better|shame|disgrace|unusable|rubbish)\\W*(?:just saying\\.?)?\\W*$"
+  }
+}

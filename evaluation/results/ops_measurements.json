@@ -1,0 +1,16 @@
+{
+ "measured_at": "2026-12-07T20:42:53",
+ "machine": "Darwin arm64, Python 3.9.6",
+ "records": 44573,
+ "build_seconds": 4.12,
+ "records_per_hour": 38992610,
+ "target_records_per_hour": [
+  1450,
+  4350
+ ],
+ "page_requests": 240,
+ "concurrent_clients": 12,
+ "p50_seconds": 0.0895,
+ "p95_seconds": 0.2735,
+ "target_p95_seconds": 2.0
+}
