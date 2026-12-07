@@ -10,11 +10,11 @@ The deliverable is an English-language, laptop-hosted web app and its reproducib
 
 | Source in the Nimbus folder | Decision it informs |
 |---|---|
-| [Case](<Case 6 - Nimbus.pdf>) and [brief](brief-06-shevelev.pdf) | Give the Director and 12 leads shared, inspectable evidence. Count feedback records. Customer identities are unavailable. |
-| [Research report](report-06-shevelev.pdf) and [pitch](pitch-06-team6.pdf) | Start with reviews and chats, preserve source differences, record team responses and make a backup operator able to run the digest. |
-| [Holst board](architecture-06-team6.holst), Team 6 frame | Start with Design A. Sample by source, preserve quote IDs, join observed versions, publish a verified snapshot and cap analyst effort. Use the board's later operating-cost model. |
-| [Data pack](case-06-nimbus-data.zip) | Use Nimbus pack v1. Its README defines fields, changing sampling rates, date ranges and the limits of the historical labels. |
-| [HW6 assignment](<HW6 - Demo Day.pdf>) | One-command launch, typical/hard/failure demo, frozen test set, versioned results with counts, known failures grouped by cause and documented stand-ins. |
+| [Case](materials/Case%206%20-%20Nimbus.pdf) and [brief](materials/brief-06-shevelev.pdf) | Give the Director and 12 leads shared, inspectable evidence. Count feedback records. Customer identities are unavailable. |
+| [Research report](materials/report-06-shevelev.pdf) and [pitch](materials/pitch-06-team6.pdf) | Start with reviews and chats, preserve source differences, record team responses and make a backup operator able to run the digest. |
+| [Holst board](materials/architecture-06-team6.holst), Team 6 frame | Start with Design A. Sample by source, preserve quote IDs, join observed versions, publish a verified snapshot and cap analyst effort. Use the board's later operating-cost model. |
+| [Data pack](materials/case-06-nimbus-data.zip) | Use Nimbus pack v1. Its README defines fields, changing sampling rates, date ranges and the limits of the historical labels. |
+| [HW6 assignment](materials/HW6%20-%20Demo%20Day.pdf) | One-command launch, typical/hard/failure demo, frozen test set, versioned results with counts, known failures grouped by cause and documented stand-ins. |
 
 ## Classification contract
 
