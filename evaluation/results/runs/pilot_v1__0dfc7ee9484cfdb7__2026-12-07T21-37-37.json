@@ -1,0 +1,302 @@
+{
+ "run_id": "pilot_v1__0dfc7ee9484cfdb7__2026-12-07T21-37-37",
+ "set": "pilot_v1",
+ "title": "Pilot-period sample v1",
+ "role": "200 + 200 records from the pilot period, one stand-in reader per item (codebook v1.0); scored with v1.0 together with test v1, errors read afterwards.",
+ "kind": "development",
+ "scored_at": "2026-12-07T21:37:37",
+ "python": "3.9.6",
+ "versions": {
+  "app_version": "1.1.0",
+  "code_and_rules_sha256_16": "0dfc7ee9484cfdb7",
+  "model_files": [
+   "nimbus/ingest.py",
+   "nimbus/classify.py",
+   "nimbus/taxonomy.json",
+   "nimbus/real_words.txt"
+  ],
+  "taxonomy_version": "1.1.0",
+  "codebook": "codebook_v1.0.md",
+  "codebook_sha256_16": "ffa156323a89b2e4",
+  "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
+  "split_manifest": "splits.json",
+  "split_manifest_sha256_16": "29d2c4796b111d5b",
+  "split_seed": "nimbus-split-v1",
+  "labels": "pilot_labels.csv",
+  "labels_sha256_16": "7419ae2fd414e81c"
+ },
+ "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, per topic per source",
+ "threshold": {
+  "precision": 0.9,
+  "recall": 0.8,
+  "min_positives_for_a_pass": 20
+ },
+ "records": {
+  "review": 200,
+  "chat": 200
+ },
+ "rows": [
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "payment_stuck",
+   "records": 200,
+   "positives": 2,
+   "predicted": 2,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.3424,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.3424,
+    1
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "home_navigation",
+   "records": 200,
+   "positives": 9,
+   "predicted": 10,
+   "tp": 9,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.9,
+   "precision_ci": [
+    0.5958,
+    0.9821
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.7008,
+    1
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_missing",
+   "records": 200,
+   "positives": 4,
+   "predicted": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5101,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5101,
+    1
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_rules",
+   "records": 200,
+   "positives": 17,
+   "predicted": 17,
+   "tp": 17,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8157,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.8157,
+    1
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "records": 200,
+   "positives": 10,
+   "predicted": 10,
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.7225,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.7225,
+    1
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "home_navigation",
+   "records": 200,
+   "positives": 5,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5655,
+    1
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "records": 200,
+   "positives": 6,
+   "predicted": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.6097,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.6097,
+    1.0
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "records": 200,
+   "positives": 5,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5655,
+    1
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "pooled",
+   "source": "review",
+   "topic": "all four topics",
+   "records": 200,
+   "positives": 32,
+   "predicted": 33,
+   "tp": 32,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.9697,
+   "precision_ci": [
+    0.8468,
+    0.9946
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.8928,
+    1
+   ],
+   "verdict": "pass"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "pooled",
+   "source": "chat",
+   "topic": "all four topics",
+   "records": 200,
+   "positives": 26,
+   "predicted": 26,
+   "tp": 26,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8713,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.8713,
+    1
+   ],
+   "verdict": "pass"
+  }
+ ],
+ "residual": {
+  "records_with_no_topic_in_both": 342,
+  "status_agreement": 277,
+  "confusion": {
+   "empty -> empty": 14,
+   "no_issue -> no_issue": 155,
+   "no_issue -> other_issue": 18,
+   "no_issue -> vague": 2,
+   "other_issue -> no_issue": 30,
+   "other_issue -> other_issue": 104,
+   "other_issue -> vague": 6,
+   "vague -> no_issue": 4,
+   "vague -> other_issue": 5,
+   "vague -> vague": 4
+  }
+ },
+ "errors": [
+  {
+   "record_id": "rv468f433",
+   "source": "review",
+   "topic": "home_navigation",
+   "gold_topics": "",
+   "gold_residual": "other_issue",
+   "pred_topics": "home_navigation",
+   "pred_status": "topic",
+   "partial": "",
+   "text": "Where did my recent searches go? Irritating, but I can live with it.",
+   "error": "FP",
+   "rule": "HN10",
+   "matched": "Where did my recent searches go"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "items": 1200,
+ "folds": 5,
+ "thresholds": {
+  "payment_stuck": [
+   0.43,
+   0.767,
+   0.422,
+   0.633,
+   0.97
+  ],
+  "home_navigation": [
+   0.809,
+   0.781,
+   0.738,
+   0.856,
+   0.765
+  ],
+  "cashback_missing": [
+   0.946,
+   0.935,
+   0.99,
+   0.877,
+   0.96
+  ],
+  "cashback_rules": [
+   0.961,
+   0.993,
+   0.99,
+   0.979,
+   0.869
+  ]
+ },
+ "candidates": {
+  "rules v1.0 (1.0.0)": {
+   "cells": {
+    "review/payment_stuck": {
+     "tp": 8,
+     "fp": 0,
+     "fn": 5
+    },
+    "review/home_navigation": {
+     "tp": 32,
+     "fp": 1,
+     "fn": 2
+    },
+    "review/cashback_missing": {
+     "tp": 9,
+     "fp": 0,
+     "fn": 1
+    },
+    "review/cashback_rules": {
+     "tp": 26,
+     "fp": 0,
+     "fn": 1
+    },
+    "chat/payment_stuck": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 17
+    },
+    "chat/home_navigation": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 2
+    },
+    "chat/cashback_missing": {
+     "tp": 20,
+     "fp": 1,
+     "fn": 2
+    },
+    "chat/cashback_rules": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "unresolved_share": {
+    "review": 0.0,
+    "chat": 0.0
+   }
+  },
+  "rules v1.1 (1.1.0)": {
+   "cells": {
+    "review/payment_stuck": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0
+    },
+    "review/home_navigation": {
+     "tp": 34,
+     "fp": 1,
+     "fn": 0
+    },
+    "review/cashback_missing": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0
+    },
+    "review/cashback_rules": {
+     "tp": 27,
+     "fp": 0,
+     "fn": 0
+    },
+    "chat/payment_stuck": {
+     "tp": 29,
+     "fp": 0,
+     "fn": 1
+    },
+    "chat/home_navigation": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0
+    },
+    "chat/cashback_missing": {
+     "tp": 22,
+     "fp": 1,
+     "fn": 0
+    },
+    "chat/cashback_rules": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "unresolved_share": {
+    "review": 0.016666666666666666,
+    "chat": 0.018333333333333333
+   }
+  },
+  "TF-IDF + logistic, abstaining": {
+   "cells": {
+    "review/payment_stuck": {
+     "tp": 6,
+     "fp": 1,
+     "fn": 7
+    },
+    "review/home_navigation": {
+     "tp": 19,
+     "fp": 4,
+     "fn": 15
+    },
+    "review/cashback_missing": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 6
+    },
+    "review/cashback_rules": {
+     "tp": 11,
+     "fp": 1,
+     "fn": 16
+    },
+    "chat/payment_stuck": {
+     "tp": 27,
+     "fp": 4,
+     "fn": 3
+    },
+    "chat/home_navigation": {
+     "tp": 12,
+     "fp": 0,
+     "fn": 2
+    },
+    "chat/cashback_missing": {
+     "tp": 10,
+     "fp": 1,
+     "fn": 12
+    },
+    "chat/cashback_rules": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 7
+    }
+   },
+   "unresolved_share": {
+    "review": 0.07,
+    "chat": 0.051666666666666666
+   }
+  },
+  "hybrid: rules v1.1 + TF-IDF positives": {
+   "cells": {
+    "review/payment_stuck": {
+     "tp": 13,
+     "fp": 1,
+     "fn": 0
+    },
+    "review/home_navigation": {
+     "tp": 34,
+     "fp": 4,
+     "fn": 0
+    },
+    "review/cashback_missing": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0
+    },
+    "review/cashback_rules": {
+     "tp": 27,
+     "fp": 1,
+     "fn": 0
+    },
+    "chat/payment_stuck": {
+     "tp": 29,
+     "fp": 4,
+     "fn": 1
+    },
+    "chat/home_navigation": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0
+    },
+    "chat/cashback_missing": {
+     "tp": 22,
+     "fp": 1,
+     "fn": 0
+    },
+    "chat/cashback_rules": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "unresolved_share": {
+    "review": 0.08333333333333333,
+    "chat": 0.06833333333333333
+   }
+  }
+ }
+}

@@ -78,20 +78,19 @@ class Pipeline(unittest.TestCase):
         snap = self.conn.execute("SELECT * FROM snapshot WHERE snapshot_id=?", (sid,)).fetchone()
         self.assertEqual(snap["status"], "held")
         failed = [c["name"] for c in json.loads(snap["checks"]) if not c["ok"]]
-        self.assertIn("Support chats feed complete", failed)
+        self.assertIn("Support chats export covers the whole week", failed)
         self.assertEqual(digest.latest_edition(self.conn, w, published_only=True)["edition"], 1)
 
     def test_correction_enters_revised_edition_and_keeps_automatic_label(self):
         w = "2026-01-19"
         first = digest.latest_edition(self.conn, w, published_only=True)
-        rid = "rv8aab7c0"   # a known miss (known_failures.md, P4) sampled in this week
+        rid = "rv7b471a4"   # "payments are painfully slow": partial evidence, sampled and audited this week
         self.assertTrue(self.conn.execute("SELECT 1 FROM snapshot_member WHERE snapshot_id=? AND record_id=?",
                                           (first["snapshot_id"], rid)).fetchone())
         n0 = digest.counts(self.conn, first["snapshot_id"])[("review", "payment_stuck")]["n"]
         with self.conn:
             self.conn.execute("INSERT INTO correction(record_id,topic,action,reason,analyst,created_at) "
-                              "VALUES(?,?,?,?,?,?)", (rid, "payment_stuck", "add", "money taken, payment never "
-                                                      "went through", "test", "2026-12-07T00:00:00"))
+                              "VALUES(?,?,?,?,?,?)", (rid, "payment_stuck", "add", "slow payment after R-17", "test", "2026-12-07T00:00:00"))
         sid = digest.build_snapshot(self.conn, w, self.clf, note="revised")
         self.assertEqual(digest.counts(self.conn, sid)[("review", "payment_stuck")]["n"], n0 + 1)
         self.assertIsNone(self.conn.execute("SELECT 1 FROM assignment WHERE record_id=? AND topic='payment_stuck'",

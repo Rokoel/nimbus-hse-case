@@ -21,13 +21,18 @@ REVIEW_INV_RATE_AFTER = 10
 CHAT_INV_RATE = 650
 
 PACK_SNAPSHOT_DATE = dt.date(2026, 8, 31)   # end of day, per pack README
+# The period each export declares it covers, inclusive (pack README, "Files"). A real daily export states
+# its covered day in its manifest; the pack states one window per file. A weekly digest is published only
+# when every feed declares coverage of the whole week: row volume alone cannot prove a week is complete.
+FEED_DECLARED = {"review": (dt.date(2023, 9, 1), dt.date(2026, 8, 31)),
+                 "chat": (dt.date(2025, 9, 1), dt.date(2026, 8, 31))}
 DIGEST_SAMPLE_PER_SOURCE = 400              # target per source per weekly digest
 DIGEST_SEED = "nimbus-digest-v1"
 # Weekly digests cover the weeks where both feeds exist in the pack.
 DIGEST_FIRST_WEEK = dt.date(2025, 9, 1)
 
 # Publication checks.
-COVERAGE_MIN_RATIO = 0.5        # a feed below 50% of its trailing 8-week median is "incomplete"
+COVERAGE_MIN_RATIO = 0.5        # volume anomaly: below 50% of the trailing 8-week median holds the week
 RELEASE_STALE_DAYS = 28         # trains leave every 14 days; 28 days without one = stale calendar
 SMALL_SLICE_N = 100             # denominators below this are flagged as small
 

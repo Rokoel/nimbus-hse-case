@@ -2,3 +2,7 @@
 - 2026-12-07T20:43:06: scored test, pilot with code/rules aaf1e5ae73c9647f, taxonomy 1.0.0
 - 2026-12-07T20:43:07: scored pilot with code/rules aaf1e5ae73c9647f, taxonomy 1.0.0
 - Note added 2026-12-07: the 20:43:06 line is a reproduction run, made while packaging (only db.py and web.py had changed; neither is part of the locked hash). Same code/rules hash, same labels, identical numbers. The test set was looked at once, at 20:36:42. From here on, evaluate.py labels such re-runs itself.
+- 2026-12-07 (after the acceptance audit): the v1 test and pilot scorings above were converted into immutable run records (`runs/test_v1__aaf1e5ae73c9647f__2026-12-07T20-36-42.json`, `runs/pilot_v1__…`); the lock moved to `locks/test_v1.lock`. No set was rescored. From here on every scoring writes its own run record.
+- 2026-12-07T21:34:30: rules v1.1 frozen before the fresh v2 labels were merged or read (locks/rules_v1.1_prereg.json).
+- 2026-12-07T21:36:24: scored test_v2 (first scoring) with code/rules 0dfc7ee9484cfdb7, taxonomy 1.1.0: run test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24
+- 2026-12-07T21:37:37: scored pilot_v1 (development) with code/rules 0dfc7ee9484cfdb7, taxonomy 1.1.0: run pilot_v1__0dfc7ee9484cfdb7__2026-12-07T21-37-37

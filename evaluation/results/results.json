@@ -1,573 +1,897 @@
 {
- "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, priority topics",
- "threshold": {
-  "precision": 0.9,
-  "recall": 0.8,
-  "source": "spec / architecture board"
- },
- "versions": {
-  "app_version": "1.0.0",
-  "code_and_rules_sha256_16": "aaf1e5ae73c9647f",
-  "taxonomy_version": "1.0.0",
-  "codebook": "evaluation/codebook.md v1.0",
-  "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
-  "split_seed": "nimbus-split-v1",
-  "labels": "Claude stand-in labelers A/B (test), C (pilot); see README",
+ "test_v2": {
+  "run_id": "test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24",
+  "set": "test_v2",
+  "title": "Fresh test set v2",
+  "role": "400 reviews + 400 chats never read during development, drawn from the held-out pilot period; two independent blind stand-in readers per item, disagreements adjudicated by a third. Scored once for the locked rules.",
+  "kind": "first scoring",
+  "scored_at": "2026-12-07T21:36:24",
   "python": "3.9.6",
-  "scored_at": "2026-12-07T20:43:07"
+  "versions": {
+   "app_version": "1.1.0",
+   "code_and_rules_sha256_16": "0dfc7ee9484cfdb7",
+   "model_files": [
+    "nimbus/ingest.py",
+    "nimbus/classify.py",
+    "nimbus/taxonomy.json",
+    "nimbus/real_words.txt"
+   ],
+   "taxonomy_version": "1.1.0",
+   "codebook": "codebook.md",
+   "codebook_sha256_16": "366689f7f5b1a20e",
+   "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
+   "split_manifest": "splits_v2.json",
+   "split_manifest_sha256_16": "fefcdb5f7512b9d6",
+   "split_seed": "nimbus-split-v2",
+   "labels": "test_v2_labels.csv",
+   "labels_sha256_16": "0c279980db231c8f"
+  },
+  "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, per topic per source",
+  "threshold": {
+   "precision": 0.9,
+   "recall": 0.8,
+   "min_positives_for_a_pass": 20
+  },
+  "records": {
+   "chat": 400,
+   "review": 400
+  },
+  "rows": [
+   {
+    "set": "test_v2",
+    "scope": "topic",
+    "source": "review",
+    "topic": "payment_stuck",
+    "records": 400,
+    "positives": 12,
+    "predicted": 9,
+    "tp": 9,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7008,
+     1
+    ],
+    "recall": 0.75,
+    "recall_ci": [
+     0.4677,
+     0.9111
+    ],
+    "verdict": "fail"
+   },
+   {
+    "set": "test_v2",
+    "scope": "topic",
+    "source": "review",
+    "topic": "home_navigation",
+    "records": 400,
+    "positives": 22,
+    "predicted": 22,
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8513,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.8513,
+     1
+    ],
+    "verdict": "pass"
+   },
+   {
+    "set": "test_v2",
+    "scope": "topic",
+    "source": "review",
+    "topic": "cashback_missing",
+    "records": 400,
+    "positives": 4,
+    "predicted": 4,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5101,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.5101,
+     1
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "test_v2",
+    "scope": "topic",
+    "source": "review",
+    "topic": "cashback_rules",
+    "records": 400,
+    "positives": 34,
+    "predicted": 31,
+    "tp": 31,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8897,
+     1.0
+    ],
+    "recall": 0.9118,
+    "recall_ci": [
+     0.7704,
+     0.9695
+    ],
+    "verdict": "pass"
+   },
+   {
+    "set": "test_v2",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "records": 400,
+    "positives": 20,
+    "predicted": 14,
+    "tp": 14,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7847,
+     1
+    ],
+    "recall": 0.7,
+    "recall_ci": [
+     0.481,
+     0.8545
+    ],
+    "verdict": "fail"
+   },
+   {
+    "set": "test_v2",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "home_navigation",
+    "records": 400,
+    "positives": 16,
+    "predicted": 14,
+    "tp": 14,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7847,
+     1
+    ],
+    "recall": 0.875,
+    "recall_ci": [
+     0.6398,
+     0.965
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "test_v2",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "records": 400,
+    "positives": 24,
+    "predicted": 20,
+    "tp": 20,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8389,
+     1
+    ],
+    "recall": 0.8333,
+    "recall_ci": [
+     0.6415,
+     0.9332
+    ],
+    "verdict": "pass"
+   },
+   {
+    "set": "test_v2",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "records": 400,
+    "positives": 11,
+    "predicted": 5,
+    "tp": 5,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1
+    ],
+    "recall": 0.4545,
+    "recall_ci": [
+     0.2127,
+     0.7199
+    ],
+    "verdict": "fail"
+   },
+   {
+    "set": "test_v2",
+    "scope": "pooled",
+    "source": "review",
+    "topic": "all four topics",
+    "records": 400,
+    "positives": 72,
+    "predicted": 66,
+    "tp": 66,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "precision_ci": [
+     0.945,
+     1
+    ],
+    "recall": 0.9167,
+    "recall_ci": [
+     0.8299,
+     0.9612
+    ],
+    "verdict": "pass"
+   },
+   {
+    "set": "test_v2",
+    "scope": "pooled",
+    "source": "chat",
+    "topic": "all four topics",
+    "records": 400,
+    "positives": 71,
+    "predicted": 53,
+    "tp": 53,
+    "fp": 0,
+    "fn": 18,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9324,
+     1
+    ],
+    "recall": 0.7465,
+    "recall_ci": [
+     0.6345,
+     0.8332
+    ],
+    "verdict": "fail"
+   }
+  ],
+  "residual": {
+   "records_with_no_topic_in_both": 664,
+   "status_agreement": 530,
+   "confusion": {
+    "empty -> empty": 29,
+    "no_issue -> no_issue": 290,
+    "no_issue -> other_issue": 34,
+    "other_issue -> no_issue": 67,
+    "other_issue -> other_issue": 200,
+    "other_issue -> vague": 13,
+    "vague -> no_issue": 8,
+    "vague -> other_issue": 12,
+    "vague -> vague": 11
+   }
+  },
+  "errors": [
+   {
+    "record_id": "chc552869",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "gold_topics": "cashback_missing",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "good morning when is pending cashback paid out? i am seriously thinking of closing the account please check",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "cha4be3ce",
+    "source": "chat",
+    "topic": "home_navigation",
+    "gold_topics": "home_navigation",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "partial": "",
+    "text": "Where can I download a receipt for my payment of $13.19?",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "rv1890446",
+    "source": "review",
+    "topic": "payment_stuck",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "partial": "",
+    "text": "Insurance price changed at last step, from $169 to more. It went through in end, after 20 nervous minutes. Version 5.27.0, Orchard 11.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "chab2f0b3",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "gold_topics": "cashback_missing",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "Good morning, when is pending cashback paid out? I am seriously thinking of closing the account. Waiting for your reply.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch6b13d12",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_missing;cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "cashback_missing",
+    "pred_status": "topic",
+    "partial": "",
+    "text": "cashback for my groceries purchases was not credited, only $3.18 came. Also, login loop on my phone, already reinstalled. What else can I do? For June I got $3.18, year ago it was $17. That is $3.18 less than I was promised. Waiting for your reply.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch342439f",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "good evening a payment was returned after a week why? wasted 19 minutes on this please check :(",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch97f9fae",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "gold_topics": "cashback_missing;payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "cashback_missing",
+    "pred_status": "topic",
+    "partial": "",
+    "text": "So, hello, I need help. I did not get cashback for a purchase of $34 in groceries. Besides, A payment was returned after a week, why? Not the end of the world, but not what was promised. You can do better.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "chb711239",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "gold_topics": "cashback_missing",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "Hi team, when is pending cashback paid out? It is a few dollars a month, but it is my money. I need an answer today.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch6c1128d",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "Honestly, hi, the transit ticket I bought does not open. $21 of my money is held. Thanks in advance.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "chf1cdfdb",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_missing;cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "cashback_missing",
+    "pred_status": "topic",
+    "partial": "",
+    "text": "Hello, I need help. Why did I get no cashback for fuel this month? Nobody warned us. What should I do?",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch3f08a95",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_missing;cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "cashback_missing",
+    "pred_status": "topic",
+    "partial": "",
+    "text": "URGENT. The cashback for my pharmacies purchases was not credited, only $2.94 came. Nobody warned us. What should I do?",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "chd861a6a",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "gold_topics": "cashback_missing",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "Hello, I need help. When is pending cashback paid out? Besides, the app does not open after the update, white screen. It is several dollars a month, but it is my money. I need an answer today. The reference is PM-634526.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch239e911",
+    "source": "chat",
+    "topic": "home_navigation",
+    "gold_topics": "home_navigation",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "partial": "",
+    "text": "Guys, where can I download a receipt for my payment of $39? Thank you.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch49a534b",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "URGENT. A payment was returned after a week, why?",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch84c8312",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_missing;cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "cashback_missing",
+    "pred_status": "topic",
+    "partial": "cashback_rules",
+    "text": "Hello, cashback for my fuel purchases was not credited, only $6 came. Where can I see new cashback rules? Nobody told me about $10 cap. Also, I uploaded my ID 10 times already. Nobody warned us. Thanks in advance. reference is PM-826954.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch341379d",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "partial": "",
+    "text": "Hey. The transfer of $58.15 from 16 July is still processing. And another thing: my cashback for June is $4.84, it is usually around $21.40. Is this a mistake?",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "che526a8d",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_missing;cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "cashback_missing",
+    "pred_status": "topic",
+    "partial": "",
+    "text": "Hey. My cashback for July is $3.87, it is usually around $25. Is this a mistake? The cashback for my pharmacies purchases was not credited, only $3.87 came. All I need is to make one payment.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "rv82bcd14",
+    "source": "review",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "partial": "",
+    "text": "Well, paying used to take ten seconds, and the cashback is a joke now.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "chf7e3ead",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "Guys, good morning. The QuickPay scanner shows a black screen with error QR-7. Camera permission is granted. How do I fix the black screen in the QR scanner? It went through in the end, after 17 nervous minutes. I use Galaxia S10.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "rvb8ffcb2",
+    "source": "review",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "partial": "",
+    "text": "They changed the categories in the small print.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "rv20c0be0",
+    "source": "review",
+    "topic": "payment_stuck",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "Honest review. It asks me to log in again and again. Also, biller not found, payment returned after a week.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "ch89a5425",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "hello i need help the transit ticket i bought does not open it went through in the end afer 9 nervous minutes waiting for your reply",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "rv2a43cef",
+    "source": "review",
+    "topic": "payment_stuck",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "partial": "payment_stuck",
+    "text": "NOT HAPPY. FUEL PAYMENT FAILED AT THE PUMP. IT WENT THROUGH IN THE END, AFTER 9 NERVOUS MINUTES. DELETING THIS GARBAGE. SINCE 10 AUGUST.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   },
+   {
+    "record_id": "rvfdbfd05",
+    "source": "review",
+    "topic": "cashback_rules",
+    "gold_topics": "cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "partial": "",
+    "text": "Really? Can't pay again, and the cashback is a joke now.",
+    "error": "FN",
+    "rule": "",
+    "matched": ""
+   }
+  ]
  },
- "test_window": [
-  "2026-01-05",
-  "2026-07-05"
- ],
- "pilot_window": [
-  "2026-07-06",
-  "2026-08-30"
- ],
- "pilot_period": {
-  "weeks": 8,
-  "records_in_pack": {
-   "review": 6206,
-   "chat": 1030
+ "test_v1": {
+  "run_id": "test_v1__aaf1e5ae73c9647f__2026-12-07T20-36-42",
+  "set": "test_v1",
+  "title": "Test set v1 (consumed)",
+  "role": "Scored once with rules v1.0; its errors were then read, so it is development data now. One stand-in reader per item.",
+  "kind": "first scoring",
+  "scored_at": "2026-12-07T20:36:42",
+  "python": "3.9.6",
+  "versions": {
+   "app_version": "1.0.0",
+   "code_and_rules_sha256_16": "aaf1e5ae73c9647f",
+   "model_files": [
+    "nimbus/ingest.py",
+    "nimbus/classify.py",
+    "nimbus/taxonomy.json",
+    "nimbus/real_words.txt"
+   ],
+   "taxonomy_version": "1.0.0",
+   "codebook": "codebook_v1.0.md",
+   "codebook_sha256_16": "ffa156323a89b2e4",
+   "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
+   "split_manifest": "splits.json",
+   "split_manifest_sha256_16": "29d2c4796b111d5b",
+   "split_seed": "nimbus-split-v1",
+   "labels": "test_labels.csv",
+   "labels_sha256_16": "eb2375d140ff58cd"
   },
-  "estimated_real_records": 731560,
-  "labeled_sample": {
-   "review": 200,
-   "chat": 200
-  }
- },
- "rows": [
-  {
-   "set": "test",
-   "scope": "pooled",
-   "source": "review",
-   "topic": "all four topics",
-   "positives": 52,
-   "predicted": 44,
-   "tp": 44,
-   "fp": 0,
-   "fn": 8,
-   "precision": 1.0,
-   "precision_ci": [
-    0.9197,
-    1.0
-   ],
-   "recall": 0.8462,
-   "recall_ci": [
-    0.7248,
-    0.9199
-   ],
-   "meets_threshold": true,
-   "thin": false,
-   "records": 400
+  "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, per topic per source",
+  "threshold": {
+   "precision": 0.9,
+   "recall": 0.8,
+   "min_positives_for_a_pass": 20
   },
-  {
-   "set": "test",
-   "scope": "pooled",
-   "source": "chat",
-   "topic": "all four topics",
-   "positives": 50,
-   "predicted": 36,
-   "tp": 35,
-   "fp": 1,
-   "fn": 15,
-   "precision": 0.9722,
-   "precision_ci": [
-    0.8583,
-    0.9951
-   ],
-   "recall": 0.7,
-   "recall_ci": [
-    0.5625,
-    0.809
-   ],
-   "meets_threshold": false,
-   "thin": false,
-   "records": 400
+  "records": {
+   "review": 400,
+   "chat": 400
   },
-  {
-   "set": "test",
-   "scope": "pooled",
-   "source": "both",
-   "topic": "all four topics",
-   "positives": 102,
-   "predicted": 80,
-   "tp": 79,
-   "fp": 1,
-   "fn": 23,
-   "precision": 0.9875,
-   "precision_ci": [
-    0.9325,
-    0.9978
-   ],
-   "recall": 0.7745,
-   "recall_ci": [
-    0.6843,
-    0.8448
-   ],
-   "meets_threshold": false,
-   "thin": false,
-   "records": 800
-  },
-  {
-   "set": "test",
-   "scope": "topic",
-   "source": "review",
-   "topic": "payment_stuck",
-   "positives": 11,
-   "predicted": 6,
-   "tp": 6,
-   "fp": 0,
-   "fn": 5,
-   "precision": 1.0,
-   "precision_ci": [
-    0.6097,
-    1.0
-   ],
-   "recall": 0.5455,
-   "recall_ci": [
-    0.2801,
-    0.7873
-   ],
-   "meets_threshold": false,
-   "thin": true,
-   "records": 400
-  },
-  {
-   "set": "test",
-   "scope": "topic",
-   "source": "review",
-   "topic": "home_navigation",
-   "positives": 25,
-   "predicted": 24,
-   "tp": 24,
-   "fp": 0,
-   "fn": 1,
-   "precision": 1.0,
-   "precision_ci": [
-    0.862,
-    1
-   ],
-   "recall": 0.96,
-   "recall_ci": [
-    0.8046,
-    0.9929
-   ],
-   "meets_threshold": true,
-   "thin": false,
-   "records": 400
-  },
-  {
-   "set": "test",
-   "scope": "topic",
-   "source": "review",
-   "topic": "cashback_missing",
-   "positives": 6,
-   "predicted": 5,
-   "tp": 5,
-   "fp": 0,
-   "fn": 1,
-   "precision": 1.0,
-   "precision_ci": [
-    0.5655,
-    1
-   ],
-   "recall": 0.8333,
-   "recall_ci": [
-    0.4365,
-    0.9699
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 400
-  },
-  {
-   "set": "test",
-   "scope": "topic",
-   "source": "review",
-   "topic": "cashback_rules",
-   "positives": 10,
-   "predicted": 9,
-   "tp": 9,
-   "fp": 0,
-   "fn": 1,
-   "precision": 1.0,
-   "precision_ci": [
-    0.7008,
-    1
-   ],
-   "recall": 0.9,
-   "recall_ci": [
-    0.5958,
-    0.9821
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 400
-  },
-  {
-   "set": "test",
-   "scope": "topic",
-   "source": "chat",
-   "topic": "payment_stuck",
-   "positives": 20,
-   "predicted": 9,
-   "tp": 9,
-   "fp": 0,
-   "fn": 11,
-   "precision": 1.0,
-   "precision_ci": [
-    0.7008,
-    1
-   ],
-   "recall": 0.45,
-   "recall_ci": [
-    0.2582,
-    0.6579
-   ],
-   "meets_threshold": false,
-   "thin": false,
-   "records": 400
-  },
-  {
-   "set": "test",
-   "scope": "topic",
-   "source": "chat",
-   "topic": "home_navigation",
-   "positives": 9,
-   "predicted": 7,
-   "tp": 7,
-   "fp": 0,
-   "fn": 2,
-   "precision": 1.0,
-   "precision_ci": [
-    0.6457,
-    1
-   ],
-   "recall": 0.7778,
-   "recall_ci": [
-    0.4526,
-    0.9368
-   ],
-   "meets_threshold": false,
-   "thin": true,
-   "records": 400
-  },
-  {
-   "set": "test",
-   "scope": "topic",
-   "source": "chat",
-   "topic": "cashback_missing",
-   "positives": 16,
-   "predicted": 15,
-   "tp": 14,
-   "fp": 1,
-   "fn": 2,
-   "precision": 0.9333,
-   "precision_ci": [
-    0.7018,
-    0.9881
-   ],
-   "recall": 0.875,
-   "recall_ci": [
-    0.6398,
-    0.965
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 400
-  },
-  {
-   "set": "test",
-   "scope": "topic",
-   "source": "chat",
-   "topic": "cashback_rules",
-   "positives": 5,
-   "predicted": 5,
-   "tp": 5,
-   "fp": 0,
-   "fn": 0,
-   "precision": 1.0,
-   "precision_ci": [
-    0.5655,
-    1
-   ],
-   "recall": 1.0,
-   "recall_ci": [
-    0.5655,
-    1
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 400
-  },
-  {
-   "set": "pilot",
-   "scope": "pooled",
-   "source": "review",
-   "topic": "all four topics",
-   "positives": 32,
-   "predicted": 31,
-   "tp": 30,
-   "fp": 1,
-   "fn": 2,
-   "precision": 0.9677,
-   "precision_ci": [
-    0.8381,
-    0.9943
-   ],
-   "recall": 0.9375,
-   "recall_ci": [
-    0.7985,
-    0.9827
-   ],
-   "meets_threshold": true,
-   "thin": false,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "pooled",
-   "source": "chat",
-   "topic": "all four topics",
-   "positives": 26,
-   "predicted": 20,
-   "tp": 20,
-   "fp": 0,
-   "fn": 6,
-   "precision": 1.0,
-   "precision_ci": [
-    0.8389,
-    1
-   ],
-   "recall": 0.7692,
-   "recall_ci": [
-    0.5795,
-    0.8897
-   ],
-   "meets_threshold": false,
-   "thin": false,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "pooled",
-   "source": "both",
-   "topic": "all four topics",
-   "positives": 58,
-   "predicted": 51,
-   "tp": 50,
-   "fp": 1,
-   "fn": 8,
-   "precision": 0.9804,
-   "precision_ci": [
-    0.897,
-    0.9965
-   ],
-   "recall": 0.8621,
-   "recall_ci": [
-    0.7507,
-    0.9284
-   ],
-   "meets_threshold": true,
-   "thin": false,
-   "records": 400
-  },
-  {
-   "set": "pilot",
-   "scope": "topic",
-   "source": "review",
-   "topic": "payment_stuck",
-   "positives": 2,
-   "predicted": 1,
-   "tp": 1,
-   "fp": 0,
-   "fn": 1,
-   "precision": 1.0,
-   "precision_ci": [
-    0.2065,
-    1
-   ],
-   "recall": 0.5,
-   "recall_ci": [
-    0.0945,
-    0.9055
-   ],
-   "meets_threshold": false,
-   "thin": true,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "topic",
-   "source": "review",
-   "topic": "home_navigation",
-   "positives": 9,
-   "predicted": 9,
-   "tp": 8,
-   "fp": 1,
-   "fn": 1,
-   "precision": 0.8889,
-   "precision_ci": [
-    0.565,
-    0.9801
-   ],
-   "recall": 0.8889,
-   "recall_ci": [
-    0.565,
-    0.9801
-   ],
-   "meets_threshold": false,
-   "thin": true,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "topic",
-   "source": "review",
-   "topic": "cashback_missing",
-   "positives": 4,
-   "predicted": 4,
-   "tp": 4,
-   "fp": 0,
-   "fn": 0,
-   "precision": 1.0,
-   "precision_ci": [
-    0.5101,
-    1
-   ],
-   "recall": 1.0,
-   "recall_ci": [
-    0.5101,
-    1
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "topic",
-   "source": "review",
-   "topic": "cashback_rules",
-   "positives": 17,
-   "predicted": 17,
-   "tp": 17,
-   "fp": 0,
-   "fn": 0,
-   "precision": 1.0,
-   "precision_ci": [
-    0.8157,
-    1
-   ],
-   "recall": 1.0,
-   "recall_ci": [
-    0.8157,
-    1
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "topic",
-   "source": "chat",
-   "topic": "payment_stuck",
-   "positives": 10,
-   "predicted": 4,
-   "tp": 4,
-   "fp": 0,
-   "fn": 6,
-   "precision": 1.0,
-   "precision_ci": [
-    0.5101,
-    1
-   ],
-   "recall": 0.4,
-   "recall_ci": [
-    0.1682,
-    0.6873
-   ],
-   "meets_threshold": false,
-   "thin": true,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "topic",
-   "source": "chat",
-   "topic": "home_navigation",
-   "positives": 5,
-   "predicted": 5,
-   "tp": 5,
-   "fp": 0,
-   "fn": 0,
-   "precision": 1.0,
-   "precision_ci": [
-    0.5655,
-    1
-   ],
-   "recall": 1.0,
-   "recall_ci": [
-    0.5655,
-    1
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "topic",
-   "source": "chat",
-   "topic": "cashback_missing",
-   "positives": 6,
-   "predicted": 6,
-   "tp": 6,
-   "fp": 0,
-   "fn": 0,
-   "precision": 1.0,
-   "precision_ci": [
-    0.6097,
-    1.0
-   ],
-   "recall": 1.0,
-   "recall_ci": [
-    0.6097,
-    1.0
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 200
-  },
-  {
-   "set": "pilot",
-   "scope": "topic",
-   "source": "chat",
-   "topic": "cashback_rules",
-   "positives": 5,
-   "predicted": 5,
-   "tp": 5,
-   "fp": 0,
-   "fn": 0,
-   "precision": 1.0,
-   "precision_ci": [
-    0.5655,
-    1
-   ],
-   "recall": 1.0,
-   "recall_ci": [
-    0.5655,
-    1
-   ],
-   "meets_threshold": true,
-   "thin": true,
-   "records": 200
-  }
- ],
- "residual": {
-  "test": {
+  "rows": [
+   {
+    "set": "test_v1",
+    "scope": "topic",
+    "source": "review",
+    "topic": "payment_stuck",
+    "positives": 11,
+    "predicted": 6,
+    "tp": 6,
+    "fp": 0,
+    "fn": 5,
+    "precision": 1.0,
+    "precision_ci": [
+     0.6097,
+     1.0
+    ],
+    "recall": 0.5455,
+    "recall_ci": [
+     0.2801,
+     0.7873
+    ],
+    "records": 400,
+    "verdict": "fail"
+   },
+   {
+    "set": "test_v1",
+    "scope": "topic",
+    "source": "review",
+    "topic": "home_navigation",
+    "positives": 25,
+    "predicted": 24,
+    "tp": 24,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "precision_ci": [
+     0.862,
+     1
+    ],
+    "recall": 0.96,
+    "recall_ci": [
+     0.8046,
+     0.9929
+    ],
+    "records": 400,
+    "verdict": "pass"
+   },
+   {
+    "set": "test_v1",
+    "scope": "topic",
+    "source": "review",
+    "topic": "cashback_missing",
+    "positives": 6,
+    "predicted": 5,
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1
+    ],
+    "recall": 0.8333,
+    "recall_ci": [
+     0.4365,
+     0.9699
+    ],
+    "records": 400,
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "test_v1",
+    "scope": "topic",
+    "source": "review",
+    "topic": "cashback_rules",
+    "positives": 10,
+    "predicted": 9,
+    "tp": 9,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7008,
+     1
+    ],
+    "recall": 0.9,
+    "recall_ci": [
+     0.5958,
+     0.9821
+    ],
+    "records": 400,
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "test_v1",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "positives": 20,
+    "predicted": 9,
+    "tp": 9,
+    "fp": 0,
+    "fn": 11,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7008,
+     1
+    ],
+    "recall": 0.45,
+    "recall_ci": [
+     0.2582,
+     0.6579
+    ],
+    "records": 400,
+    "verdict": "fail"
+   },
+   {
+    "set": "test_v1",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "home_navigation",
+    "positives": 9,
+    "predicted": 7,
+    "tp": 7,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "precision_ci": [
+     0.6457,
+     1
+    ],
+    "recall": 0.7778,
+    "recall_ci": [
+     0.4526,
+     0.9368
+    ],
+    "records": 400,
+    "verdict": "fail"
+   },
+   {
+    "set": "test_v1",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "positives": 16,
+    "predicted": 15,
+    "tp": 14,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.9333,
+    "precision_ci": [
+     0.7018,
+     0.9881
+    ],
+    "recall": 0.875,
+    "recall_ci": [
+     0.6398,
+     0.965
+    ],
+    "records": 400,
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "test_v1",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "positives": 5,
+    "predicted": 5,
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.5655,
+     1
+    ],
+    "records": 400,
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "test_v1",
+    "scope": "pooled",
+    "source": "review",
+    "topic": "all four topics",
+    "positives": 52,
+    "predicted": 44,
+    "tp": 44,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9197,
+     1.0
+    ],
+    "recall": 0.8462,
+    "recall_ci": [
+     0.7248,
+     0.9199
+    ],
+    "records": 400,
+    "verdict": "pass"
+   },
+   {
+    "set": "test_v1",
+    "scope": "pooled",
+    "source": "chat",
+    "topic": "all four topics",
+    "positives": 50,
+    "predicted": 36,
+    "tp": 35,
+    "fp": 1,
+    "fn": 15,
+    "precision": 0.9722,
+    "precision_ci": [
+     0.8583,
+     0.9951
+    ],
+    "recall": 0.7,
+    "recall_ci": [
+     0.5625,
+     0.809
+    ],
+    "records": 400,
+    "verdict": "fail"
+   }
+  ],
+  "residual": {
    "records_with_no_topic_in_both": 702,
    "status_agreement": 562,
    "confusion": {
@@ -583,7 +907,592 @@
     "vague -> vague": 12
    }
   },
-  "pilot": {
+  "errors": [
+   {
+    "record_id": "rv19119d8",
+    "source": "review",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "text": "not happy. payment stuck as pending over the weekend. $30 of my money is gone. 28 june, around 16:10."
+   },
+   {
+    "record_id": "rvddaa5a2",
+    "source": "review",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "text": "UPDATE: PAYMENT TO BRIGHTSIDE INSURANCE TOOK 3 DAYS TO ARRIVE, GOT A LATE FEE. IT WAS $24.32 TO CITYPARK PARKING. I AM OUT $24.32 AND NOBODY CAN SAY WHEN IT COMES BACK. UNUSABLE. HOPE SOMEONE READS THIS."
+   },
+   {
+    "record_id": "ch942bb02",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "Hi, I need a confirmation that my payment to CityPark parking went through. It was $16 to CityPark parking. Almost missed the due date because of this. Reference PM-849177, 16 January."
+   },
+   {
+    "record_id": "ch894e5b2",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "text": "Honestly, hi, the kindergarten fee says they did not receive my payment of $145.71 made on 26 February. I am out $145.71 and nobody can say when it comes back."
+   },
+   {
+    "record_id": "rvadd65b2",
+    "source": "review",
+    "topic": "cashback_rules",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "text": "Nimbus Plus. Plus for whom? Fix it. With Nimbus since 2023."
+   },
+   {
+    "record_id": "rvd81ecf8",
+    "source": "review",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck;cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "cashback_rules",
+    "pred_status": "topic",
+    "text": "First you cut the cashback, now this. Payment to my landline took 8 days to arrive, got a late fee. Will change the rating when it works. App version 5.28.0."
+   },
+   {
+    "record_id": "rvdbebfc9",
+    "source": "review",
+    "topic": "home_navigation",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "home_navigation",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "text": "Great update, now paying a bill is a treasure hunt. Moving to Zephyr."
+   },
+   {
+    "record_id": "ch1d0793b",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck;cashback_missing",
+    "gold_residual": "",
+    "pred_topics": "cashback_missing",
+    "pred_status": "topic",
+    "text": "URGENT. I did not get cashback for a purchase of $17 in groceries. Also, when will $17 come back? The payment to Lumen Internet failed on 19 January and the money is still held."
+   },
+   {
+    "record_id": "chd1c8856",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "text": "Good evening. The spinner kept spinning after I confirmed $78.55 to AquaNet Water and now the balance is lower but there is no receipt."
+   },
+   {
+    "record_id": "chc89d810",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "Well, hey. I need a confirmation that my payment to my landline went through. Waiting for your reply."
+   },
+   {
+    "record_id": "rv8aab7c0",
+    "source": "review",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "Money was taken but the payment never went through. Left without paying. Fix it. Customer since 2024. Version 5.16.0, Orchard 14."
+   },
+   {
+    "record_id": "ch077dfa0",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "cashback_missing",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "text": "Hello, I need help. When is pending cashback paid out? Not the end of the world, but not what was promised. Thanks in advance."
+   },
+   {
+    "record_id": "ch259963d",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "text": "good afternoon my parking session did not start and i got a fine it went through in the end after 18 nervous minutes what should i do?"
+   },
+   {
+    "record_id": "ch48903b6",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck;home_navigation",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "Good afternoon. I need a confirmation that my payment to my landline went through. Besides, I can't find my saved billers on the new home screen."
+   },
+   {
+    "record_id": "ch48903b6",
+    "source": "chat",
+    "topic": "home_navigation",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck;home_navigation",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "Good afternoon. I need a confirmation that my payment to my landline went through. Besides, I can't find my saved billers on the new home screen."
+   },
+   {
+    "record_id": "ch88c8c89",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "cashback_missing",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "text": "Hi team, when is pending cashback paid out? That is $135.33 less than I was promised! Do I need to go to the office for this? Waiting for your reply!"
+   },
+   {
+    "record_id": "ch8e7a09f",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "Hi, when will $36 come back? The payment to the school lunch account failed on 22 January and the money is still held. On top of that, I do not remember my PIN and the recovery link does not come. It went through in the end, after 10 nervous minutes. Please check."
+   },
+   {
+    "record_id": "ch7bab99d",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "Hello, I need help. The fuel payment failed at the pump but $21.22 was held. Please help."
+   },
+   {
+    "record_id": "rv5b8a926",
+    "source": "review",
+    "topic": "cashback_missing",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "cashback_missing",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "text": "OFFER SAID 10% BACK, GOT NOTHING. IT IS SEVERAL DOLLARS A MONTH, BUT IT IS MY MONEY. DELETING THIS GARBAGE."
+   },
+   {
+    "record_id": "chce4ddee",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "Hey. I need a confirmation that my payment to my landline went through. Reference PM-613484. Do I need to go to the office for this? Waiting for your reply!!!!!!"
+   },
+   {
+    "record_id": "ch79d1de1",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "error": "FP",
+    "rule": "CM1",
+    "matched": "cashback for my groceries purchases was not credited",
+    "gold_topics": "cashback_rules",
+    "gold_residual": "",
+    "pred_topics": "cashback_missing;cashback_rules",
+    "pred_status": "topic",
+    "text": "I want the old cashback conditions back or I close my account. The cashback for my groceries purchases was not credited, only $2 came."
+   },
+   {
+    "record_id": "rv6307f06",
+    "source": "review",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "near_miss",
+    "text": "One star. Payments take forever since the latest update. Had to kill the app three times to see if my payment went through. Noticed it on 22 January."
+   },
+   {
+    "record_id": "ch2629486",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "payment_stuck",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "other_issue",
+    "text": "Hello, CityPark parking says they did not receive my payment of $50.43 made on 16 January. Reference PM-118870."
+   },
+   {
+    "record_id": "ch8579916",
+    "source": "chat",
+    "topic": "home_navigation",
+    "error": "FN",
+    "rule": "",
+    "matched": "",
+    "gold_topics": "home_navigation",
+    "gold_residual": "",
+    "pred_topics": "",
+    "pred_status": "no_issue",
+    "text": "Hey. Where can I find parking after the update?"
+   }
+  ],
+  "provenance": "Converted on 2026-12-07 from the single v1.0 scoring at 2026-12-07T20:36:42 (results.json and errors_test.csv of commit c0d685e). Counts are unchanged; verdicts are recomputed under the per-topic gate. Codebook file is the v1.0 text used for labeling."
+ },
+ "pilot_v1": {
+  "run_id": "pilot_v1__0dfc7ee9484cfdb7__2026-12-07T21-37-37",
+  "set": "pilot_v1",
+  "title": "Pilot-period sample v1",
+  "role": "200 + 200 records from the pilot period, one stand-in reader per item (codebook v1.0); scored with v1.0 together with test v1, errors read afterwards.",
+  "kind": "development",
+  "scored_at": "2026-12-07T21:37:37",
+  "python": "3.9.6",
+  "versions": {
+   "app_version": "1.1.0",
+   "code_and_rules_sha256_16": "0dfc7ee9484cfdb7",
+   "model_files": [
+    "nimbus/ingest.py",
+    "nimbus/classify.py",
+    "nimbus/taxonomy.json",
+    "nimbus/real_words.txt"
+   ],
+   "taxonomy_version": "1.1.0",
+   "codebook": "codebook_v1.0.md",
+   "codebook_sha256_16": "ffa156323a89b2e4",
+   "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
+   "split_manifest": "splits.json",
+   "split_manifest_sha256_16": "29d2c4796b111d5b",
+   "split_seed": "nimbus-split-v1",
+   "labels": "pilot_labels.csv",
+   "labels_sha256_16": "7419ae2fd414e81c"
+  },
+  "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, per topic per source",
+  "threshold": {
+   "precision": 0.9,
+   "recall": 0.8,
+   "min_positives_for_a_pass": 20
+  },
+  "records": {
+   "review": 200,
+   "chat": 200
+  },
+  "rows": [
+   {
+    "set": "pilot_v1",
+    "scope": "topic",
+    "source": "review",
+    "topic": "payment_stuck",
+    "records": 200,
+    "positives": 2,
+    "predicted": 2,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.3424,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.3424,
+     1
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "topic",
+    "source": "review",
+    "topic": "home_navigation",
+    "records": 200,
+    "positives": 9,
+    "predicted": 10,
+    "tp": 9,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9,
+    "precision_ci": [
+     0.5958,
+     0.9821
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.7008,
+     1
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "topic",
+    "source": "review",
+    "topic": "cashback_missing",
+    "records": 200,
+    "positives": 4,
+    "predicted": 4,
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5101,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.5101,
+     1
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "topic",
+    "source": "review",
+    "topic": "cashback_rules",
+    "records": 200,
+    "positives": 17,
+    "predicted": 17,
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8157,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.8157,
+     1
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "payment_stuck",
+    "records": 200,
+    "positives": 10,
+    "predicted": 10,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.7225,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.7225,
+     1
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "home_navigation",
+    "records": 200,
+    "positives": 5,
+    "predicted": 5,
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.5655,
+     1
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "cashback_missing",
+    "records": 200,
+    "positives": 6,
+    "predicted": 6,
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.6097,
+     1.0
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.6097,
+     1.0
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "topic",
+    "source": "chat",
+    "topic": "cashback_rules",
+    "records": 200,
+    "positives": 5,
+    "predicted": 5,
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.5655,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.5655,
+     1
+    ],
+    "verdict": "insufficient evidence"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "pooled",
+    "source": "review",
+    "topic": "all four topics",
+    "records": 200,
+    "positives": 32,
+    "predicted": 33,
+    "tp": 32,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9697,
+    "precision_ci": [
+     0.8468,
+     0.9946
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.8928,
+     1
+    ],
+    "verdict": "pass"
+   },
+   {
+    "set": "pilot_v1",
+    "scope": "pooled",
+    "source": "chat",
+    "topic": "all four topics",
+    "records": 200,
+    "positives": 26,
+    "predicted": 26,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_ci": [
+     0.8713,
+     1
+    ],
+    "recall": 1.0,
+    "recall_ci": [
+     0.8713,
+     1
+    ],
+    "verdict": "pass"
+   }
+  ],
+  "residual": {
    "records_with_no_topic_in_both": 342,
    "status_agreement": 277,
    "confusion": {
@@ -598,6 +1507,22 @@
     "vague -> other_issue": 5,
     "vague -> vague": 4
    }
-  }
+  },
+  "errors": [
+   {
+    "record_id": "rv468f433",
+    "source": "review",
+    "topic": "home_navigation",
+    "gold_topics": "",
+    "gold_residual": "other_issue",
+    "pred_topics": "home_navigation",
+    "pred_status": "topic",
+    "partial": "",
+    "text": "Where did my recent searches go? Irritating, but I can live with it.",
+    "error": "FP",
+    "rule": "HN10",
+    "matched": "Where did my recent searches go"
+   }
+  ]
  }
 }

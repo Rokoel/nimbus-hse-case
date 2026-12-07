@@ -1,0 +1,801 @@
+record_id,topics,residual,labeler,note
+ch9bbe397,,other_issue,D+E agree,"parking session failed, no hang/money taken: exclusion"
+cha7bf8b5,,no_issue,D+E agree,
+ch2659519,,no_issue,D+E agree,
+rv4ab7e16,,empty,D+E agree,
+rv9b554c8,,no_issue,D+E agree,
+rvdb5baad,,no_issue,D+E agree,
+rv1a0e28d,,other_issue,D+E agree,
+chb7ecc5a,,other_issue,D+E agree,bank transfer excluded from payment_stuck
+chc552869,cashback_missing,,D+E agree,pending-cashback question plus complaint (v1.1)
+rv0f88298,,other_issue,D+E agree,
+chfaed43a,,other_issue,D+E agree,
+chc4c3322,,other_issue,D+E agree,support not answering is a concrete problem
+ch5994d41,,no_issue,D+E agree,
+chc6f74f9,,no_issue,D+E agree,
+rv38a445b,home_navigation,,D+E agree,
+ch526a4ee,,other_issue,D+E agree,
+rv5233a6d,,other_issue,D+E agree,
+chbe88c51,,no_issue,D+E agree,
+cha4be3ce,home_navigation,,adjudicated (D vs E),"home_navigation includes questions asking where an app feature lives (cf. ""Where is the list of all services?""); receipt download is an in-app feature, not a physical item or how-to."
+ch4381223,,other_issue,D+E agree,double charge without frozen payment
+rvfd9f679,,vague,D+E agree,
+ch81847d3,cashback_missing,,D+E agree,
+ch9a03ff9,,other_issue,D+E agree,
+rv7fdd939,,no_issue,D+E agree,
+ch4a0fd62,,no_issue,D+E agree,
+rv43daa7f,,no_issue,D+E agree,
+ch71870e5,,other_issue,D+E agree,search quality excluded from home_navigation
+ch4d99e41,,no_issue,D+E agree,
+rv249e0ba,,no_issue,D+E agree,
+rv6fbe90d,,no_issue,D+E agree,
+ch0df1199,home_navigation,,D+E agree,
+rv8d00b1c,,no_issue,D+E agree,
+rv38a2cc1,,empty,D+E agree,
+ch1a86d02,,other_issue,D+E agree,
+rv2f92b47,,no_issue,D+E agree,
+che590769,,other_issue,D+E agree,support failed to resolve; treated as concrete support problem
+rvb923dbc,payment_stuck,,D+E agree,payment lost with money taken
+ch4e340fe,,other_issue,D+E agree,
+ch71798b5,,other_issue,D+E agree,
+rv5cacd45,,no_issue,D+E agree,
+cha373901,,other_issue,D+E agree,
+rv906f265,,no_issue,D+E agree,
+rvb8118aa,,no_issue,D+E agree,
+rv92e1e3d,,other_issue,D+E agree,"scanner failure, no payment hung"
+chfc420f6,,other_issue,D+E agree,
+ch93abe79,,other_issue,D+E agree,
+rv9776d40,,other_issue,D+E agree,search quality excluded
+rv8fc05da,,empty,D+E agree,
+rv7ddf339,,no_issue,D+E agree,
+ch6a67a28,,no_issue,D+E agree,how-to customisation excluded
+chab3ab7a,,other_issue,D+E agree,
+rv7bd82b8,,no_issue,D+E agree,feature wish
+cha9e05d5,,other_issue,D+E agree,
+ch9280792,,no_issue,D+E agree,
+rv1890446,payment_stuck,,D+E agree,named insurance purchase went through after wait (v1.1)
+rv1eddda9,cashback_rules,,D+E agree,less cashback = cut; parking failure not stuck
+rv52acb9c,,empty,D+E agree,
+chb4542c5,,no_issue,D+E agree,
+ch61d0993,,other_issue,D+E agree,
+ch794d771,,no_issue,D+E agree,
+cha6852e2,,no_issue,D+E agree,
+rv18aae68,,no_issue,D+E agree,
+rvc704304,,no_issue,D+E agree,
+chbea4bd4,,other_issue,D+E agree,
+ch7e45009,,other_issue,D+E agree,purchase done; activation failure not a hang
+ch877f2d0,payment_stuck,,D+E agree,
+rv4b4eaf9,,no_issue,D+E agree,
+ch29a1b88,,no_issue,D+E agree,
+ch9852abf,,other_issue,D+E agree,referral pending excluded
+rv3137075,,no_issue,D+E agree,no problem or unhappiness stated in text
+ch5c46e42,,no_issue,D+E agree,
+rv76edd05,,no_issue,D+E agree,
+rv7f8512c,,other_issue,D+E agree,
+rv76f003e,,no_issue,D+E agree,
+rv7611465,,no_issue,D+E agree,
+rvd21855e,,other_issue,D+E agree,
+rv6f85aff,,no_issue,D+E agree,
+ch599f085,,other_issue,D+E agree,double charge without frozen payment
+ch1ab8da5,,no_issue,D+E agree,
+cha1f5ac7,home_navigation,,D+E agree,cannot find how to pay in new design
+ch301da38,,other_issue,D+E agree,
+rv44237e4,,no_issue,D+E agree,
+chdd87625,,no_issue,D+E agree,
+rvb85c575,,other_issue,D+E agree,
+ch3a0b99c,,other_issue,D+E agree,no support answer is concrete
+rv2172789,,no_issue,D+E agree,
+rv96eb01d,cashback_rules,,D+E agree,failed pay attempts give no hang evidence
+ch59569bb,,no_issue,D+E agree,
+chef71ee4,,no_issue,D+E agree,
+ch6c40746,,other_issue,D+E agree,referral pending excluded
+rv832265c,home_navigation,,D+E agree,
+rv8ea467d,,other_issue,D+E agree,
+rv7c5146d,home_navigation,,D+E agree,
+rv2cb1ec6,,no_issue,D+E agree,
+rv2784977,,other_issue,D+E agree,
+rvf8828aa,,no_issue,D+E agree,
+rv57171d4,,no_issue,D+E agree,
+rv6ec8c40,cashback_missing,,D+E agree,
+che04eacd,,other_issue,D+E agree,
+rvc8b82b6,,no_issue,D+E agree,
+chb0441ed,,no_issue,D+E agree,
+ch848fb41,,other_issue,D+E agree,
+rv8ef7dca,,no_issue,D+E agree,
+rva42c33c,,no_issue,D+E agree,
+rvf4a76bd,,other_issue,D+E agree,
+chab2f0b3,cashback_missing,,D+E agree,pending-cashback question plus complaint (v1.1)
+chac44886,,other_issue,D+E agree,referral bonus excluded
+ch6b13d12,cashback_missing;cashback_rules,,D+E agree,"not credited, and much lower than a year ago"
+rvf787709,,other_issue,D+E agree,slow support reply is concrete
+ch072d071,cashback_missing,,D+E agree,
+ch8d4f73a,,no_issue,D+E agree,
+rvc224c7c,cashback_rules,,D+E agree,
+rv9942dbb,,no_issue,D+E agree,
+rvad8a344,,other_issue,D+E agree,
+rvb26e014,,empty,D+E agree,
+chb37896f,,other_issue,D+E agree,purchase done; activation failure not a hang
+rvc1c8067,,no_issue,D+E agree,
+che117892,,no_issue,D+E agree,
+ch75a00e8,,other_issue,D+E agree,"card payment fails, no hang or hold"
+rv7515697,,other_issue,D+E agree,
+chd399553,,other_issue,D+E agree,support failed to resolve; treated as concrete support problem
+ch1fb85cd,,no_issue,D+E agree,
+ch7b2ad32,,no_issue,D+E agree,
+rv27d3f64,cashback_rules,,D+E agree,
+ch798c731,,other_issue,D+E agree,"card payment fails, no hang or hold"
+rv2bb576f,,other_issue,D+E agree,
+ch2e5c4ca,,no_issue,D+E agree,
+ch7182426,,other_issue,D+E agree,
+rvb075ee7,,no_issue,D+E agree,
+rv01bdbc9,,no_issue,D+E agree,
+rv7b32f4a,,other_issue,D+E agree,went-through-in-the-end with no payment named
+ch342439f,payment_stuck,,D+E agree,"payment returned after a week: money taken, not completed"
+ch6a51198,,other_issue,D+E agree,
+ch29dcd3f,,other_issue,D+E agree,
+ch62c47d9,,other_issue,D+E agree,
+ch947019a,,no_issue,D+E agree,
+ch912a9c3,,other_issue,D+E agree,
+chc6597c0,,other_issue,D+E agree,
+rvaca2429,,other_issue,D+E agree,
+rv0649b0d,,vague,D+E agree,
+ch7f4808f,,no_issue,D+E agree,
+ch609dcf3,,other_issue,D+E agree,
+rv1fdbb78,,other_issue,D+E agree,redesign blame excluded; failed attempts not a hang
+rvd856405,,no_issue,D+E agree,
+ch97f9fae,cashback_missing;payment_stuck,,D+E agree,payment returned after a week counted as stuck
+rv89e30d6,,no_issue,D+E agree,feature wish
+chb711239,cashback_missing,,D+E agree,pending-cashback question plus complaint (v1.1)
+ch6c1128d,payment_stuck,,D+E agree,money held for purchase (v1.1)
+rv172fbb7,,no_issue,D+E agree,
+chb95d4a4,,other_issue,D+E agree,
+chae7bc10,,other_issue,D+E agree,
+chd6a6ce5,,other_issue,D+E agree,
+rv0752120,,empty,D+E agree,
+rvbc8581d,cashback_rules,,D+E agree,rules changed quietly (topic 4 include)
+ch3b0ca18,,other_issue,D+E agree,
+chacc6ebd,home_navigation,,D+E agree,
+ch9dd6a75,,other_issue,D+E agree,
+rv8b5a07c,,no_issue,D+E agree,
+rv7b7b439,,no_issue,D+E agree,
+rv9a5f1b9,,no_issue,D+E agree,
+chd9d1210,,other_issue,D+E agree,search quality excluded from home_navigation
+rv536b4e2,,other_issue,D+E agree,"scanner failure, no payment hung"
+rv9889723,,no_issue,D+E agree,
+rvdceaad2,,vague,D+E agree,
+rv8aa0c34,,other_issue,D+E agree,support failure is concrete
+chab8796c,,other_issue,D+E agree,
+ch0cd3ae8,,other_issue,D+E agree,
+ch50e9af3,,vague,D+E agree,
+rvaf95b73,cashback_rules,,D+E agree,sarcasm rule
+chd634af1,,other_issue,D+E agree,
+rv003a3fd,,vague,D+E agree,
+rv8c0cdd0,,no_issue,D+E agree,
+ch1bdbc5f,,other_issue,D+E agree,
+rv5edb4d4,,no_issue,D+E agree,
+chebe9906,,other_issue,D+E agree,"card payment fails, no hang or hold"
+rv4bac1cc,,no_issue,D+E agree,
+ch3d08bb4,,other_issue,D+E agree,
+rv7c3cfb1,,no_issue,D+E agree,
+ch1367fc1,,other_issue,D+E agree,
+ch4ae09fd,home_navigation,,D+E agree,where a settings screen lives (include)
+cha1e4411,,no_issue,D+E agree,
+rv39c1b46,,no_issue,D+E agree,
+ch82ae6ce,cashback_rules,,D+E agree,
+chabdab06,,other_issue,D+E agree,scanner error; no payment hang
+ch1785f86,,other_issue,D+E agree,double charge without frozen payment
+rv35595c7,cashback_rules,,D+E agree,lower than usual for same spending
+ch8f4d663,,no_issue,D+E agree,
+ch9d3e3a7,,other_issue,D+E agree,
+rvdf6b421,,no_issue,D+E agree,
+ch7e52deb,,other_issue,D+E agree,
+ch4908a16,home_navigation,,D+E agree,where a settings screen lives (include)
+rve3b9ee6,,empty,D+E agree,
+rv17543ea,,no_issue,D+E agree,
+ch1f0e71a,,other_issue,D+E agree,went-through-in-the-end not tied to a named payment
+chb9b45c0,,no_issue,D+E agree,
+rv938e488,,no_issue,D+E agree,
+ch991412c,,other_issue,D+E agree,failed payment with no hang/money held
+rv3145ccb,,no_issue,D+E agree,
+rvcf360e8,,vague,D+E agree,
+rv4f4e586,,other_issue,D+E agree,app getting heavier = performance problem
+ch7a31c41,,other_issue,D+E agree,
+rv8c1a168,,no_issue,D+E agree,
+rv165641a,cashback_rules,,D+E agree,
+chc7b807b,,no_issue,D+E agree,
+chdcfdea1,,other_issue,D+E agree,
+ch188751d,,no_issue,D+E agree,
+rv496e7cd,,no_issue,D+E agree,
+chf1cdfdb,cashback_missing;cashback_rules,,adjudicated (D vs E),"Expected fuel cashback not credited is cashback_missing, and ""Nobody warned us"" is separate evidence of rules changed without warning (cashback_rules); several topics each with own evidence are all labeled."
+ch662c48f,,other_issue,D+E agree,
+chf30dcdc,,no_issue,D+E agree,
+rv1a9d5c6,cashback_rules,,D+E agree,
+rv0708499,,empty,D+E agree,
+rvd65768f,,no_issue,D+E agree,
+rvb66fc75,,empty,D+E agree,
+rv030e7b5,,empty,D+E agree,
+ch6a49719,,other_issue,D+E agree,
+rv095e7ce,,no_issue,D+E agree,
+ch2454e61,,other_issue,D+E agree,"plan change delay, not a stuck payment"
+rv876c94b,cashback_rules,,D+E agree,
+rv69944ff,,no_issue,D+E agree,
+rv37b4975,,vague,D+E agree,
+rvbf0f052,cashback_rules,,D+E agree,
+rvd81ac5b,,no_issue,D+E agree,
+rv9aeb6cd,,no_issue,D+E agree,
+ch3fa1aee,,no_issue,D+E agree,
+ch1342959,,other_issue,D+E agree,
+rve639928,,vague,D+E agree,"bare negative interjection, no detail"
+ch68a31f1,,no_issue,D+E agree,
+chb0a0a8f,,other_issue,D+E agree,
+rvcd42a8e,,other_issue,D+E agree,data balance; not cashback
+rv5dc6a4c,cashback_missing,,D+E agree,
+ch8e4832d,,no_issue,D+E agree,
+rv3a027e3,,no_issue,D+E agree,
+rv2948b15,,no_issue,D+E agree,
+rv42c6a27,,other_issue,D+E agree,
+rve73c3b0,,no_issue,D+E agree,
+chc64611f,,no_issue,D+E agree,
+ch8a3a02e,cashback_missing;payment_stuck,,D+E agree,
+ch985bbf8,,other_issue,D+E agree,
+ch2fe3eab,,other_issue,D+E agree,
+chd600bdf,,other_issue,D+E agree,
+chbc83ea4,cashback_rules,,D+E agree,wants old conditions back; transfer excluded
+rv69062cf,,no_issue,D+E agree,
+chc87fc7c,,other_issue,D+E agree,slow support reply is concrete
+rv056e624,,no_issue,D+E agree,
+rv92b5bff,home_navigation,,D+E agree,
+chfd5e34e,payment_stuck,,D+E agree,
+ch8dc0be3,,other_issue,D+E agree,referral bonus excluded
+rvebdfffd,,other_issue,D+E agree,transfer to person excluded
+rv0c68c72,,no_issue,D+E agree,
+ch624ccc8,,other_issue,D+E agree,"parking session failed, no hang/money taken: exclusion"
+ch7f5af1c,payment_stuck,,D+E agree,
+chf0e1052,,other_issue,D+E agree,no support answer is concrete
+rvd8170eb,,other_issue,D+E agree,
+cha4f220a,,other_issue,D+E agree,
+rv4b8d545,,no_issue,D+E agree,
+ch4e2565d,,other_issue,D+E agree,transfer to person excluded
+ch87bd870,,no_issue,D+E agree,
+rvde628a6,payment_stuck,,D+E agree,
+rv0f9f3ec,,empty,D+E agree,
+ch23ab4af,cashback_missing,,D+E agree,workaround line alone is not navigation
+che8313ff,,other_issue,D+E agree,
+rv9565172,cashback_rules,,D+E agree,
+rv96e6c4f,,vague,D+E agree,cannot pay with no detail
+rv2e08f9f,,other_issue,D+E agree,
+rv54da896,home_navigation,,D+E agree,
+rveb8186a,,other_issue,D+E agree,
+ch3f08a95,cashback_missing;cashback_rules,,adjudicated (D vs E),"Cashback not credited/short is cashback_missing, and ""Nobody warned us"" is separate evidence of a change without warning (cashback_rules); each topic with its own evidence is labeled."
+rvb989cd9,,empty,D+E agree,
+chd455785,,other_issue,D+E agree,purchase done; activation failure not a hang
+rv2246191,,no_issue,D+E agree,
+chd861a6a,cashback_missing,,D+E agree,pending-cashback question plus complaint (v1.1)
+ch6f50973,,no_issue,D+E agree,
+rv27ab1e0,,no_issue,D+E agree,
+ch1e0eb22,cashback_rules,,D+E agree,
+ch7a57464,,other_issue,D+E agree,
+chf0ee557,,no_issue,D+E agree,
+rv7d96a5a,,other_issue,D+E agree,
+rved8bc62,,no_issue,D+E agree,
+rvca39697,,no_issue,D+E agree,
+ch91e8baf,,no_issue,D+E agree,
+che5df93b,,other_issue,D+E agree,
+rvba565a4,cashback_rules,,D+E agree,
+ch5396098,,other_issue,D+E agree,
+rvb4a1ad1,,no_issue,D+E agree,
+rv29c7ee0,home_navigation,,D+E agree,
+ch239e911,home_navigation,,adjudicated (D vs E),home_navigation includes questions asking where an app feature lives; asking where to download a receipt is such a where-question about an in-app feature.
+rvfa0623f,,no_issue,D+E agree,
+ch069f8ac,,no_issue,D+E agree,
+rvd03db43,,other_issue,D+E agree,
+che579de7,,no_issue,D+E agree,
+rvf4382b6,,no_issue,D+E agree,
+ch83319db,,other_issue,D+E agree,
+rvafb147a,cashback_rules,,D+E agree,
+ch5cd780b,home_navigation,,D+E agree,where-is question about app feature
+chae59c8d,,other_issue,D+E agree,welcome bonus complaint is Growth
+rv60db546,,no_issue,D+E agree,
+ch3857101,,vague,D+E agree,
+chae513dd,,no_issue,D+E agree,
+rv5e95867,,no_issue,D+E agree,
+rvcb65ff8,home_navigation,,D+E agree,irony about finding pay button
+ch1253623,,other_issue,D+E agree,
+ch9fea874,payment_stuck,,D+E agree,
+ch6d44c65,,no_issue,D+E agree,
+rvf079381,,vague,D+E agree,
+chddd79c6,,other_issue,D+E agree,
+rv2e58ae8,,no_issue,D+E agree,
+rv1a36cbb,,no_issue,D+E agree,
+chb466353,,no_issue,D+E agree,
+rvd27eb3b,,other_issue,D+E agree,redesign blame without navigation problem excluded
+rv36de29a,,no_issue,D+E agree,
+rvc19438b,,empty,D+E agree,
+cha0f3015,,no_issue,D+E agree,
+rveda4063,cashback_rules,,D+E agree,
+rv24097c8,home_navigation,,D+E agree,
+ch4688e8b,home_navigation,,D+E agree,
+ch946175b,,no_issue,D+E agree,"pending-cashback question, no complaint stated"
+chcbdd3a6,home_navigation,,D+E agree,
+ch489e8f9,,no_issue,D+E agree,
+ch49a534b,payment_stuck,,D+E agree,"payment returned after a week: money taken, not completed"
+ch3195c5f,,no_issue,D+E agree,feature wish
+ch3de496a,,no_issue,D+E agree,
+rv541d5c4,,no_issue,D+E agree,
+rv1ffe6fc,,no_issue,D+E agree,
+rv3c00e12,,no_issue,D+E agree,
+ch83aa902,payment_stuck,,D+E agree,
+rv3e48faa,,other_issue,D+E agree,
+rv07424f4,,no_issue,D+E agree,
+rvd78335f,,no_issue,D+E agree,
+chae4f4d3,,other_issue,D+E agree,
+rv1becc57,,no_issue,D+E agree,
+rv33c0ebc,,other_issue,D+E agree,
+rv92f863e,,no_issue,D+E agree,
+rv4bd21f3,payment_stuck,,D+E agree,
+rvc765a08,,vague,D+E agree,"paying slower, no cause given"
+che5d345a,,other_issue,D+E agree,
+rv3c8bef2,payment_stuck,,D+E agree,
+chc006c74,,other_issue,D+E agree,
+rve077d05,cashback_rules,,D+E agree,
+chfd23fcf,,other_issue,D+E agree,
+ch4a03684,,other_issue,D+E agree,bot failure concrete support problem
+rvfaa6d3b,,empty,D+E agree,
+chd203de0,,no_issue,D+E agree,
+ch1008826,,other_issue,D+E agree,
+ch87277c1,,other_issue,D+E agree,
+ch33cd136,,other_issue,D+E agree,
+rv082bf01,,other_issue,D+E agree,transfer to person excluded
+rvccf3f51,,other_issue,D+E agree,could not pay with no hang/pending
+chdbbddcb,,no_issue,D+E agree,
+cha570946,payment_stuck,,D+E agree,
+rvac95ce1,,empty,D+E agree,
+chfc55462,,other_issue,D+E agree,
+ch8662650,,other_issue,D+E agree,
+rv1cfecd9,,no_issue,D+E agree,
+ch84c8312,cashback_missing;cashback_rules,,D+E agree,
+chceafc54,payment_stuck,,D+E agree,
+ch341379d,cashback_rules,,D+E agree,lower than usual = rules; transfer excluded
+rv1f290ac,,vague,D+E agree,negative emoji only
+che21daba,,other_issue,D+E agree,
+rvabaade7,,no_issue,D+E agree,
+ch3c41ca6,cashback_missing,,D+E agree,pending-cashback question plus complaint (v1.1)
+rv070a886,,no_issue,D+E agree,
+chdae3b02,,no_issue,D+E agree,
+rv647d560,,no_issue,D+E agree,
+ch9bb16e2,,no_issue,D+E agree,
+rv924e09c,home_navigation,,D+E agree,irony about finding pay button
+chb06eb2f,,no_issue,D+E agree,
+rvd1bdb59,,empty,D+E agree,
+chb4dbe2e,,no_issue,D+E agree,
+ch6828f21,,other_issue,D+E agree,
+ch528783e,,other_issue,D+E agree,
+ch50f5820,,no_issue,D+E agree,
+rv807b5fc,,no_issue,D+E agree,
+cha0c1cdf,,no_issue,D+E agree,
+rve4ae43f,cashback_rules,,D+E agree,
+rvefad75a,,other_issue,D+E agree,
+ch8fafcbd,,other_issue,D+E agree,slow support reply is concrete
+rva5b3d4f,home_navigation,,D+E agree,
+rv257970f,,empty,D+E agree,
+rva54ff66,,no_issue,D+E agree,
+rvc81ee0c,,other_issue,D+E agree,purchase completed; activation failure not a hang
+ch4a2ac8d,,other_issue,D+E agree,referral bonus excluded
+chba1c3a0,payment_stuck,,D+E agree,
+rvd2d72dc,home_navigation,,D+E agree,
+rv4580243,,no_issue,D+E agree,
+chdc36c63,,no_issue,D+E agree,
+ch960268f,,other_issue,D+E agree,
+rva75955e,,other_issue,D+E agree,
+che526a8d,cashback_missing;cashback_rules,,D+E agree,"not credited, and lower than usual"
+chc784fd4,,no_issue,D+E agree,
+rva795b26,,no_issue,D+E agree,
+rvfc51769,cashback_rules,,D+E agree,category removed; lower because of rules
+chf65f5ca,,no_issue,D+E agree,
+ch7b94c7b,,other_issue,D+E agree,
+ch42bf069,,no_issue,D+E agree,
+ch30c332c,,other_issue,D+E agree,failed payment with no hang/money held
+ch32aafbb,,no_issue,D+E agree,
+rv3499c27,cashback_rules,,D+E agree,sarcasm + lower than usual
+rv63f77fb,,other_issue,D+E agree,support delay is a concrete problem outside topics
+ch3c346e0,,other_issue,D+E agree,"scanner failure, no payment hung"
+rv21c29b4,,no_issue,F+G agree,feature wish
+ch9e36223,,other_issue,F+G agree,
+rv82bcd14,cashback_rules,,F+G agree,cashback worse now = rules complaint; slower paying not a hang
+rv589a16c,,other_issue,F+G agree,scanner not opening is not a hung payment
+ch97695a4,,other_issue,F+G agree,
+ch4260fe6,,other_issue,F+G agree,plan change not applied; no payment hang
+rvd163496,,other_issue,F+G agree,search quality excluded from navigation
+rv6c064bf,,no_issue,F+G agree,
+chf77c277,,other_issue,F+G agree,
+rva9640b5,home_navigation,,F+G agree,irony plus saved billers disappeared (v1.1)
+che25cbd1,,other_issue,F+G agree,
+rv209d8b2,,no_issue,F+G agree,
+rv1c0610c,,vague,F+G agree,
+rve31e183,,no_issue,F+G agree,
+chfbf1e40,,other_issue,F+G agree,chat closed without answer: concrete support issue
+chcf65a2b,,other_issue,F+G agree,
+ch6695971,,other_issue,F+G agree,referral pending excluded
+rv2694f41,,no_issue,F+G agree,
+ch090ae23,,other_issue,F+G agree,bot failure stated
+rvbe4debb,home_navigation,,F+G agree,
+rv6f1aad3,payment_stuck,,F+G agree,money taken payment lost (v1.1)
+rv69fc5fc,,other_issue,F+G agree,fees
+rved41be4,,empty,F+G agree,
+rvf2806f5,,no_issue,F+G agree,
+ch84be6bf,,other_issue,F+G agree,data balance not cashback
+rv78fe4ca,,no_issue,F+G agree,
+ch2b676b5,payment_stuck,,F+G agree,failed but money held (v1.1)
+ch6d71430,,no_issue,F+G agree,
+rv33e5f9b,,no_issue,F+G agree,feature wish
+rv29d7ac8,,no_issue,F+G agree,
+ch0dbbcce,,other_issue,F+G agree,
+ch779f584,,other_issue,F+G agree,pack activation failure not payment hang
+ch411e77f,,no_issue,F+G agree,
+rvd9aa6d2,,empty,F+G agree,
+chfbce325,,other_issue,F+G agree,bank transfer excluded
+ch6522f3c,,other_issue,F+G agree,plastic card delivery
+ch1924075,,no_issue,F+G agree,
+chfde869f,,other_issue,F+G agree,
+rvb3821bb,,vague,F+G agree,
+rvf546b8d,,no_issue,F+G agree,
+ch1b5ee99,,no_issue,F+G agree,
+rv61a9b93,,no_issue,F+G agree,
+rv8c068c4,,no_issue,F+G agree,
+chc248a5d,,no_issue,F+G agree,how-to question
+rv158fec3,,no_issue,F+G agree,
+ch5982de0,,no_issue,F+G agree,
+rv6ac36a1,,no_issue,F+G agree,
+rv304b931,,no_issue,F+G agree,
+rv72bfec0,,other_issue,F+G agree,could not pay without hang stated
+rv2520617,,empty,F+G agree,
+rvdefa5c4,,other_issue,F+G agree,failed payment no hang; redesign blame rule
+rv9a9a4f3,,no_issue,F+G agree,
+rv10598e0,,no_issue,F+G agree,
+rv845f260,,no_issue,F+G agree,
+ch1516716,,no_issue,F+G agree,
+rv1130feb,,no_issue,F+G agree,praise
+rvf005250,home_navigation,,F+G agree,
+rv6073ee0,,no_issue,F+G agree,
+rv66f2e65,cashback_rules,,F+G agree,
+rvdf4cf6d,,no_issue,F+G agree,
+ch57581a2,,no_issue,F+G agree,
+rv47527b7,,no_issue,F+G agree,
+rv1f0f22e,,no_issue,F+G agree,
+ch19c4589,,other_issue,F+G agree,
+ch0cca204,,other_issue,F+G agree,double billing without frozen payment
+rva84bc3f,,no_issue,F+G agree,
+rvb83bbe5,,no_issue,F+G agree,
+rve5a3b90,,no_issue,F+G agree,
+chb993508,,other_issue,F+G agree,went through in end refers to claim not payment
+rv72d1bc7,,other_issue,F+G agree,redesign blame rule; scanner fault
+ch3a39d36,,no_issue,F+G agree,
+rv8f5926d,cashback_rules,,F+G agree,instead of the usual = rules positive
+rv9ce6b92,home_navigation,,F+G agree,
+ch1cd9813,cashback_missing,,F+G agree,cashback not credited/short; no rules change stated
+rv6645451,,no_issue,F+G agree,
+rv30ccbd0,,vague,F+G agree,angry emoji = unhappy without detail
+chfc92671,,other_issue,F+G agree,workaround on its own excluded
+rv9a8035c,,no_issue,F+G agree,
+rv991c80a,,no_issue,F+G agree,
+ch7d65705,,no_issue,F+G agree,
+rv49357cb,,vague,F+G agree,
+rv3907cb7,,other_issue,F+G agree,
+rvef52ffe,,empty,F+G agree,
+rv4149701,,vague,F+G agree,
+rv4f9cf29,,no_issue,F+G agree,
+ch3c5b187,,other_issue,F+G agree,transfer excluded
+chfd90daf,,other_issue,F+G agree,
+rv8cfd424,,no_issue,F+G agree,
+chb710f28,home_navigation,,F+G agree,where a settings screen lives (include)
+ch0c0f0f7,,other_issue,F+G agree,
+ch11e0526,payment_stuck,,F+G agree,payee did not receive (v1.1)
+rvd7a0b80,,no_issue,F+G agree,
+rvcd3e8ba,,no_issue,F+G agree,
+chbed56fc,,no_issue,F+G agree,
+rva4ae9eb,,no_issue,F+G agree,
+rvcc34354,,no_issue,F+G agree,
+rv1682158,,no_issue,F+G agree,feature wish
+rv38762a8,,no_issue,F+G agree,
+che80693c,,no_issue,F+G agree,
+rve0f3720,,no_issue,F+G agree,
+rv6b66ba1,,no_issue,F+G agree,
+chc4bd0ba,,no_issue,F+G agree,
+che07e487,,other_issue,F+G agree,
+chb587d77,cashback_missing,,F+G agree,not credited; slower paying not a hang
+chb129098,,no_issue,F+G agree,
+rv4a076b8,,no_issue,F+G agree,
+chcc68800,,no_issue,F+G agree,
+ch2435a3b,,no_issue,F+G agree,
+ch7811bdc,,other_issue,F+G agree,support unanswered
+rv79770bb,,other_issue,F+G agree,
+ch09fe3ca,,other_issue,F+G agree,late reminders are notifications not stuck payment
+ch95d18f3,,other_issue,F+G agree,
+rv8ae30b1,,no_issue,F+G agree,
+ch08c2825,,no_issue,F+G agree,info question
+rv8f3d636,,no_issue,F+G agree,
+chd736a25,,other_issue,F+G agree,
+ch0295f85,,other_issue,F+G agree,transfer to person
+ch84b22ca,,other_issue,F+G agree,
+ch2539f88,,no_issue,F+G agree,card freeze how-to
+rveb9a82d,,no_issue,F+G agree,
+ch419e096,,other_issue,F+G agree,
+chf2d041d,,no_issue,F+G agree,how-to question
+chf307707,,other_issue,F+G agree,
+rv14e569f,,no_issue,F+G agree,
+ch7589474,,no_issue,F+G agree,
+chb8d79bd,,no_issue,F+G agree,
+chbbc7e13,,other_issue,F+G agree,start-up white screen excluded
+cha4f29f4,,other_issue,F+G agree,
+rv3d8b1c1,,no_issue,F+G agree,
+ch29c65fd,,other_issue,F+G agree,bank transfer excluded
+rv1cd5619,,vague,F+G agree,mild displeasure no detail
+rveb22766,,other_issue,F+G agree,
+ch18aa3a0,,other_issue,F+G agree,welcome bonus excluded (Growth)
+ch69d7e42,,no_issue,F+G agree,
+ch4948acc,,no_issue,F+G agree,how-to question
+chdb6f2f6,,other_issue,F+G agree,transfer processing exclusion
+rvc064cde,,vague,F+G agree,
+rvba2c028,,other_issue,F+G agree,referral bonus excluded
+chfdf2fbc,,other_issue,F+G agree,verification pending exclusion
+chf8dfb78,,no_issue,F+G agree,
+rvdabefd4,cashback_rules,,F+G agree,now pennies = much lower than usual
+rv49e0569,,no_issue,F+G agree,
+rv345bfb1,,no_issue,F+G agree,
+rve94aa42,,other_issue,F+G agree,
+ch29b7acf,,other_issue,F+G agree,ticket not opening; no payment hang
+rv2b42fc8,,no_issue,F+G agree,
+rvc93ee10,,other_issue,F+G agree,slow support reply: concrete support issue
+rv60d11b5,home_navigation,,F+G agree,
+rve31d8f2,,no_issue,F+G agree,
+ch16deef1,,other_issue,F+G agree,person transfer excluded
+rv382a247,,other_issue,F+G agree,
+rv80d8b82,,no_issue,F+G agree,
+rv075fe69,payment_stuck,,F+G agree,payee says nothing received (v1.1)
+rvb72ff33,payment_stuck,,F+G agree,payment took days to arrive (v1.1)
+rv87b3122,,empty,F+G agree,
+ch669f23c,,no_issue,F+G agree,pending cashback question no complaint
+ch37ceb9d,,other_issue,F+G agree,
+rvb7d9bbe,,no_issue,F+G agree,
+rv6645f4a,,no_issue,F+G agree,
+checce795,,other_issue,F+G agree,
+rv92c9b64,,no_issue,F+G agree,
+rvfb3af1d,,no_issue,F+G agree,
+ch3a110c3,,other_issue,F+G agree,
+chc4da1f8,,no_issue,F+G agree,how-to question
+rv4e3fab5,,other_issue,F+G agree,
+rve8cf49f,,other_issue,F+G agree,workaround on its own excluded
+ch60e5a29,,other_issue,F+G agree,plan change not applied; not a stuck payment
+ch9ea7ebc,,no_issue,F+G agree,info question like 'where can I see the new rules'
+chf7e3ead,payment_stuck,,F+G agree,named QuickPay payment went through in the end (v1.1)
+ch5faa040,,other_issue,F+G agree,
+ch062fc19,,no_issue,F+G agree,
+rva8e89d6,,other_issue,F+G agree,
+rvf3f57af,,no_issue,F+G agree,feature wish
+rvcc9ef50,,empty,F+G agree,
+rv94805d4,cashback_rules,,F+G agree,category removed
+rvc2a758b,cashback_rules,,F+G agree,Nimbus Plus downgrade complaint
+chf8db642,,no_issue,F+G agree,
+ch843559e,,other_issue,F+G agree,card payment fails without hang
+ch240bfc1,,no_issue,F+G agree,
+ch597f1b9,,other_issue,F+G agree,
+rvb119661,,no_issue,F+G agree,praise
+rv0329d9f,cashback_rules,,F+G agree,instead of the usual = rules positive
+chd33d65c,,other_issue,F+G agree,
+ch946ea0b,,no_issue,F+G agree,how-to question
+rvc2387c1,,no_issue,F+G agree,
+rvd3bca6c,,no_issue,F+G agree,
+rv060b0c4,,vague,F+G agree,
+rv55496fc,,other_issue,F+G agree,
+rv2b41c5f,,other_issue,F+G agree,
+rve6dcb9f,,no_issue,F+G agree,
+rv952c19a,,empty,F+G agree,
+chf9c4fa4,,no_issue,F+G agree,
+rv03dc438,,no_issue,F+G agree,
+rvcf9ae51,,vague,F+G agree,slower paying with no stated cause
+chc405c85,,other_issue,F+G agree,support unanswered
+cha779a8d,,no_issue,F+G agree,
+rv58b7ad9,,no_issue,F+G agree,feature wish
+ch67b7091,,other_issue,F+G agree,pack activation failure not payment hang
+ch93ce7bc,,no_issue,F+G agree,
+rvb8ffcb2,cashback_rules,,F+G agree,categories changed quietly
+chac060d3,,no_issue,F+G agree,card freeze how-to
+rv1460342,,vague,F+G agree,
+rvbaf734e,,no_issue,F+G agree,
+rv63fae8e,,no_issue,F+G agree,
+chacb8f38,home_navigation,,F+G agree,codebook positive where-question
+ch618c494,,no_issue,F+G agree,how-to question
+ch991b30a,,no_issue,F+G agree,neutral remark
+che3544d4,cashback_rules,,F+G agree,
+ch74b0bae,home_navigation,,F+G agree,codebook positive where-question
+rvb959451,,no_issue,F+G agree,
+rv309cfef,,no_issue,F+G agree,feature wish
+rvf7007fb,,empty,F+G agree,
+rv8fd109c,,no_issue,F+G agree,
+che78d4cb,,no_issue,F+G agree,how-to question
+ch8ce6cfd,,other_issue,F+G agree,
+rv20c0be0,payment_stuck,,F+G agree,money held a week then returned (v1.1)
+rv88a27d8,,other_issue,F+G agree,
+che0ece08,cashback_missing,,F+G agree,
+rveef7ecc,,no_issue,F+G agree,
+rvb715903,home_navigation,,F+G agree,
+ch2e7a4c8,,other_issue,F+G agree,
+ch37c1346,,no_issue,F+G agree,info question
+ch89a5425,payment_stuck,,F+G agree,named ticket purchase went through in the end (v1.1)
+rv95d3599,,no_issue,F+G agree,
+rvc9778de,,no_issue,F+G agree,neutral remark
+ch59b139e,,no_issue,F+G agree,
+ch7c37a92,payment_stuck,,F+G agree,failed but money held (v1.1)
+ch2179b0e,,other_issue,F+G agree,plan change not applied; not a stuck payment
+ch003eff9,,other_issue,F+G agree,
+rv4d20b63,,no_issue,F+G agree,
+rvd04e314,,no_issue,F+G agree,
+chb6e2ae8,,other_issue,F+G agree,
+rv026aa35,cashback_rules,,F+G agree,
+che58d98b,,other_issue,F+G agree,
+rv2297c41,,empty,F+G agree,
+chfb789f0,cashback_missing,,F+G agree,
+rv13aa66f,home_navigation,,F+G agree,
+ch06921da,,no_issue,F+G agree,
+rve854881,,other_issue,F+G agree,went-through on its own; no payment named
+cha97562c,,no_issue,F+G agree,
+rv6d600cb,,other_issue,F+G agree,
+ch4d02f61,,other_issue,F+G agree,failed payment no hang; workaround alone excluded
+chcfbdbbf,,no_issue,F+G agree,
+rvf5c5fba,,other_issue,F+G agree,support inconsistency
+rv783af38,,no_issue,F+G agree,
+rv0d29664,,no_issue,F+G agree,
+ch364d8d9,cashback_missing,,F+G agree,
+rv10dd21a,cashback_missing,,F+G agree,
+rv2144b09,payment_stuck,,F+G agree,money taken payment lost
+ch8eb3565,,no_issue,F+G agree,how-to question
+rv8ee7e5f,,other_issue,F+G agree,chat closed without solving: concrete support issue
+chcd74648,,other_issue,F+G agree,referral bonus excluded
+chef0c63e,,other_issue,F+G agree,referral pending excluded
+rva03b212,,empty,F+G agree,
+ch3403f5a,,other_issue,F+G agree,
+ch5bac252,,other_issue,F+G agree,support reply delay: concrete support issue
+chfd32cf1,,no_issue,F+G agree,pending cashback question no complaint
+chff24e1f,,no_issue,F+G agree,
+rve72fa1a,,other_issue,F+G agree,fees
+ch20f6a1e,,no_issue,F+G agree,
+chbc53dde,,other_issue,F+G agree,plan change not applied; not a stuck payment
+ch9e0b2aa,cashback_missing,,F+G agree,
+rvcb225d6,,other_issue,F+G agree,
+ch079bb89,,no_issue,F+G agree,how-to question
+ch2079cdf,,other_issue,F+G agree,fees
+ch5986d0f,cashback_missing,,F+G agree,
+rv8261fb2,,no_issue,F+G agree,
+ch8dd5a8d,,other_issue,F+G agree,card payment fails; no in-app payment hold stated
+ch2e44880,,no_issue,F+G agree,information question; no problem stated
+rv6cda742,,other_issue,F+G agree,repeated review prompts
+rvc8dd007,,vague,F+G agree,one-word complaint
+ch37939d5,,other_issue,F+G agree,
+cha563a6b,,no_issue,F+G agree,how-to question
+ch783ba8f,,other_issue,F+G agree,verification pending exclusion
+rvbe3f798,,vague,F+G agree,
+rv9a8c16a,,vague,F+G agree,
+rv2334e02,,other_issue,F+G agree,bank transfer excluded
+rv2a43cef,payment_stuck,,F+G agree,named fuel payment went through in the end
+rvef856d4,,empty,F+G agree,
+rv4514904,,no_issue,F+G agree,
+rv3daec8e,,no_issue,F+G agree,
+rvbe83ded,cashback_missing,,F+G agree,
+rv1594540,,other_issue,F+G agree,
+chb017090,,other_issue,F+G agree,plan change delay not a payment
+chf3abc7a,cashback_missing,,F+G agree,pending question plus not-as-promised complaint (v1.1)
+ch8fdea13,,other_issue,F+G agree,
+rve890d3e,cashback_rules,,F+G agree,
+ch26459bd,,no_issue,F+G agree,information question; no delay stated
+cha302651,cashback_rules,,F+G agree,
+rvf8a335e,cashback_rules,,F+G agree,categories changed quietly
+rv79655ae,,no_issue,F+G agree,
+ch81795c1,,no_issue,F+G agree,
+rv118c242,,no_issue,F+G agree,
+ch75de039,,no_issue,F+G agree,
+che7f4f52,,other_issue,F+G agree,verification pending exclusion
+rv96a8dd8,,no_issue,F+G agree,
+rv48f808f,,no_issue,F+G agree,
+rvff3a7ab,home_navigation,,F+G agree,
+chcb56c5e,,other_issue,F+G agree,transfer to wrong number
+rvda696f8,,no_issue,F+G agree,
+ch0b22d77,,no_issue,F+G agree,
+chd21c6a6,,no_issue,F+G agree,card freeze how-to
+ch656468d,,other_issue,F+G agree,
+rvf12b096,,no_issue,F+G agree,
+ch277e224,,no_issue,F+G agree,
+ch1c78ab2,,vague,adjudicated (F vs G),"Customer is unhappy but never names the issue (a few dollars a month, unspecified), so residual vague rather than other_issue which needs a concrete stated problem."
+cha1fd7f4,,other_issue,F+G agree,
+chedfb881,,other_issue,F+G agree,"login error + no reply; $ shortfall unnamed, no cashback evidence"
+chdeb6468,,other_issue,F+G agree,plan change delay not a payment
+rv45a108f,payment_stuck,,F+G agree,
+chd54d039,,other_issue,F+G agree,PIN issue concrete; payments-broken phrase vague
+rv37d3af8,,other_issue,F+G agree,notification overload not finding a feature; referral excluded
+chda51629,,other_issue,F+G agree,
+rv7264e6b,home_navigation,,F+G agree,
+che1491f4,home_navigation,,F+G agree,codebook positive where-question
+rv6dc3c25,home_navigation,,F+G agree,
+rv4a50ca9,,other_issue,F+G agree,
+ch6119e97,,other_issue,F+G agree,late reminders are notifications not stuck payment
+ch6321d03,home_navigation,,F+G agree,where a settings screen lives (include)
+rvb308845,,no_issue,F+G agree,
+ch9693cb7,,no_issue,F+G agree,
+rv64b6d0f,,no_issue,F+G agree,
+cha1f5839,,vague,adjudicated (F vs G),"Repeat contact about an unnamed problem gives too little detail to name the issue, so residual vague."
+rv4c5767f,,no_issue,F+G agree,
+rv40c22c4,,no_issue,F+G agree,
+ch183a462,,no_issue,F+G agree,info question
+ch73a5eac,,no_issue,F+G agree,
+rv28d2a36,,vague,F+G agree,
+chab1658b,,other_issue,F+G agree,
+ch8eb9082,,other_issue,F+G agree,scanner not starting; no payment hang
+rv7ac7ed3,,no_issue,F+G agree,
+ch5ad564d,,other_issue,F+G agree,
+rv562bb1b,,no_issue,F+G agree,neutral remark
+ch0520f45,home_navigation,,F+G agree,
+rv5333941,,no_issue,F+G agree,
+ch2f92bbb,,other_issue,F+G agree,
+rv9489f1f,home_navigation,,F+G agree,
+rvc6790e6,cashback_rules,,F+G agree,same spend much lower cashback
+rv4dbbe1f,,other_issue,F+G agree,crash; cannot pay without hang
+rvb96e0d3,,no_issue,F+G agree,feature wish
+rv9358045,,no_issue,F+G agree,
+ch6dd54c2,,no_issue,F+G agree,
+chef0e892,,other_issue,F+G agree,bank transfer excluded
+rv9297611,,no_issue,F+G agree,
+chd721503,,other_issue,F+G agree,plastic card delivery
+chfe19dbc,,other_issue,F+G agree,
+ch4ff7b91,cashback_missing,,F+G agree,
+rv048ce18,,no_issue,F+G agree,
+chf256024,,other_issue,F+G agree,
+chbced2f8,,no_issue,F+G agree,pending cashback question no complaint
+ch0ce4c2d,,no_issue,F+G agree,
+rvae7376b,,no_issue,F+G agree,
+ch912fa07,,other_issue,F+G agree,
+rv691630a,,other_issue,F+G agree,search quality excluded
+rv6153682,,no_issue,F+G agree,
+rv3ec2c2f,,no_issue,F+G agree,
+chf56576d,,other_issue,F+G agree,
+rv0ec6a0e,,other_issue,F+G agree,support inconsistency
+rvae78891,cashback_rules,,F+G agree,Nimbus Plus downgrade complaint
+ch8659484,payment_stuck,,F+G agree,failed but money held (v1.1)
+ch9178925,,other_issue,F+G agree,
+rve3f4d4f,,other_issue,F+G agree,outdated FAQ
+rv8dfd1b4,,empty,F+G agree,
+rv834ddc0,,other_issue,F+G agree,fees
+rv25d2200,,vague,F+G agree,
+ch7281f54,payment_stuck,,F+G agree,failed but money held (v1.1)
+rvf7bc894,,no_issue,F+G agree,
+ch4ddfa83,,vague,adjudicated (F vs G),"A $ shortfall versus a promise with no cashback or other context does not name the issue (evidence, not guesswork), so residual vague."
+rvfbbdba9,,no_issue,F+G agree,punctuation only; text present
+ch798e636,,other_issue,F+G agree,scanner black screen; no payment hang
+ch5eb6de1,,no_issue,F+G agree,
+rvd464509,,other_issue,F+G agree,help search quality
+ch14c9611,,no_issue,F+G agree,
+rvbd044f6,,other_issue,adjudicated (F vs G),"Clear sarcasm counts: ironic praise of a next-day transfer to a friend is a delayed person-to-person transfer, which payment_stuck excludes, so other_issue."
+rv56d2ae9,,other_issue,F+G agree,
+rvfdbfd05,cashback_rules,,F+G agree,cashback worse now = rules complaint
+ch5fe42e9,,other_issue,F+G agree,workaround on its own excluded
+ch5c58a07,,other_issue,F+G agree,
+rv067405e,,other_issue,F+G agree,help search quality
+ch53e3172,,other_issue,F+G agree,
+chec1c1a5,,other_issue,F+G agree,scanner black screen; no payment hang
+rvae6ff2c,,no_issue,F+G agree,
+rvc37a17d,,no_issue,F+G agree,
+ch5533bbd,,other_issue,F+G agree,chat closed without answer: concrete support issue
+ch2220d3e,,no_issue,F+G agree,
+chf023d2e,,other_issue,F+G agree,plan change delay not a payment
+ch9a11802,,no_issue,F+G agree,
+rvf006c41,,no_issue,F+G agree,
+rva414fea,,other_issue,F+G agree,policy refund missing
+che8aa208,,other_issue,F+G agree,
+rv2e97741,cashback_rules,,F+G agree,
+ch2c9bdd6,,other_issue,F+G agree,pack activation failure not payment hang
+rv7060181,,no_issue,F+G agree,
+ch29959c4,,other_issue,F+G agree,chat closed without answer: concrete support issue
+ch4afdf7b,,other_issue,F+G agree,
+ched661e7,,other_issue,F+G agree,card declined; not in-app payment hang
+rv5b3792e,,other_issue,F+G agree,parking zone detection; no payment hang
+chcbb5521,,no_issue,F+G agree,pending cashback question no complaint
+rv6913f6b,,no_issue,F+G agree,
+rv5178abf,,no_issue,F+G agree,

@@ -1,0 +1,601 @@
+{
+ "run_id": "test_v1__aaf1e5ae73c9647f__2026-12-07T20-36-42",
+ "set": "test_v1",
+ "title": "Test set v1 (consumed)",
+ "role": "Scored once with rules v1.0; its errors were then read, so it is development data now. One stand-in reader per item.",
+ "kind": "first scoring",
+ "scored_at": "2026-12-07T20:36:42",
+ "python": "3.9.6",
+ "versions": {
+  "app_version": "1.0.0",
+  "code_and_rules_sha256_16": "aaf1e5ae73c9647f",
+  "model_files": [
+   "nimbus/ingest.py",
+   "nimbus/classify.py",
+   "nimbus/taxonomy.json",
+   "nimbus/real_words.txt"
+  ],
+  "taxonomy_version": "1.0.0",
+  "codebook": "codebook_v1.0.md",
+  "codebook_sha256_16": "ffa156323a89b2e4",
+  "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
+  "split_manifest": "splits.json",
+  "split_manifest_sha256_16": "29d2c4796b111d5b",
+  "split_seed": "nimbus-split-v1",
+  "labels": "test_labels.csv",
+  "labels_sha256_16": "eb2375d140ff58cd"
+ },
+ "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, per topic per source",
+ "threshold": {
+  "precision": 0.9,
+  "recall": 0.8,
+  "min_positives_for_a_pass": 20
+ },
+ "records": {
+  "review": 400,
+  "chat": 400
+ },
+ "rows": [
+  {
+   "set": "test_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "payment_stuck",
+   "positives": 11,
+   "predicted": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 5,
+   "precision": 1.0,
+   "precision_ci": [
+    0.6097,
+    1.0
+   ],
+   "recall": 0.5455,
+   "recall_ci": [
+    0.2801,
+    0.7873
+   ],
+   "records": 400,
+   "verdict": "fail"
+  },
+  {
+   "set": "test_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "home_navigation",
+   "positives": 25,
+   "predicted": 24,
+   "tp": 24,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "precision_ci": [
+    0.862,
+    1
+   ],
+   "recall": 0.96,
+   "recall_ci": [
+    0.8046,
+    0.9929
+   ],
+   "records": 400,
+   "verdict": "pass"
+  },
+  {
+   "set": "test_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_missing",
+   "positives": 6,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 0.8333,
+   "recall_ci": [
+    0.4365,
+    0.9699
+   ],
+   "records": 400,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "test_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_rules",
+   "positives": 10,
+   "predicted": 9,
+   "tp": 9,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "precision_ci": [
+    0.7008,
+    1
+   ],
+   "recall": 0.9,
+   "recall_ci": [
+    0.5958,
+    0.9821
+   ],
+   "records": 400,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "test_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "positives": 20,
+   "predicted": 9,
+   "tp": 9,
+   "fp": 0,
+   "fn": 11,
+   "precision": 1.0,
+   "precision_ci": [
+    0.7008,
+    1
+   ],
+   "recall": 0.45,
+   "recall_ci": [
+    0.2582,
+    0.6579
+   ],
+   "records": 400,
+   "verdict": "fail"
+  },
+  {
+   "set": "test_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "home_navigation",
+   "positives": 9,
+   "predicted": 7,
+   "tp": 7,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "precision_ci": [
+    0.6457,
+    1
+   ],
+   "recall": 0.7778,
+   "recall_ci": [
+    0.4526,
+    0.9368
+   ],
+   "records": 400,
+   "verdict": "fail"
+  },
+  {
+   "set": "test_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "positives": 16,
+   "predicted": 15,
+   "tp": 14,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.9333,
+   "precision_ci": [
+    0.7018,
+    0.9881
+   ],
+   "recall": 0.875,
+   "recall_ci": [
+    0.6398,
+    0.965
+   ],
+   "records": 400,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "test_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "positives": 5,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5655,
+    1
+   ],
+   "records": 400,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "test_v1",
+   "scope": "pooled",
+   "source": "review",
+   "topic": "all four topics",
+   "positives": 52,
+   "predicted": 44,
+   "tp": 44,
+   "fp": 0,
+   "fn": 8,
+   "precision": 1.0,
+   "precision_ci": [
+    0.9197,
+    1.0
+   ],
+   "recall": 0.8462,
+   "recall_ci": [
+    0.7248,
+    0.9199
+   ],
+   "records": 400,
+   "verdict": "pass"
+  },
+  {
+   "set": "test_v1",
+   "scope": "pooled",
+   "source": "chat",
+   "topic": "all four topics",
+   "positives": 50,
+   "predicted": 36,
+   "tp": 35,
+   "fp": 1,
+   "fn": 15,
+   "precision": 0.9722,
+   "precision_ci": [
+    0.8583,
+    0.9951
+   ],
+   "recall": 0.7,
+   "recall_ci": [
+    0.5625,
+    0.809
+   ],
+   "records": 400,
+   "verdict": "fail"
+  }
+ ],
+ "residual": {
+  "records_with_no_topic_in_both": 702,
+  "status_agreement": 562,
+  "confusion": {
+   "empty -> empty": 30,
+   "no_issue -> no_issue": 302,
+   "no_issue -> other_issue": 42,
+   "no_issue -> vague": 1,
+   "other_issue -> no_issue": 54,
+   "other_issue -> other_issue": 218,
+   "other_issue -> vague": 10,
+   "vague -> no_issue": 23,
+   "vague -> other_issue": 10,
+   "vague -> vague": 12
+  }
+ },
+ "errors": [
+  {
+   "record_id": "rv19119d8",
+   "source": "review",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "text": "not happy. payment stuck as pending over the weekend. $30 of my money is gone. 28 june, around 16:10."
+  },
+  {
+   "record_id": "rvddaa5a2",
+   "source": "review",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "text": "UPDATE: PAYMENT TO BRIGHTSIDE INSURANCE TOOK 3 DAYS TO ARRIVE, GOT A LATE FEE. IT WAS $24.32 TO CITYPARK PARKING. I AM OUT $24.32 AND NOBODY CAN SAY WHEN IT COMES BACK. UNUSABLE. HOPE SOMEONE READS THIS."
+  },
+  {
+   "record_id": "ch942bb02",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Hi, I need a confirmation that my payment to CityPark parking went through. It was $16 to CityPark parking. Almost missed the due date because of this. Reference PM-849177, 16 January."
+  },
+  {
+   "record_id": "ch894e5b2",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "text": "Honestly, hi, the kindergarten fee says they did not receive my payment of $145.71 made on 26 February. I am out $145.71 and nobody can say when it comes back."
+  },
+  {
+   "record_id": "rvadd65b2",
+   "source": "review",
+   "topic": "cashback_rules",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "text": "Nimbus Plus. Plus for whom? Fix it. With Nimbus since 2023."
+  },
+  {
+   "record_id": "rvd81ecf8",
+   "source": "review",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck;cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "cashback_rules",
+   "pred_status": "topic",
+   "text": "First you cut the cashback, now this. Payment to my landline took 8 days to arrive, got a late fee. Will change the rating when it works. App version 5.28.0."
+  },
+  {
+   "record_id": "rvdbebfc9",
+   "source": "review",
+   "topic": "home_navigation",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "home_navigation",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "text": "Great update, now paying a bill is a treasure hunt. Moving to Zephyr."
+  },
+  {
+   "record_id": "ch1d0793b",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck;cashback_missing",
+   "gold_residual": "",
+   "pred_topics": "cashback_missing",
+   "pred_status": "topic",
+   "text": "URGENT. I did not get cashback for a purchase of $17 in groceries. Also, when will $17 come back? The payment to Lumen Internet failed on 19 January and the money is still held."
+  },
+  {
+   "record_id": "chd1c8856",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "text": "Good evening. The spinner kept spinning after I confirmed $78.55 to AquaNet Water and now the balance is lower but there is no receipt."
+  },
+  {
+   "record_id": "chc89d810",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Well, hey. I need a confirmation that my payment to my landline went through. Waiting for your reply."
+  },
+  {
+   "record_id": "rv8aab7c0",
+   "source": "review",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Money was taken but the payment never went through. Left without paying. Fix it. Customer since 2024. Version 5.16.0, Orchard 14."
+  },
+  {
+   "record_id": "ch077dfa0",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "cashback_missing",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "text": "Hello, I need help. When is pending cashback paid out? Not the end of the world, but not what was promised. Thanks in advance."
+  },
+  {
+   "record_id": "ch259963d",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "text": "good afternoon my parking session did not start and i got a fine it went through in the end after 18 nervous minutes what should i do?"
+  },
+  {
+   "record_id": "ch48903b6",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck;home_navigation",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Good afternoon. I need a confirmation that my payment to my landline went through. Besides, I can't find my saved billers on the new home screen."
+  },
+  {
+   "record_id": "ch48903b6",
+   "source": "chat",
+   "topic": "home_navigation",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck;home_navigation",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Good afternoon. I need a confirmation that my payment to my landline went through. Besides, I can't find my saved billers on the new home screen."
+  },
+  {
+   "record_id": "ch88c8c89",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "cashback_missing",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "text": "Hi team, when is pending cashback paid out? That is $135.33 less than I was promised! Do I need to go to the office for this? Waiting for your reply!"
+  },
+  {
+   "record_id": "ch8e7a09f",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Hi, when will $36 come back? The payment to the school lunch account failed on 22 January and the money is still held. On top of that, I do not remember my PIN and the recovery link does not come. It went through in the end, after 10 nervous minutes. Please check."
+  },
+  {
+   "record_id": "ch7bab99d",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Hello, I need help. The fuel payment failed at the pump but $21.22 was held. Please help."
+  },
+  {
+   "record_id": "rv5b8a926",
+   "source": "review",
+   "topic": "cashback_missing",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "cashback_missing",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "text": "OFFER SAID 10% BACK, GOT NOTHING. IT IS SEVERAL DOLLARS A MONTH, BUT IT IS MY MONEY. DELETING THIS GARBAGE."
+  },
+  {
+   "record_id": "chce4ddee",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Hey. I need a confirmation that my payment to my landline went through. Reference PM-613484. Do I need to go to the office for this? Waiting for your reply!!!!!!"
+  },
+  {
+   "record_id": "ch79d1de1",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "error": "FP",
+   "rule": "CM1",
+   "matched": "cashback for my groceries purchases was not credited",
+   "gold_topics": "cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "cashback_missing;cashback_rules",
+   "pred_status": "topic",
+   "text": "I want the old cashback conditions back or I close my account. The cashback for my groceries purchases was not credited, only $2 came."
+  },
+  {
+   "record_id": "rv6307f06",
+   "source": "review",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "One star. Payments take forever since the latest update. Had to kill the app three times to see if my payment went through. Noticed it on 22 January."
+  },
+  {
+   "record_id": "ch2629486",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "text": "Hello, CityPark parking says they did not receive my payment of $50.43 made on 16 January. Reference PM-118870."
+  },
+  {
+   "record_id": "ch8579916",
+   "source": "chat",
+   "topic": "home_navigation",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "home_navigation",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "text": "Hey. Where can I find parking after the update?"
+  }
+ ],
+ "provenance": "Converted on 2026-12-07 from the single v1.0 scoring at 2026-12-07T20:36:42 (results.json and errors_test.csv of commit c0d685e). Counts are unchanged; verdicts are recomputed under the per-topic gate. Codebook file is the v1.0 text used for labeling."
+}

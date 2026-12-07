@@ -12,7 +12,7 @@ import subprocess
 from . import __version__, config, db
 from .classify import Classifier
 
-STATUSES = ("empty", "no_issue", "vague", "near_miss", "other_issue")
+STATUSES = ("empty", "no_issue", "vague", "near_miss", "other_issue", "analyst_cleared")
 
 
 def code_version() -> str:
@@ -73,47 +73,85 @@ def digest_weeks(conn) -> list:
 
 
 # ---------------------------------------------------------------- snapshot
+RECORD_FIELDS = ("record_id", "source", "ts", "day", "week", "text", "rating", "store", "platform", "channel",
+                 "category_l1", "category_l2", "app_version", "release_id", "version_status", "issues")
+
+
+def _rows_in(conn, sql: str, ids: list) -> list:
+    out = []
+    for i in range(0, len(ids), 500):
+        chunk = ids[i:i + 500]
+        out += conn.execute(sql.replace("{ids}", ",".join("?" * len(chunk))), chunk).fetchall()
+    return out
+
+
+def feeds(conn) -> dict:
+    return {b["source"]: dict(b) for b in conn.execute("SELECT * FROM import_batch")}
+
+
 def build_snapshot(conn, week: str, classifier: Classifier, *, simulate_late_feed: str | None = None,
                    note: str | None = None) -> int:
     """Freeze one weekly digest edition in a single transaction, then verify it.
 
-    simulate_late_feed: 'chat' or 'review' drops that feed's records after Tuesday of the week,
+    The edition carries its own evidence (record text and metadata, rule spans, automatic status), so a later
+    import or rules change cannot alter what it showed. It is published only when every check passes.
+
+    simulate_late_feed: 'chat' or 'review' makes that export cover only Monday and Tuesday of the week,
     reproducing a late export (used to demonstrate the hold path).
     """
     w0 = dt.date.fromisoformat(week)
     w_end = w0 + dt.timedelta(days=6)
+    need_from, need_to = f"{w0.isoformat()} 00:00:00", f"{(w0 + dt.timedelta(days=7)).isoformat()} 00:00:00"
     topics = classifier.topic_ids
-    checks = []
-    members: dict = {}
-    eligible: dict = {}
+    checks, members, eligible, feed_meta = [], {}, {}, {}
+    fd = feeds(conn)
     for src in config.SOURCES:
+        label = config.SOURCE_LABEL[src]
+        b = fd.get(src)
+        cov = [b["coverage_start"], b["coverage_end"]] if b and b.get("coverage_start") else [None, None]
         rows = conn.execute("SELECT record_id, day FROM record WHERE source=? AND week=?", (src, week)).fetchall()
         if simulate_late_feed == src:
-            cut = (w0 + dt.timedelta(days=1)).isoformat()
-            rows = [r for r in rows if r["day"] <= cut]
+            arrived_to = w0 + dt.timedelta(days=2)
+            cov[1] = f"{arrived_to.isoformat()} 00:00:00"
+            rows = [r for r in rows if r["day"] < arrived_to.isoformat()]
         eligible[src] = len(rows)
         ordered = sorted(rows, key=lambda r: _order_key(week, src, r["record_id"]))
         members[src] = [r["record_id"] for r in ordered[:config.DIGEST_SAMPLE_PER_SOURCE]]
+
+        covered = bool(cov[0] and cov[1]) and cov[0] <= need_from and cov[1] >= need_to
+        if not b:
+            detail = "no export imported"
+        elif covered:
+            detail = f"export declares {cov[0][:16]} to {cov[1][:16]}"
+        else:
+            detail = (f"export declares {(cov[0] or '?')[:16]} to {(cov[1] or '?')[:16]}; the week needs "
+                      f"{need_from[:16]} to {need_to[:16]}")
+        checks.append({"name": f"{label} export covers the whole week", "ok": covered, "detail": detail})
 
         prev = [conn.execute("SELECT COUNT(*) FROM record WHERE source=? AND week=?",
                              (src, (w0 - dt.timedelta(days=7 * k)).isoformat())).fetchone()[0]
                 for k in range(1, 9)]
         prev = [p for p in prev if p > 0]
         baseline = statistics.median(prev) if prev else None
-        ok = eligible[src] > 0 and (baseline is None or eligible[src] >= config.COVERAGE_MIN_RATIO * baseline)
-        detail = (f"{eligible[src]} records this week" +
-                  (f" vs trailing 8-week median {baseline:.0f}" if baseline else ""))
-        checks.append({"name": f"{config.SOURCE_LABEL[src]} feed complete", "ok": ok, "detail": detail})
+        if baseline is None:
+            ok = eligible[src] > 0
+            detail = f"{eligible[src]} records; no 8-week history yet, so coverage alone decides"
+        else:
+            ok = eligible[src] > 0 and eligible[src] >= config.COVERAGE_MIN_RATIO * baseline
+            detail = f"{eligible[src]} records this week vs trailing 8-week median {baseline:.0f}"
+        checks.append({"name": f"{label} volume within normal range", "ok": ok, "detail": detail})
+        feed_meta[src] = {"file": b["file"] if b else None, "sha256": b["sha256"] if b else None,
+                          "imported_at": b["imported_at"] if b else None, "coverage": cov,
+                          "eligible": eligible[src], "simulated_late_export": simulate_late_feed == src}
 
     last_rel = conn.execute("SELECT MAX(date) FROM release WHERE date<=?", (w_end.isoformat(),)).fetchone()[0]
     rel_ok = bool(last_rel) and (w_end - dt.date.fromisoformat(last_rel)).days <= config.RELEASE_STALE_DAYS
     checks.append({"name": "Release calendar fresh", "ok": rel_ok,
                    "detail": f"latest release before week end: {last_rel}"})
 
-    # Final assignments = automatic rule output, then analyst corrections in order.
-    corrections = conn.execute("SELECT record_id, topic, action FROM correction ORDER BY correction_id").fetchall()
+    # Final assignments = automatic rule output, then analyst corrections in order (the last one wins).
     corr: dict = {}
-    for c in corrections:
+    for c in conn.execute("SELECT record_id, topic, action FROM correction ORDER BY correction_id"):
         corr[(c["record_id"], c["topic"])] = c["action"]
 
     now = dt.datetime.now().isoformat(timespec="seconds")
@@ -122,60 +160,62 @@ def build_snapshot(conn, week: str, classifier: Classifier, *, simulate_late_fee
         edition = conn.execute("SELECT COALESCE(MAX(edition),0)+1 FROM snapshot WHERE week=?", (week,)).fetchone()[0]
         cur = conn.execute(
             "INSERT INTO snapshot(week,edition,status,created_at,cutoff,taxonomy_version,code_version,data_sha256,"
-            "checks,note) VALUES(?,?,?,?,?,?,?,?,?,?)",
+            "checks,note,feeds) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
             (week, edition, "held", now, cutoff, classifier.version, code_version(),
-             db.get_meta(conn, "pack_sha256", ""), "[]", note))
+             db.get_meta(conn, "pack_sha256", ""), "[]", note, json.dumps(feed_meta)))
         sid = cur.lastrowid
         for src in config.SOURCES:
-            conn.executemany("INSERT INTO snapshot_member VALUES(?,?,?)", [(sid, rid, src) for rid in members[src]])
             ids = members[src]
-            auto = {}
-            for i in range(0, len(ids), 500):
-                chunk = ids[i:i + 500]
-                for a in conn.execute(f"SELECT record_id, topic, rule_id FROM assignment WHERE record_id IN "
-                                      f"({','.join('?' * len(chunk))})", chunk):
-                    auto[(a["record_id"], a["topic"])] = a["rule_id"]
-            final = dict(((k, ("rule", v)) for k, v in auto.items()))
+            recs = {r["record_id"]: r for r in _rows_in(conn, "SELECT * FROM record WHERE record_id IN ({ids})", ids)}
+            st = {r["record_id"]: (r["status"], r["near_miss"]) for r in _rows_in(
+                conn, "SELECT record_id, status, near_miss FROM record_status WHERE record_id IN ({ids})", ids)}
+            final = {}
+            for a in _rows_in(conn, "SELECT * FROM assignment WHERE record_id IN ({ids})", ids):
+                final[(a["record_id"], a["topic"])] = ("rule", a["rule_id"], a["span_start"], a["span_end"],
+                                                       a["matched"], a["taxonomy_version"])
+            idset = set(ids)
             for (rid, topic), action in corr.items():
-                if rid not in ids:
+                if rid not in idset:
                     continue
                 if action == "add":
-                    final[(rid, topic)] = ("analyst", None)
+                    final.setdefault((rid, topic), ("analyst", None, None, None, None, None))
                 else:
                     final.pop((rid, topic), None)
-            conn.executemany("INSERT INTO snapshot_assignment VALUES(?,?,?,?,?)",
-                             [(sid, rid, topic, origin, rule) for (rid, topic), (origin, rule) in final.items()])
+            with_topic = {rid for (rid, _t) in final}
+            final_status = {}
+            for rid in ids:
+                auto = st.get(rid, ("no_issue", None))[0]
+                final_status[rid] = "topic" if rid in with_topic else ("analyst_cleared" if auto == "topic" else auto)
+            conn.executemany("INSERT INTO snapshot_member VALUES(?,?,?,?,?,?,?)", [
+                (sid, rid, src, st.get(rid, (None, None))[0], st.get(rid, (None, None))[1], final_status[rid],
+                 json.dumps({f: recs[rid][f] for f in RECORD_FIELDS})) for rid in ids])
+            conn.executemany("INSERT INTO snapshot_assignment VALUES(?,?,?,?,?,?,?,?,?)",
+                             [(sid, rid, topic) + v for (rid, topic), v in final.items()])
             denom = len(ids)
-            days = {r["record_id"]: r["day"] for r in conn.execute(
-                f"SELECT record_id, day FROM record WHERE record_id IN ({','.join('?' * len(ids))})", ids)} if ids else {}
             weight = (eligible[src] / denom) if denom else 0
             for topic in topics:
                 hit = [rid for (rid, t) in final if t == topic]
                 k = len(hit)
                 lo, hi = wilson(k, denom)
-                est = sum(weight * config.inverse_rate(src, dt.date.fromisoformat(days[r])) for r in hit)
+                est = sum(weight * config.inverse_rate(src, dt.date.fromisoformat(recs[r]["day"])) for r in hit)
                 conn.execute("INSERT INTO snapshot_count VALUES(?,?,?,?,?,?,?,?,?)",
                              (sid, src, topic, k, denom, eligible[src], lo, hi, est))
-            # status composition of the sample (records without a final topic keep their automatic status)
-            with_topic = {rid for (rid, _t) in final}
+            # Composition: every sampled record is either 'topic' or exactly one residual.
             comp = {s: 0 for s in STATUSES}
-            if ids:
-                for r in conn.execute(f"SELECT record_id, status FROM record_status WHERE record_id IN "
-                                      f"({','.join('?' * len(ids))})", ids):
-                    if r["record_id"] not in with_topic and r["status"] in comp:
-                        comp[r["status"]] += 1
-            for s, k in comp.items():
+            for rid in ids:
+                if final_status[rid] != "topic":
+                    comp[final_status[rid]] = comp.get(final_status[rid], 0) + 1
+            for s_, k in comp.items():
                 conn.execute("INSERT INTO snapshot_count VALUES(?,?,?,?,?,?,?,?,?)",
-                             (sid, src, "status:" + s, k, denom, eligible[src], None, None, None))
-            # analyst audit sample: near-misses, random assigned, random unassigned (fixed seed)
+                             (sid, src, "status:" + s_, k, denom, eligible[src], None, None, None))
+            # Analyst audit sample: partial evidence (also next to a supported topic), random assigned,
+            # random unassigned. Fixed seed; at most AUDIT_BUDGET/6 per stratum and source.
             rng = random.Random(f"audit|{week}|{src}")
             per = config.AUDIT_BUDGET_PER_WEEK // (2 * 3)
-            statuses = {r["record_id"]: r["status"] for r in conn.execute(
-                f"SELECT record_id, status FROM record_status WHERE record_id IN ({','.join('?' * len(ids))})",
-                ids)} if ids else {}
-            near = [r for r in ids if statuses.get(r) == "near_miss"]
-            assigned = sorted(with_topic)
-            unassigned = [r for r in ids if r not in with_topic and statuses.get(r) not in ("empty", "near_miss")]
+            near = [r for r in ids if st.get(r, (None, None))[1]]
+            nset = set(near)
+            assigned = [r for r in sorted(with_topic) if r not in nset]
+            unassigned = [r for r in ids if r not in with_topic and r not in nset and final_status[r] != "empty"]
             picks = []
             for stratum, pool in (("near-miss", near), ("random: has topic", assigned),
                                   ("random: no topic", unassigned)):
@@ -183,31 +223,40 @@ def build_snapshot(conn, week: str, classifier: Classifier, *, simulate_late_fee
                     picks.append((sid, rid, stratum))
             conn.executemany("INSERT OR IGNORE INTO audit_item VALUES(?,?,?)", picks)
 
-        # Evidence check: every published count must link to exactly that many quote IDs.
+        # Evidence check: every count links to exactly that many quote IDs, and the composition adds up.
         bad = []
-        for c in conn.execute("SELECT source, topic, n FROM snapshot_count WHERE snapshot_id=? AND topic NOT LIKE "
-                              "'status:%'", (sid,)):
+        for c in conn.execute("SELECT source, topic, n, denom FROM snapshot_count WHERE snapshot_id=? AND topic NOT "
+                              "LIKE 'status:%'", (sid,)):
             linked = conn.execute(
                 "SELECT COUNT(DISTINCT sa.record_id) FROM snapshot_assignment sa JOIN snapshot_member sm "
                 "ON sm.snapshot_id=sa.snapshot_id AND sm.record_id=sa.record_id "
                 "WHERE sa.snapshot_id=? AND sm.source=? AND sa.topic=?", (sid, c["source"], c["topic"])).fetchone()[0]
             if linked != c["n"]:
                 bad.append(f"{c['source']}/{c['topic']}: {c['n']} counted, {linked} linked")
+        for src in config.SOURCES:
+            parts = conn.execute("SELECT final_status, COUNT(*) FROM snapshot_member WHERE snapshot_id=? AND source=? "
+                                 "GROUP BY 1", (sid, src)).fetchall()
+            if sum(p[1] for p in parts) != len(members[src]):
+                bad.append(f"{src}: composition {sum(p[1] for p in parts)} != sample {len(members[src])}")
         checks.append({"name": "Every count opens to its quotes", "ok": not bad,
-                       "detail": "; ".join(bad) or "all counts match their quote lists"})
+                       "detail": "; ".join(bad) or "all counts match their quote lists; composition adds up"})
         status = "published" if all(c["ok"] for c in checks) else "held"
         conn.execute("UPDATE snapshot SET status=?, checks=? WHERE snapshot_id=?", (status, json.dumps(checks), sid))
     return sid
 
 
-def build_all(conn, classifier: Classifier, progress=print) -> None:
-    with conn:
-        for t in ("snapshot", "snapshot_member", "snapshot_assignment", "snapshot_count", "audit_item"):
-            conn.execute(f"DELETE FROM {t}")
+def build_missing(conn, classifier: Classifier, progress=print) -> int:
+    """Build edition 1 for every digest week that has no edition yet. Existing editions are never touched."""
+    have = {r[0] for r in conn.execute("SELECT DISTINCT week FROM snapshot")}
     weeks = digest_weeks(conn)
-    for w in weeks:
+    todo = [w for w in weeks if w not in have]
+    for w in todo:
         build_snapshot(conn, w, classifier, note="historical replay of the pack")
-    progress(f"  built {len(weeks)} weekly digests ({weeks[0]} .. {weeks[-1]})")
+    if todo:
+        progress(f"  built {len(todo)} weekly digests ({todo[0]} .. {todo[-1]}); kept {len(have)} weeks as frozen")
+    else:
+        progress(f"  all {len(weeks)} weeks already frozen; kept every edition")
+    return len(todo)
 
 
 # ---------------------------------------------------------------- reads for the UI

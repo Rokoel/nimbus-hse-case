@@ -1,0 +1,14 @@
+{
+ "rules_locked_at": "2026-12-07T21:34:30",
+ "code_and_rules_sha256_16": "0dfc7ee9484cfdb7",
+ "taxonomy_version": "1.1.0",
+ "model_files": {
+  "nimbus/ingest.py": "4252e41378bd7db9",
+  "nimbus/classify.py": "f56b46fed899fa48",
+  "nimbus/taxonomy.json": "ec8106661ab725a5",
+  "nimbus/real_words.txt": "5565f1fa4fb35ce6"
+ },
+ "fresh_test_split_sha256_16": "fefcdb5f7512b9d6",
+ "label_files_present_unread": 16,
+ "statement": "Rules v1.1 frozen before any fresh-test (v2) label was merged or read. The four blind readers' files exist but were not opened by the developer; adjudication follows. test_v2 is scored once with this hash."
+}

@@ -1,0 +1,25 @@
+record_id,source,topic,error,rule,matched,gold_topics,gold_residual,pred_topics,pred_status,partial,text
+chc552869,chat,cashback_missing,FN,,,cashback_missing,,,other_issue,,good morning when is pending cashback paid out? i am seriously thinking of closing the account please check
+cha4be3ce,chat,home_navigation,FN,,,home_navigation,,,no_issue,,Where can I download a receipt for my payment of $13.19?
+rv1890446,review,payment_stuck,FN,,,payment_stuck,,,no_issue,,"Insurance price changed at last step, from $169 to more. It went through in end, after 20 nervous minutes. Version 5.27.0, Orchard 11."
+chab2f0b3,chat,cashback_missing,FN,,,cashback_missing,,,other_issue,,"Good morning, when is pending cashback paid out? I am seriously thinking of closing the account. Waiting for your reply."
+ch6b13d12,chat,cashback_rules,FN,,,cashback_missing;cashback_rules,,cashback_missing,topic,,"cashback for my groceries purchases was not credited, only $3.18 came. Also, login loop on my phone, already reinstalled. What else can I do? For June I got $3.18, year ago it was $17. That is $3.18 less than I was promised. Waiting for your reply."
+ch342439f,chat,payment_stuck,FN,,,payment_stuck,,,other_issue,,good evening a payment was returned after a week why? wasted 19 minutes on this please check :(
+ch97f9fae,chat,payment_stuck,FN,,,cashback_missing;payment_stuck,,cashback_missing,topic,,"So, hello, I need help. I did not get cashback for a purchase of $34 in groceries. Besides, A payment was returned after a week, why? Not the end of the world, but not what was promised. You can do better."
+chb711239,chat,cashback_missing,FN,,,cashback_missing,,,other_issue,,"Hi team, when is pending cashback paid out? It is a few dollars a month, but it is my money. I need an answer today."
+ch6c1128d,chat,payment_stuck,FN,,,payment_stuck,,,other_issue,,"Honestly, hi, the transit ticket I bought does not open. $21 of my money is held. Thanks in advance."
+chf1cdfdb,chat,cashback_rules,FN,,,cashback_missing;cashback_rules,,cashback_missing,topic,,"Hello, I need help. Why did I get no cashback for fuel this month? Nobody warned us. What should I do?"
+ch3f08a95,chat,cashback_rules,FN,,,cashback_missing;cashback_rules,,cashback_missing,topic,,"URGENT. The cashback for my pharmacies purchases was not credited, only $2.94 came. Nobody warned us. What should I do?"
+chd861a6a,chat,cashback_missing,FN,,,cashback_missing,,,other_issue,,"Hello, I need help. When is pending cashback paid out? Besides, the app does not open after the update, white screen. It is several dollars a month, but it is my money. I need an answer today. The reference is PM-634526."
+ch239e911,chat,home_navigation,FN,,,home_navigation,,,no_issue,,"Guys, where can I download a receipt for my payment of $39? Thank you."
+ch49a534b,chat,payment_stuck,FN,,,payment_stuck,,,other_issue,,"URGENT. A payment was returned after a week, why?"
+ch84c8312,chat,cashback_rules,FN,,,cashback_missing;cashback_rules,,cashback_missing,topic,cashback_rules,"Hello, cashback for my fuel purchases was not credited, only $6 came. Where can I see new cashback rules? Nobody told me about $10 cap. Also, I uploaded my ID 10 times already. Nobody warned us. Thanks in advance. reference is PM-826954."
+ch341379d,chat,cashback_rules,FN,,,cashback_rules,,,no_issue,,"Hey. The transfer of $58.15 from 16 July is still processing. And another thing: my cashback for June is $4.84, it is usually around $21.40. Is this a mistake?"
+che526a8d,chat,cashback_rules,FN,,,cashback_missing;cashback_rules,,cashback_missing,topic,,"Hey. My cashback for July is $3.87, it is usually around $25. Is this a mistake? The cashback for my pharmacies purchases was not credited, only $3.87 came. All I need is to make one payment."
+rv82bcd14,review,cashback_rules,FN,,,cashback_rules,,,no_issue,,"Well, paying used to take ten seconds, and the cashback is a joke now."
+chf7e3ead,chat,payment_stuck,FN,,,payment_stuck,,,other_issue,,"Guys, good morning. The QuickPay scanner shows a black screen with error QR-7. Camera permission is granted. How do I fix the black screen in the QR scanner? It went through in the end, after 17 nervous minutes. I use Galaxia S10."
+rvb8ffcb2,review,cashback_rules,FN,,,cashback_rules,,,no_issue,,They changed the categories in the small print.
+rv20c0be0,review,payment_stuck,FN,,,payment_stuck,,,other_issue,,"Honest review. It asks me to log in again and again. Also, biller not found, payment returned after a week."
+ch89a5425,chat,payment_stuck,FN,,,payment_stuck,,,other_issue,,hello i need help the transit ticket i bought does not open it went through in the end afer 9 nervous minutes waiting for your reply
+rv2a43cef,review,payment_stuck,FN,,,payment_stuck,,,near_miss,payment_stuck,"NOT HAPPY. FUEL PAYMENT FAILED AT THE PUMP. IT WENT THROUGH IN THE END, AFTER 9 NERVOUS MINUTES. DELETING THIS GARBAGE. SINCE 10 AUGUST."
+rvfdbfd05,review,cashback_rules,FN,,,cashback_rules,,,other_issue,,"Really? Can't pay again, and the cashback is a joke now."

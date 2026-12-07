@@ -17,7 +17,8 @@ STATIC = config.ROOT / "nimbus" / "static"
 RESULTS = config.ROOT / "evaluation" / "results"
 CASE_RELEASES = {"R-17": "R-17 payments", "R-21": "R-21 new Home", "R-25": "R-25 cashback rules"}
 STATUS_LABEL = {"empty": "empty text", "no_issue": "no actionable issue", "vague": "too vague to name",
-                "near_miss": "partial evidence (audit)", "other_issue": "issue outside the codebook"}
+                "near_miss": "partial evidence (audit)", "other_issue": "issue outside the codebook",
+                "analyst_cleared": "topic removed by an analyst"}
 _write_lock = threading.Lock()
 
 
@@ -94,38 +95,59 @@ class App:
                 f'<details><summary>Publication checks</summary><ul class="checks">{chk}</ul></details></div>')
 
     # ------------------------------------------------------------------ pages
-    def digest_page(self, week: str | None) -> str:
+    def digest_page(self, week: str | None, edition: int | None = None) -> str:
         c = self.conn()
         weeks = self.weeks(c)
         if not weeks:
             return self.page("Digest", "<p>No digests built yet. Run <code>python run.py</code>.</p>")
         week = week if week in weeks else weeks[-1]
+        i = weeks.index(week)
+        options = "".join(f'<option value="{w}" {"selected" if w == week else ""}>{w}</option>' for w in reversed(weeks))
+        nav = (f'<div class="weeknav">{f"<a href=/week/{weeks[i - 1]}>← {weeks[i - 1]}</a>" if i else ""}'
+               f'<form action="/go"><select name="week" onchange="this.form.submit()" aria-label="Week">{options}'
+               f'</select><noscript><button>Open</button></noscript></form>'
+               f'{f"<a href=/week/{weeks[i + 1]}>{weeks[i + 1]} →</a>" if i + 1 < len(weeks) else ""}</div>')
+        editions = c.execute("SELECT edition, status FROM snapshot WHERE week=? ORDER BY edition", (week,)).fetchall()
+        ed_links = " · ".join(f'<a href="/week/{week}?edition={x["edition"]}">ed.{x["edition"]} {x["status"]}</a>'
+                              for x in editions)
         newest = digest.latest_edition(c, week)
+        latest_pub = digest.latest_edition(c, week, published_only=True)
         banner = ""
         snap = newest
-        if newest["status"] != "published":
-            failed = [ch for ch in json.loads(newest["checks"]) if not ch["ok"]]
-            shown = digest.latest_edition(c, week, published_only=True) or digest.last_published_before(c, week)
+        if edition:
+            snap = c.execute("SELECT * FROM snapshot WHERE week=? AND edition=?", (week, edition)).fetchone()
+            if not snap:
+                return self.page("Not found", f"<p>Week {e(week)} has no edition {edition}.</p>")
+            if latest_pub and snap["snapshot_id"] != latest_pub["snapshot_id"]:
+                banner = (f'<div class="banner info">You are viewing edition {snap["edition"]} ({e(snap["status"])}) '
+                          f'as it was frozen. The current published edition of this week is '
+                          f'<a href="/week/{week}?edition={latest_pub["edition"]}">edition {latest_pub["edition"]}</a>.'
+                          f'</div>')
+        if snap["status"] != "published":
+            failed = [ch for ch in json.loads(snap["checks"]) if not ch["ok"]]
             reasons = "; ".join(f'{ch["name"]}: {ch["detail"]}' for ch in failed)
+            action = (" <b>Action for Product Ops:</b> obtain the missing export, import it, then press <i>Publish "
+                      "revised edition</i>. This prototype does not send notifications.")
+            shown = None if edition else (latest_pub or digest.last_published_before(c, week))
             if shown:
-                banner = (f'<div class="banner held"><b>Edition {newest["edition"]} of this week is held, not '
-                          f'published.</b> {e(reasons)}. Showing the last verified digest: week {e(shown["week"])}, '
-                          f'edition {shown["edition"]}, cutoff {e(shown["cutoff"])}. Product Ops has been notified '
-                          f'to replay the feed.</div>')
+                banner = (f'<div class="banner held"><b>Edition {snap["edition"]} of this week is held, not '
+                          f'published.</b> {e(reasons)}.{action} Shown below: the last verified digest, week '
+                          f'{e(shown["week"])}, edition {shown["edition"]}, data cutoff {e(shown["cutoff"])}.</div>')
                 snap = shown
             else:
-                banner = f'<div class="banner held"><b>Held.</b> {e(reasons)}. No verified digest to show.</div>'
+                held = (f'<div class="banner held"><b>Edition {snap["edition"]} of week {e(week)} is held, not '
+                        f'published.</b> {e(reasons)}.{action} '
+                        f'{"" if edition else "No earlier verified edition exists, so no shares or comparisons are shown."}'
+                        f'</div>')
+                body = (f'<h1>Weekly digest</h1>{nav}{held}{self.snapshot_header(snap)}'
+                        f'<p class="muted small">Editions of this week: {ed_links}</p>{self.operator(week)}')
+                return self.page(f"Digest {week}", body, "digest")
         cnt = digest.counts(c, snap["snapshot_id"])
         prev_week = (dt.date.fromisoformat(snap["week"]) - dt.timedelta(days=7)).isoformat()
         prev_snap = digest.latest_edition(c, prev_week, published_only=True)
         prev_cnt = digest.counts(c, prev_snap["snapshot_id"]) if prev_snap else {}
         sup = self.support_week(c, snap["week"])
-        i = weeks.index(week)
-        options = "".join(f'<option value="{w}" {"selected" if w == week else ""}>{w}</option>' for w in reversed(weeks))
-        nav = (f'<div class="weeknav">{f"<a href=/week/{weeks[i - 1]}>← {weeks[i - 1]}</a>" if i else ""}'
-               f'<form action="/go"><select name="week" onchange="this.form.submit()">{options}</select>'
-               f'<noscript><button>Open</button></noscript></form>'
-               f'{f"<a href=/week/{weeks[i + 1]}>{weeks[i + 1]} →</a>" if i + 1 < len(weeks) else ""}</div>')
+        q_run, qual = self.quality(snap["taxonomy_version"])
 
         head = "".join(f'<th colspan="3">{e(config.SOURCE_LABEL[s])}</th>' for s in config.SOURCES)
         sub = "".join('<th>Share of sample</th><th>vs last week</th><th>12 weeks</th>' for _ in config.SOURCES)
@@ -150,7 +172,8 @@ class App:
                 cells.append(
                     f'<td class="share"><a href="/week/{snap["week"]}/topic/{tid}?source={src}&edition='
                     f'{snap["edition"]}"><b>{pct(k["n"], k["denom"])}</b> <span class="frac">{k["n"]} of '
-                    f'{k["denom"]}</span></a><div class="muted small">{ci} · {est} {small}</div></td>'
+                    f'{k["denom"]}</span></a><div class="muted small">{ci} · {est} {small} '
+                    f'{self.quality_chip(qual.get((src, tid)) if q_run else None)}</div></td>'
                     f'<td class="delta">{e(delta)}</td><td>{spark}</td>')
             s_cat = t.get("support_category")
             s = sup.get(s_cat, {})
@@ -172,10 +195,9 @@ class App:
             if not any_k:
                 continue
             parts = " · ".join(f'{STATUS_LABEL[s]} {cnt[(src, "status:" + s)]["n"]}'
-                               for s in digest.STATUSES if (src, "status:" + s) in cnt)
-            n_topic = c.execute("SELECT COUNT(DISTINCT sa.record_id) FROM snapshot_assignment sa JOIN snapshot_member"
-                                " sm ON sm.snapshot_id=sa.snapshot_id AND sm.record_id=sa.record_id WHERE "
-                                "sa.snapshot_id=? AND sm.source=?", (snap["snapshot_id"], src)).fetchone()[0]
+                               for s in digest.STATUSES if cnt.get((src, "status:" + s), {}).get("n"))
+            n_topic = c.execute("SELECT COUNT(*) FROM snapshot_member WHERE snapshot_id=? AND source=? AND "
+                                "final_status='topic'", (snap["snapshot_id"], src)).fetchone()[0]
             comp.append(f'<li><b>{e(config.SOURCE_LABEL[src])}</b>: sampled {any_k["denom"]} of '
                         f'{any_k["eligible"]} records in the pack this week · with a priority topic {n_topic} · '
                         f'{parts}</li>')
@@ -184,25 +206,72 @@ class App:
         rel_html = "".join(f'<li><b>{e(r["release_id"])}</b> v{e(r["version"])} · {e(r["date"])} · {e(r["type"])}'
                            f' — <span class="muted">{e(r["notes"])}</span></li>' for r in rel) or \
             '<li class="muted">No release in the three weeks before this one.</li>'
-        pending = c.execute("SELECT COUNT(*) FROM correction").fetchone()[0]
         body = (f'<h1>Weekly digest</h1>{nav}{banner}{self.snapshot_header(snap)}'
-                f'<table class="digest"><thead><tr><th rowspan="2">Topic</th>{head}<th rowspan="2">Support\'s own '
+                f'<p class="muted small">Editions of this week: {ed_links}</p>'
+                f'<div class="tablewrap"><table class="digest"><thead><tr><th rowspan="2">Topic</th>{head}<th rowspan="2">Support\'s own '
                 f'category<div class="muted small">all chats, full count;<br>context only, no quotes</div></th>'
-                f'<th rowspan="2">Lead decision</th></tr><tr>{sub}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+                f'<th rowspan="2">Lead decision</th></tr><tr>{sub}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                 f'<p class="muted small">Share = sampled records with the topic ÷ all sampled records of that source '
                 f'(empty and off-topic records stay in the denominator). A record can count for several topics, so '
                 f'shares may sum above 100%. Estimates scale by the pack\'s export rates (reviews 1/30 before 2026, '
                 f'1/10 after; chats 1/650) and the digest subsample. Click a share to open the exact quotes.</p>'
+                f'{self.quality_note(q_run, snap["taxonomy_version"])}'
                 f'<h2>What the sample contains</h2><ul class="comp">{"".join(comp)}</ul>'
-                f'<h2>Releases around this week</h2><ul class="rel">{rel_html}</ul>'
-                f'<h2>Operator</h2><div class="ops"><form method="post" action="/week/{week}/publish">'
-                f'<button>Publish revised edition</button> <span class="muted small">re-freezes this week with the '
-                f'{pending} analyst correction(s) on file</span></form><form method="post" '
-                f'action="/week/{week}/publish"><input type="hidden" name="simulate" value="chat">'
-                f'<button class="secondary">Simulate a late Support export</button> <span class="muted small">'
-                f'demo of the hold path: only the first two days of chats arrive</span></form>'
-                f'<a href="/week/{week}/audit">Audit queue for this week →</a></div>')
+                f'<h2>Releases around this week</h2><ul class="rel">{rel_html}</ul>{self.operator(week)}')
         return self.page(f"Digest {week}", body, "digest")
+
+    def quality(self, taxonomy_version: str | None) -> tuple:
+        """Per (source, topic) result of the single locked test scoring of these rules, if one exists."""
+        runs = []
+        for p in sorted((RESULTS / "runs").glob("test_*.json")):
+            try:
+                r = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if r.get("kind") == "first scoring" and r["versions"].get("taxonomy_version") == taxonomy_version:
+                runs.append(r)
+        if not runs:
+            return None, {}
+        r = max(runs, key=lambda x: x["scored_at"])
+        return r, {(x["source"], x["topic"]): x for x in r["rows"] if x["scope"] == "topic"}
+
+    def quality_note(self, run: dict | None, version: str | None) -> str:
+        if not run:
+            return (f'<p class="muted small">Rules {e(version or "?")} that froze this edition have no locked test '
+                    f'result, so its shares carry no measured accuracy.</p>')
+        bad = [x for x in run["rows"] if x["scope"] == "topic" and x["verdict"] != "pass"]
+        return (f'<p class="muted small"><b>Accuracy of these numbers.</b> Rules {e(version)} were scored once on a '
+                f'fresh labeled test ({e(run["title"])}, run <code>{e(run["run_id"])}</code>): '
+                f'{8 - len(bad)} of 8 topic/source cells meet precision ≥ 90% and recall ≥ 80% with enough '
+                f'positives. A chip marks the others; hover it for the counts. Details on '
+                f'<a href="/data">Data &amp; evaluation</a>.</p>')
+
+    def quality_chip(self, q: dict | None) -> str:
+        if not q:
+            return '<span class="chip" title="These rules have no locked test result.">accuracy unmeasured</span>'
+        if q["verdict"] == "pass":
+            return ""
+        rec = f'{q["recall"] * 100:.0f}%' if q["recall"] is not None else "-"
+        if q["verdict"] == "fail" and q["recall"] is not None and q["recall"] < 0.8:
+            return (f'<span class="chip" title="On the fresh labeled test these rules found {q["tp"]} of '
+                    f'{q["positives"]} records with this topic (target 80%). Precision was '
+                    f'{q["precision"] * 100:.0f}%. The share likely undercounts.">recall {rec} on test · '
+                    f'undercounts</span>')
+        if q["verdict"] == "fail":
+            return (f'<span class="chip" title="Precision on the fresh labeled test was '
+                    f'{q["precision"] * 100:.0f}% (target 90%).">precision below target</span>')
+        return (f'<span class="chip" title="Only {q["positives"]} labeled positives on the fresh test (20 needed '
+                f'to pass); recall there {rec}.">accuracy unproven: {q["positives"]} test positives</span>')
+
+    def operator(self, week: str) -> str:
+        pending = self.conn().execute("SELECT COUNT(*) FROM correction").fetchone()[0]
+        return (f'<h2>Operator</h2><div class="ops"><form method="post" action="/week/{week}/publish">'
+                f'<button>Publish revised edition</button> <span class="muted small">re-freezes this week with the '
+                f'{pending} analyst correction(s) on file; earlier editions stay as they were</span></form>'
+                f'<form method="post" action="/week/{week}/publish"><input type="hidden" name="simulate" value="chat">'
+                f'<button class="secondary">Simulate a late Support export</button> <span class="muted small">'
+                f'demo of the hold path: the Support export covers only Monday and Tuesday</span></form>'
+                f'<a href="/week/{week}/audit">Audit queue for this week →</a></div>')
 
     def topic_page(self, week: str, tid: str, source: str, edition: int | None) -> str:
         c = self.conn()
@@ -216,16 +285,23 @@ class App:
             return self.page("Not found", "<p>No snapshot for that week.</p>")
         t = self.topics[tid]
         k = digest.counts(c, snap["snapshot_id"]).get((source, tid))
-        rows = c.execute(
-            "SELECT r.*, sa.origin, sa.rule_id AS s_rule, a.span_start, a.span_end, a.rule_id AS a_rule "
-            "FROM snapshot_assignment sa JOIN snapshot_member sm ON sm.snapshot_id=sa.snapshot_id AND "
-            "sm.record_id=sa.record_id JOIN record r ON r.record_id=sa.record_id LEFT JOIN assignment a ON "
-            "a.record_id=sa.record_id AND a.topic=sa.topic WHERE sa.snapshot_id=? AND sm.source=? AND sa.topic=? "
-            "ORDER BY r.ts", (snap["snapshot_id"], source, tid)).fetchall()
+        rows = []
+        for x in c.execute(
+                "SELECT sm.record_json, sa.origin, sa.rule_id AS s_rule, sa.span_start, sa.span_end FROM "
+                "snapshot_assignment sa JOIN snapshot_member sm ON sm.snapshot_id=sa.snapshot_id AND "
+                "sm.record_id=sa.record_id WHERE sa.snapshot_id=? AND sm.source=? AND sa.topic=?",
+                (snap["snapshot_id"], source, tid)):
+            r = json.loads(x["record_json"]) if x["record_json"] else {}
+            r.update(origin=x["origin"], s_rule=x["s_rule"], span_start=x["span_start"], span_end=x["span_end"])
+            rows.append(r)
+        rows.sort(key=lambda r: r.get("ts") or "")
+        unresolved = c.execute("SELECT COUNT(*) FROM snapshot_member WHERE snapshot_id=? AND source=? AND "
+                               "(',' || COALESCE(near_miss,'') || ',') LIKE ?",
+                               (snap["snapshot_id"], source, f"%,{tid},%")).fetchone()[0]
         notes = {r["id"]: r.get("note", "") for r in t["rules"]}
         quotes = []
         for r in rows:
-            txt = r["text"]
+            txt = r.get("text") or ""
             if r["span_start"] is not None and r["origin"] == "rule":
                 s, en = r["span_start"], r["span_end"]
                 shown = f'{e(txt[:s])}<mark>{e(txt[s:en])}</mark>{e(txt[en:])}'
@@ -238,30 +314,37 @@ class App:
             why = (f'rule {e(r["s_rule"])}: {e(notes.get(r["s_rule"], ""))}' if r["origin"] == "rule"
                    else "added by an analyst correction")
             quotes.append(f'<li class="quote"><div class="qmeta"><a href="/record/{e(r["record_id"])}">'
-                          f'{e(r["record_id"])}</a> · {e(r["ts"][:16])} · {" · ".join(e(m) for m in meta if m)} · '
-                          f'{e(ver)}</div><blockquote>{shown}</blockquote><div class="why">{why}</div></li>')
+                          f'{e(r["record_id"])}</a> · {e((r.get("ts") or "")[:16])} · '
+                          f'{" · ".join(e(m) for m in meta if m)} · {e(ver)}</div><blockquote>{shown}</blockquote>'
+                          f'<div class="why">{why}</div></li>')
         verified = (k and k["n"] == len(rows))
         series = [(s, config.SOURCE_LABEL[s], digest.trend(c, tid, s, "9999")) for s in config.SOURCES]
         chart = charts.line_chart(series, self.markers(c), f"{t['label']}: weekly share", width=1000,
                                  height=250, highlight_week=week)
         mix = {}
         for r in rows:
-            mix[r["release_id"] or r["version_status"]] = mix.get(r["release_id"] or r["version_status"], 0) + 1
+            key = r.get("release_id") or r.get("version_status")
+            mix[key] = mix.get(key, 0) + 1
         mix_html = " · ".join(f"{e(kk)}: {v}" for kk, v in sorted(mix.items(), key=lambda x: -x[1])) or "-"
         tabs = "".join(f'<a class="{"on" if s == source else ""}" href="/week/{week}/topic/{tid}?source={s}&edition='
                        f'{snap["edition"]}">{e(config.SOURCE_LABEL[s])}</a>' for s in config.SOURCES)
+        unres = (f'<p class="muted small">Not counted: {unresolved} more sampled {e(config.SOURCE_LABEL[source].lower())} '
+                 f'have only partial evidence for this topic. They go to the '
+                 f'<a href="/week/{week}/audit">audit queue</a> (within its budget), where an analyst decides.</p>'
+                 if unresolved else "")
         decs = c.execute("SELECT * FROM decision WHERE topic=? ORDER BY decision_id DESC LIMIT 20", (tid,)).fetchall()
         dec_rows = "".join(f'<tr><td>{e(d["created_at"][:16])}</td><td>{e(d["week"])} ed.{d["edition"]}</td>'
                            f'<td>{e(config.SOURCE_LABEL.get(d["source"], d["source"]))}</td><td><span class="dec '
                            f'{d["decision"]}">{e(d["decision"])}</span></td><td>{e(d["reason"])}</td>'
                            f'<td>{e(d["lead"])}</td></tr>' for d in decs)
-        body = (f'<p><a href="/week/{week}">← Digest {week}</a></p><h1>{e(t["label"])}</h1>'
+        body = (f'<p><a href="/week/{week}?edition={snap["edition"]}">← Digest {week}, edition {snap["edition"]}</a>'
+                f'</p><h1>{e(t["label"])}</h1>'
                 f'<p class="muted">Owner: {e(t["owner"])} · {e(t["summary"])}</p>'
                 f'{self.snapshot_header(snap)}<div class="tabs">{tabs}</div>'
                 f'<p class="big"><b>{k["n"] if k else 0}</b> of <b>{k["denom"] if k else 0}</b> sampled '
                 f'{e(config.SOURCE_LABEL[source].lower())} ({pct(k["n"], k["denom"]) if k else "-"}) in week '
                 f'{e(week)}. {"<span class=ok>✓ The list below holds exactly the records counted.</span>" if verified else "<span class=bad>✗ Count and list differ.</span>"}</p>'
-                f'<div class="card">{chart}<p class="legend"><span class="sw s1"></span>Store reviews '
+                f'{unres}<div class="card">{chart}<p class="legend"><span class="sw s1"></span>Store reviews '
                 f'<span class="sw s2"></span>Support chats <span class="muted small">· dashed lines: the case '
                 f'releases · shaded column: this week · hover a week for its counts</span></p></div>'
                 f'<p class="muted small">Observed app versions of these quotes: {mix_html}. A release is context '
@@ -274,7 +357,7 @@ class App:
                 f'<label><input type="radio" name="decision" value="defer"> Defer</label>'
                 f'<input name="lead" placeholder="Your name / team" required>'
                 f'<input name="reason" placeholder="Reason (required)" required class="wide"><button>Save</button>'
-                f'</form>{"<table class=log><tr><th>When</th><th>Digest</th><th>Source</th><th>Decision</th><th>Reason</th><th>Lead</th></tr>" + dec_rows + "</table>" if dec_rows else ""}'
+                f'</form>{"<div class=tablewrap><table class=log><tr><th>When</th><th>Digest</th><th>Source</th><th>Decision</th><th>Reason</th><th>Lead</th></tr>" + dec_rows + "</table></div>" if dec_rows else ""}'
                 f'<h2>The {len(rows)} quotes behind this number</h2><ol class="quotes">{"".join(quotes)}</ol>'
                 f'{self.trend_table(series)}')
         return self.page(t["label"], body, "digest")
@@ -326,14 +409,18 @@ class App:
         ev_html = "".join(f'<li><b>{e(self.topic_label(a["topic"]))}</b> · rule {e(a["rule_id"])} '
                           f'<span class="muted">({e(rules.get(a["rule_id"], ""))})</span> · matched “{e(a["matched"])}”'
                           f' at {a["span_start"]}–{a["span_end"]} · taxonomy {e(a["taxonomy_version"])}</li>'
-                          for a in ev) or f'<li>No topic assigned · status: <b>{e(STATUS_LABEL.get(st["status"], st["status"]))}</b>' \
-                                          f'{" · partial evidence for: " + e(st["near_miss"]) if st and st["near_miss"] else ""}</li>'
+                          for a in ev) or f'<li>No topic assigned · status: <b>{e(STATUS_LABEL.get(st["status"], st["status"]))}</b></li>'
+        if st and st["near_miss"]:
+            ev_html += (f'<li>Partial evidence, not counted: '
+                        f'{e(", ".join(self.topic_label(x) for x in st["near_miss"].split(",")))} '
+                        f'<span class="muted">(goes to the audit queue)</span></li>')
         corr = c.execute("SELECT * FROM correction WHERE record_id=? ORDER BY correction_id", (rid,)).fetchall()
         corr_html = "".join(f'<li>{e(x["created_at"][:16])} · {e(x["action"])} {e(self.topic_label(x["topic"]))} · '
                             f'{e(x["reason"])} · {e(x["analyst"])}</li>' for x in corr)
         snaps = c.execute("SELECT s.week, s.edition, s.status FROM snapshot_member m JOIN snapshot s ON "
                           "s.snapshot_id=m.snapshot_id WHERE m.record_id=? ORDER BY s.week, s.edition", (rid,)).fetchall()
-        snap_html = ", ".join(f'<a href="/week/{x["week"]}">{x["week"]} ed.{x["edition"]}</a>' for x in snaps) or \
+        snap_html = ", ".join(f'<a href="/week/{x["week"]}?edition={x["edition"]}">{x["week"]} ed.{x["edition"]} '
+                              f'({x["status"]})</a>' for x in snaps) or \
             "not in any weekly digest sample"
         fields = [("Source", config.SOURCE_LABEL[r["source"]]), ("Time", r["ts"]), ("Week", r["week"]),
                   ("Rating", r["rating"]), ("Store / platform", r["store"] or r["platform"]),
@@ -361,18 +448,26 @@ class App:
         weeks = self.weeks(c)
         week = week if week in weeks else weeks[-1]
         snap = digest.latest_edition(c, week, published_only=True) or digest.latest_edition(c, week)
-        items = c.execute("SELECT ai.stratum, r.*, rs.status, rs.near_miss, (SELECT GROUP_CONCAT(topic) FROM "
-                          "assignment a WHERE a.record_id=r.record_id) AS topics FROM audit_item ai JOIN record r ON "
-                          "r.record_id=ai.record_id LEFT JOIN record_status rs ON rs.record_id=r.record_id WHERE "
-                          "ai.snapshot_id=? ORDER BY ai.stratum, r.source", (snap["snapshot_id"],)).fetchall()
+        items = c.execute("SELECT ai.stratum, sm.source, sm.record_id, sm.status, sm.near_miss, sm.record_json, "
+                          "(SELECT GROUP_CONCAT(topic) FROM snapshot_assignment sa WHERE sa.snapshot_id=sm.snapshot_id "
+                          "AND sa.record_id=sm.record_id AND sa.origin='rule') AS topics FROM audit_item ai JOIN "
+                          "snapshot_member sm ON sm.snapshot_id=ai.snapshot_id AND sm.record_id=ai.record_id WHERE "
+                          "ai.snapshot_id=? ORDER BY ai.stratum, sm.source", (snap["snapshot_id"],)).fetchall()
+        unresolved = c.execute("SELECT COUNT(*) FROM snapshot_member WHERE snapshot_id=? AND COALESCE(near_miss,'')!=''",
+                               (snap["snapshot_id"],)).fetchone()[0]
         lis = "".join(f'<li class="quote"><div class="qmeta"><span class="chip">{e(i["stratum"])}</span> '
                       f'<a href="/record/{e(i["record_id"])}">{e(i["record_id"])}</a> · {e(config.SOURCE_LABEL[i["source"]])}'
                       f' · automatic: <b>{e(i["topics"] or STATUS_LABEL.get(i["status"], i["status"]))}</b>'
                       f'{" (partial: " + e(i["near_miss"]) + ")" if i["near_miss"] else ""}</div>'
-                      f'<blockquote>{e(i["text"]) or "<span class=muted>(empty)</span>"}</blockquote></li>' for i in items)
+                      f'<blockquote>{e(json.loads(i["record_json"] or "{}").get("text")) or "<span class=muted>(empty)</span>"}'
+                      f'</blockquote></li>' for i in items)
         minutes = len(items) * config.AUDIT_MINUTES_PER_RECORD
-        body = (f'<h1>Audit queue · week {e(week)}</h1><p>{len(items)} records × {config.AUDIT_MINUTES_PER_RECORD} min '
-                f'= {minutes:.0f} min of analyst time (budget {config.AUDIT_BUDGET_PER_WEEK} records = '
+        body = (f'<h1>Audit queue · week {e(week)}, edition {snap["edition"]}</h1>'
+                f'<p class="muted">Unresolved automatically this week: {unresolved} sampled records with partial evidence. '
+                f'In the human queue: {len(items)} records (all strata). The two numbers are kept apart: the queue is '
+                f'capped by the analyst budget, the unresolved volume is not.</p>'
+                f'<p>{len(items)} records × {config.AUDIT_MINUTES_PER_RECORD} min '
+                f'= {minutes:.0f} min of analyst time, assumed rate, not measured (budget {config.AUDIT_BUDGET_PER_WEEK} records = '
                 f'{config.AUDIT_BUDGET_PER_WEEK * config.AUDIT_MINUTES_PER_RECORD / 60:.0f} h). Three strata per '
                 f'source: partial-evidence records, a random draw of assigned records (finds confident mistakes) and '
                 f'a random draw of unassigned ones (finds misses). Open a record to correct it.</p>'
@@ -388,8 +483,8 @@ class App:
                      f'<td><span class="dec {d["decision"]}">{e(d["decision"])}</span></td><td>{e(d["reason"])}</td>'
                      f'<td>{e(d["lead"])}</td></tr>' for d in rows)
         body = ('<h1>Decision log</h1><p class="muted">Every decision is keyed to the digest edition and the evidence '
-                'the lead saw.</p>' + (f'<table class="log"><tr><th>When</th><th>Digest</th><th>Topic</th><th>Source</th>'
-                                       f'<th>Decision</th><th>Reason</th><th>Lead</th></tr>{tr}</table>'
+                'the lead saw.</p>' + (f'<div class="tablewrap"><table class="log"><tr><th>When</th><th>Digest</th><th>Topic</th><th>Source</th>'
+                                       f'<th>Decision</th><th>Reason</th><th>Lead</th></tr>{tr}</table></div>'
                                        if tr else '<p>No decisions recorded yet.</p>'))
         return self.page("Decisions", body, "decisions")
 
@@ -398,7 +493,10 @@ class App:
         b = c.execute("SELECT * FROM import_batch").fetchall()
         brows = "".join(f'<tr><td>{e(x["file"])}</td><td>{x["rows_read"]:,}</td><td>{x["rows_loaded"]:,}</td>'
                         f'<td>{x["rows_duplicate"]}</td><td>{x["rows_quarantined"]}</td><td>{x["rows_repaired"]}</td>'
-                        f'<td>{e(x["cutoff"])}</td><td class="mono">{e(x["sha256"][:16])}…</td></tr>' for x in b)
+                        f'<td>{e((x["coverage_start"] or "")[:10])} to {e((x["coverage_end"] or "")[:10])} '
+                        f'<span class="muted small">(end exclusive; {e(x["coverage_declared_by"])})</span></td>'
+                        f'<td>{e(x["cutoff"])}</td><td>{e(x["imported_at"])}</td>'
+                        f'<td class="mono">{e(x["sha256"][:16])}…</td></tr>' for x in b)
         q = c.execute("SELECT source, reason, COUNT(*) n FROM quarantine GROUP BY 1,2").fetchall()
         qrows = "".join(f"<li>{e(x['source'])}: {e(x['reason'])} — {x['n']}</li>" for x in q)
         vs = c.execute("SELECT source, version_status, COUNT(*) n FROM record GROUP BY 1,2 ORDER BY 1,3 DESC").fetchall()
@@ -409,10 +507,10 @@ class App:
                    '<p class="muted">No evaluation results yet: run <code>python evaluation/evaluate.py</code>.</p>')
         fails = (f'<details><summary>Known failures, grouped by cause</summary><pre class="md">'
                  f'{e(fail_md.read_text(encoding="utf-8"))}</pre></details>' if fail_md.exists() else "")
-        body = (f'<h1>Data & evaluation</h1><h2>Import</h2><table class="log"><tr><th>File</th><th>Read</th><th>Loaded'
-                f'</th><th>Duplicates dropped</th><th>Quarantined</th><th>Repaired</th><th>Cutoff</th><th>SHA-256</th>'
-                f'</tr>{brows}</table><p>Quarantine reasons:</p><ul>{qrows or "<li>none</li>"}</ul>'
-                f'<p>Release join:</p><ul>{vrows}</ul><h2>Frozen test set and pilot</h2>{results}{fails}')
+        body = (f'<h1>Data & evaluation</h1><h2>Import</h2><div class="tablewrap"><table class="log"><tr><th>File</th><th>Read</th><th>Loaded'
+                f'</th><th>Duplicates dropped</th><th>Quarantined</th><th>Repaired</th><th>Declared coverage</th>'
+                f'<th>Last record</th><th>Imported</th><th>SHA-256</th></tr>{brows}</table></div><p>Quarantine reasons:</p><ul>{qrows or "<li>none</li>"}</ul>'
+                f'<p>Release join:</p><ul>{vrows}</ul><h2>Evaluation: fresh test v2, consumed test v1, pilot</h2>{results}{fails}')
         return self.page("Data & evaluation", body, "data")
 
     def search_page(self, q: str) -> str:
@@ -500,7 +598,8 @@ def make_handler(app: App):
                     return self._redirect(f"/week/{urllib.parse.quote(qs.get('week', ''))}")
                 m = re.fullmatch(r"/week/(\d{4}-\d\d-\d\d)", p)
                 if m:
-                    return self._send(200, app.digest_page(m.group(1)).encode())
+                    ed = int(qs["edition"]) if qs.get("edition", "").isdigit() else None
+                    return self._send(200, app.digest_page(m.group(1), ed).encode())
                 m = re.fullmatch(r"/week/(\d{4}-\d\d-\d\d)/topic/([a-z_]+)", p)
                 if m:
                     ed = int(qs["edition"]) if qs.get("edition", "").isdigit() else None

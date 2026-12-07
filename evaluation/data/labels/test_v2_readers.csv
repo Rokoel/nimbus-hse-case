@@ -1,0 +1,801 @@
+record_id,source,reader_1,topics_1,residual_1,note_1,reader_2,topics_2,residual_2,note_2,agree
+ch9bbe397,chat,D,,other_issue,"parking session failed, no hang/money taken: exclusion",E,,other_issue,parking session failed; no hang/pending/money held stated,topics+residual
+cha7bf8b5,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch2659519,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv4ab7e16,review,D,,empty,,E,,empty,,topics+residual
+rv9b554c8,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvdb5baad,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv1a0e28d,review,D,,other_issue,,E,,other_issue,,topics+residual
+chb7ecc5a,chat,D,,other_issue,bank transfer excluded from payment_stuck,E,,other_issue,,topics+residual
+chc552869,chat,D,cashback_missing,,pending-cashback question plus complaint (v1.1),E,cashback_missing,,pending question with explicit dissatisfaction (v1.1),topics+residual
+rv0f88298,review,D,,other_issue,,E,,other_issue,,topics+residual
+chfaed43a,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chc4c3322,chat,D,,other_issue,support not answering is a concrete problem,E,,other_issue,no support answer is concrete,topics+residual
+ch5994d41,chat,D,,no_issue,,E,,no_issue,,topics+residual
+chc6f74f9,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv38a445b,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+ch526a4ee,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv5233a6d,review,D,,other_issue,,E,,other_issue,,topics+residual
+chbe88c51,chat,D,,no_issue,,E,,no_issue,,topics+residual
+cha4be3ce,chat,D,,no_issue,"information question, not a moved feature",E,home_navigation,,where-question about an app feature,no
+ch4381223,chat,D,,other_issue,double charge without frozen payment,E,,other_issue,double renewal not caused by frozen payment,topics+residual
+rvfd9f679,review,D,,vague,,E,,vague,,topics+residual
+ch81847d3,chat,D,cashback_missing,,,E,cashback_missing,,,topics+residual
+ch9a03ff9,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv7fdd939,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch4a0fd62,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv43daa7f,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch71870e5,chat,D,,other_issue,search quality excluded from home_navigation,E,,other_issue,search quality excluded from navigation,topics+residual
+ch4d99e41,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv249e0ba,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv6fbe90d,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch0df1199,chat,D,home_navigation,,,E,home_navigation,,,topics+residual
+rv8d00b1c,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv38a2cc1,review,D,,empty,,E,,empty,,topics+residual
+ch1a86d02,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv2f92b47,review,D,,no_issue,,E,,no_issue,,topics+residual
+che590769,chat,D,,other_issue,support failed to resolve; treated as concrete support problem,E,,other_issue,unresolved support complaint,topics+residual
+rvb923dbc,review,D,payment_stuck,,payment lost with money taken,E,payment_stuck,,money taken but payment lost,topics+residual
+ch4e340fe,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch71798b5,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv5cacd45,review,D,,no_issue,,E,,no_issue,,topics+residual
+cha373901,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv906f265,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvb8118aa,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv92e1e3d,review,D,,other_issue,"scanner failure, no payment hung",E,,other_issue,,topics+residual
+chfc420f6,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch93abe79,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv9776d40,review,D,,other_issue,search quality excluded,E,,other_issue,search quality excluded from navigation,topics+residual
+rv8fc05da,review,D,,empty,,E,,empty,,topics+residual
+rv7ddf339,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch6a67a28,chat,D,,no_issue,,E,,no_issue,how-to customisation excluded,topics+residual
+chab3ab7a,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv7bd82b8,review,D,,no_issue,feature wish,E,,no_issue,,topics+residual
+cha9e05d5,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch9280792,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv1890446,review,D,payment_stuck,,named insurance purchase went through after wait (v1.1),E,payment_stuck,,went through in end follows named insurance purchase,topics+residual
+rv1eddda9,review,D,cashback_rules,,less cashback = cut; parking failure not stuck,E,cashback_rules,,less cashback = cut,topics+residual
+rv52acb9c,review,D,,empty,,E,,empty,,topics+residual
+chb4542c5,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch61d0993,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch794d771,chat,D,,no_issue,,E,,no_issue,,topics+residual
+cha6852e2,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv18aae68,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvc704304,review,D,,no_issue,,E,,no_issue,,topics+residual
+chbea4bd4,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch7e45009,chat,D,,other_issue,,E,,other_issue,purchase done; activation failure not a hang,topics+residual
+ch877f2d0,chat,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+rv4b4eaf9,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch29a1b88,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch9852abf,chat,D,,other_issue,,E,,other_issue,referral pending excluded,topics+residual
+rv3137075,review,D,,no_issue,no problem or unhappiness stated in text,E,,no_issue,bare digit; no problem stated,topics+residual
+ch5c46e42,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv76edd05,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv7f8512c,review,D,,other_issue,,E,,other_issue,,topics+residual
+rv76f003e,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv7611465,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvd21855e,review,D,,other_issue,,E,,other_issue,,topics+residual
+rv6f85aff,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch599f085,chat,D,,other_issue,double charge without frozen payment,E,,other_issue,double renewal not caused by frozen payment,topics+residual
+ch1ab8da5,chat,D,,no_issue,,E,,no_issue,,topics+residual
+cha1f5ac7,chat,D,home_navigation,,,E,home_navigation,,cannot find how to pay in new design,topics+residual
+ch301da38,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv44237e4,review,D,,no_issue,,E,,no_issue,,topics+residual
+chdd87625,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rvb85c575,review,D,,other_issue,,E,,other_issue,,topics+residual
+ch3a0b99c,chat,D,,other_issue,,E,,other_issue,no support answer is concrete,topics+residual
+rv2172789,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv96eb01d,review,D,cashback_rules,,failed pay attempts give no hang evidence,E,cashback_rules,,failed biller attempts without hang not payment_stuck,topics+residual
+ch59569bb,chat,D,,no_issue,,E,,no_issue,,topics+residual
+chef71ee4,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch6c40746,chat,D,,other_issue,,E,,other_issue,referral pending excluded,topics+residual
+rv832265c,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+rv8ea467d,review,D,,other_issue,,E,,other_issue,,topics+residual
+rv7c5146d,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+rv2cb1ec6,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv2784977,review,D,,other_issue,,E,,other_issue,,topics+residual
+rvf8828aa,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv57171d4,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv6ec8c40,review,D,cashback_missing,,,E,cashback_missing,,,topics+residual
+che04eacd,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvc8b82b6,review,D,,no_issue,,E,,no_issue,,topics+residual
+chb0441ed,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch848fb41,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv8ef7dca,review,D,,no_issue,,E,,no_issue,,topics+residual
+rva42c33c,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvf4a76bd,review,D,,other_issue,,E,,other_issue,,topics+residual
+chab2f0b3,chat,D,cashback_missing,,pending-cashback question plus complaint (v1.1),E,cashback_missing,,pending question with explicit dissatisfaction (v1.1),topics+residual
+chac44886,chat,D,,other_issue,referral bonus excluded,E,,other_issue,,topics+residual
+ch6b13d12,chat,D,cashback_missing;cashback_rules,,"not credited, and much lower than a year ago",E,cashback_missing;cashback_rules,,not credited + lower than a year ago,topics+residual
+rvf787709,review,D,,other_issue,,E,,other_issue,slow support reply is concrete,topics+residual
+ch072d071,chat,D,cashback_missing,,,E,cashback_missing,,,topics+residual
+ch8d4f73a,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rvc224c7c,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+rv9942dbb,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvad8a344,review,D,,other_issue,,E,,other_issue,,topics+residual
+rvb26e014,review,D,,empty,,E,,empty,,topics+residual
+chb37896f,chat,D,,other_issue,,E,,other_issue,purchase done; activation failure not a hang,topics+residual
+rvc1c8067,review,D,,no_issue,,E,,no_issue,,topics+residual
+che117892,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch75a00e8,chat,D,,other_issue,"card payment fails, no hang or hold",E,,other_issue,,topics+residual
+rv7515697,review,D,,other_issue,,E,,other_issue,,topics+residual
+chd399553,chat,D,,other_issue,support failed to resolve; treated as concrete support problem,E,,other_issue,unresolved support complaint,topics+residual
+ch1fb85cd,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch7b2ad32,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv27d3f64,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+ch798c731,chat,D,,other_issue,"card payment fails, no hang or hold",E,,other_issue,,topics+residual
+rv2bb576f,review,D,,other_issue,,E,,other_issue,,topics+residual
+ch2e5c4ca,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch7182426,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvb075ee7,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv01bdbc9,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv7b32f4a,review,D,,other_issue,went-through-in-the-end with no payment named,E,,other_issue,went through in the end with no payment named,topics+residual
+ch342439f,chat,D,payment_stuck,,"payment returned after a week: money taken, not completed",E,payment_stuck,,returned after a week implies money held,topics+residual
+ch6a51198,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch29dcd3f,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch62c47d9,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch947019a,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch912a9c3,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chc6597c0,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvaca2429,review,D,,other_issue,,E,,other_issue,,topics+residual
+rv0649b0d,review,D,,vague,,E,,vague,,topics+residual
+ch7f4808f,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch609dcf3,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv1fdbb78,review,D,,other_issue,redesign blame excluded; failed attempts not a hang,E,,other_issue,redesign blame; failed payment without hang,topics+residual
+rvd856405,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch97f9fae,chat,D,cashback_missing;payment_stuck,,payment returned after a week counted as stuck,E,payment_stuck;cashback_missing,,returned after a week implies money held,topics+residual
+rv89e30d6,review,D,,no_issue,feature wish,E,,no_issue,,topics+residual
+chb711239,chat,D,cashback_missing,,pending-cashback question plus complaint (v1.1),E,cashback_missing,,pending question plus complaint about owed money (v1.1),topics+residual
+ch6c1128d,chat,D,payment_stuck,,money held for purchase (v1.1),E,payment_stuck,,in-app purchase with money held,topics+residual
+rv172fbb7,review,D,,no_issue,,E,,no_issue,,topics+residual
+chb95d4a4,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chae7bc10,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chd6a6ce5,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv0752120,review,D,,empty,,E,,empty,,topics+residual
+rvbc8581d,review,D,cashback_rules,,rules changed quietly (topic 4 include),E,cashback_rules,,rules changed quietly is listed include,topics+residual
+ch3b0ca18,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chacc6ebd,chat,D,home_navigation,,,E,home_navigation,,,topics+residual
+ch9dd6a75,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv8b5a07c,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv7b7b439,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv9a5f1b9,review,D,,no_issue,,E,,no_issue,,topics+residual
+chd9d1210,chat,D,,other_issue,search quality excluded from home_navigation,E,,other_issue,search quality excluded from navigation,topics+residual
+rv536b4e2,review,D,,other_issue,"scanner failure, no payment hung",E,,other_issue,QR scanner broken; no hang,topics+residual
+rv9889723,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvdceaad2,review,D,,vague,,E,,vague,,topics+residual
+rv8aa0c34,review,D,,other_issue,,E,,other_issue,support failure is concrete,topics+residual
+chab8796c,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch0cd3ae8,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch50e9af3,chat,D,,vague,,E,,vague,,topics+residual
+rvaf95b73,review,D,cashback_rules,,sarcasm rule,E,cashback_rules,,sarcasm counts,topics+residual
+chd634af1,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv003a3fd,review,D,,vague,,E,,vague,,topics+residual
+rv8c0cdd0,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch1bdbc5f,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv5edb4d4,review,D,,no_issue,,E,,no_issue,,topics+residual
+chebe9906,chat,D,,other_issue,"card payment fails, no hang or hold",E,,other_issue,failed payment with no hang/money held,topics+residual
+rv4bac1cc,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch3d08bb4,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv7c3cfb1,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch1367fc1,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch4ae09fd,chat,D,home_navigation,,where a settings screen lives (include),E,home_navigation,,where-question about settings screen,topics+residual
+cha1e4411,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv39c1b46,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch82ae6ce,chat,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+chabdab06,chat,D,,other_issue,,E,,other_issue,scanner error; no payment hang,topics+residual
+ch1785f86,chat,D,,other_issue,double charge without frozen payment,E,,other_issue,double renewal not caused by frozen payment,topics+residual
+rv35595c7,review,D,cashback_rules,,,E,cashback_rules,,lower than usual for same spending,topics+residual
+ch8f4d663,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch9d3e3a7,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvdf6b421,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch7e52deb,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch4908a16,chat,D,home_navigation,,where a settings screen lives (include),E,home_navigation,,where-question about settings screen,topics+residual
+rve3b9ee6,review,D,,empty,,E,,empty,,topics+residual
+rv17543ea,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch1f0e71a,chat,D,,other_issue,went-through-in-the-end not tied to a named payment,E,,other_issue,went through in the end with no payment named,topics+residual
+chb9b45c0,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv938e488,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch991412c,chat,D,,other_issue,,E,,other_issue,failed payment with no hang/money held,topics+residual
+rv3145ccb,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvcf360e8,review,D,,vague,,E,,vague,,topics+residual
+rv4f4e586,review,D,,other_issue,,E,,other_issue,app getting heavier = performance problem,topics+residual
+ch7a31c41,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv8c1a168,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv165641a,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+chc7b807b,chat,D,,no_issue,,E,,no_issue,,topics+residual
+chdcfdea1,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch188751d,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv496e7cd,review,D,,no_issue,,E,,no_issue,,topics+residual
+chf1cdfdb,chat,D,cashback_missing;cashback_rules,,"no fuel cashback, plus change without warning",E,cashback_missing,,nobody warned too weak alone for rules,no
+ch662c48f,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chf30dcdc,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv1a9d5c6,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+rv0708499,review,D,,empty,,E,,empty,,topics+residual
+rvd65768f,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvb66fc75,review,D,,empty,,E,,empty,,topics+residual
+rv030e7b5,review,D,,empty,,E,,empty,,topics+residual
+ch6a49719,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv095e7ce,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch2454e61,chat,D,,other_issue,"plan change delay, not a stuck payment",E,,other_issue,plan change delay; not a hung payment,topics+residual
+rv876c94b,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+rv69944ff,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv37b4975,review,D,,vague,,E,,vague,,topics+residual
+rvbf0f052,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+rvd81ac5b,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv9aeb6cd,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch3fa1aee,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch1342959,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rve639928,review,D,,vague,"bare negative interjection, no detail",E,,vague,single word expressing dismay,topics+residual
+ch68a31f1,chat,D,,no_issue,,E,,no_issue,,topics+residual
+chb0a0a8f,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvcd42a8e,review,D,,other_issue,,E,,other_issue,data balance; not cashback,topics+residual
+rv5dc6a4c,review,D,cashback_missing,,,E,cashback_missing,,,topics+residual
+ch8e4832d,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv3a027e3,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv2948b15,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv42c6a27,review,D,,other_issue,,E,,other_issue,,topics+residual
+rve73c3b0,review,D,,no_issue,,E,,no_issue,,topics+residual
+chc64611f,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch8a3a02e,chat,D,payment_stuck;cashback_missing,,,E,payment_stuck;cashback_missing,,,topics+residual
+ch985bbf8,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch2fe3eab,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chd600bdf,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chbc83ea4,chat,D,cashback_rules,,wants old conditions back; transfer excluded,E,cashback_rules,,wants old conditions back; transfer excluded,topics+residual
+rv69062cf,review,D,,no_issue,,E,,no_issue,,topics+residual
+chc87fc7c,chat,D,,other_issue,,E,,other_issue,slow support reply is concrete,topics+residual
+rv056e624,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv92b5bff,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+chfd5e34e,chat,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+ch8dc0be3,chat,D,,other_issue,referral bonus excluded,E,,other_issue,,topics+residual
+rvebdfffd,review,D,,other_issue,,E,,other_issue,transfer to person excluded,topics+residual
+rv0c68c72,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch624ccc8,chat,D,,other_issue,"parking session failed, no hang/money taken: exclusion",E,,other_issue,parking session failed; no hang/pending/money held stated,topics+residual
+ch7f5af1c,chat,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+chf0e1052,chat,D,,other_issue,,E,,other_issue,no support answer is concrete,topics+residual
+rvd8170eb,review,D,,other_issue,,E,,other_issue,,topics+residual
+cha4f220a,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv4b8d545,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch4e2565d,chat,D,,other_issue,transfer to person excluded,E,,other_issue,transfer to person excluded,topics+residual
+ch87bd870,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rvde628a6,review,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+rv0f9f3ec,review,D,,empty,,E,,empty,,topics+residual
+ch23ab4af,chat,D,cashback_missing,,workaround line alone is not navigation,E,cashback_missing,,,topics+residual
+che8313ff,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv9565172,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+rv96e6c4f,review,D,,vague,,E,,vague,cannot pay with no detail,topics+residual
+rv2e08f9f,review,D,,other_issue,,E,,other_issue,,topics+residual
+rv54da896,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+rveb8186a,review,D,,other_issue,,E,,other_issue,,topics+residual
+ch3f08a95,chat,D,cashback_missing;cashback_rules,,"not credited, plus change without warning",E,cashback_missing,,nobody warned too weak alone for rules,no
+rvb989cd9,review,D,,empty,,E,,empty,,topics+residual
+chd455785,chat,D,,other_issue,,E,,other_issue,purchase done; activation failure not a hang,topics+residual
+rv2246191,review,D,,no_issue,,E,,no_issue,,topics+residual
+chd861a6a,chat,D,cashback_missing,,pending-cashback question plus complaint (v1.1),E,cashback_missing,,pending question plus complaint about owed money (v1.1),topics+residual
+ch6f50973,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv27ab1e0,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch1e0eb22,chat,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+ch7a57464,chat,D,,other_issue,,E,,other_issue,,topics+residual
+chf0ee557,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv7d96a5a,review,D,,other_issue,,E,,other_issue,,topics+residual
+rved8bc62,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvca39697,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch91e8baf,chat,D,,no_issue,,E,,no_issue,,topics+residual
+che5df93b,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvba565a4,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+ch5396098,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvb4a1ad1,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv29c7ee0,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+ch239e911,chat,D,,no_issue,"information question, not a moved feature",E,home_navigation,,where-question about an app feature,no
+rvfa0623f,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch069f8ac,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rvd03db43,review,D,,other_issue,,E,,other_issue,,topics+residual
+che579de7,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rvf4382b6,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch83319db,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvafb147a,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+ch5cd780b,chat,D,home_navigation,,,E,home_navigation,,where-is question about app feature,topics+residual
+chae59c8d,chat,D,,other_issue,welcome bonus complaint is Growth,E,,other_issue,welcome bonus excluded from cashback topics,topics+residual
+rv60db546,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch3857101,chat,D,,vague,,E,,vague,,topics+residual
+chae513dd,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv5e95867,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvcb65ff8,review,D,home_navigation,,irony about finding pay button,E,home_navigation,,irony about finding pay button,topics+residual
+ch1253623,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch9fea874,chat,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+ch6d44c65,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rvf079381,review,D,,vague,,E,,vague,,topics+residual
+chddd79c6,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv2e58ae8,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv1a36cbb,review,D,,no_issue,,E,,no_issue,,topics+residual
+chb466353,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rvd27eb3b,review,D,,other_issue,redesign blame without navigation problem excluded,E,,other_issue,redesign blamed for other fault,topics+residual
+rv36de29a,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvc19438b,review,D,,empty,,E,,empty,,topics+residual
+cha0f3015,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rveda4063,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+rv24097c8,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+ch4688e8b,chat,D,home_navigation,,,E,home_navigation,,,topics+residual
+ch946175b,chat,D,,no_issue,"pending-cashback question, no complaint stated",E,,no_issue,pending cashback question without complaint,topics+residual
+chcbdd3a6,chat,D,home_navigation,,,E,home_navigation,,,topics+residual
+ch489e8f9,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch49a534b,chat,D,payment_stuck,,"payment returned after a week: money taken, not completed",E,payment_stuck,,returned after a week implies money held,topics+residual
+ch3195c5f,chat,D,,no_issue,feature wish,E,,no_issue,,topics+residual
+ch3de496a,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv541d5c4,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv1ffe6fc,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv3c00e12,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch83aa902,chat,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+rv3e48faa,review,D,,other_issue,,E,,other_issue,,topics+residual
+rv07424f4,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvd78335f,review,D,,no_issue,,E,,no_issue,,topics+residual
+chae4f4d3,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv1becc57,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv33c0ebc,review,D,,other_issue,,E,,other_issue,,topics+residual
+rv92f863e,review,D,,no_issue,,E,,no_issue,,topics+residual
+rv4bd21f3,review,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+rvc765a08,review,D,,vague,"paying slower, no cause given",E,,vague,paying slower; issue not named,topics+residual
+che5d345a,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv3c8bef2,review,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+chc006c74,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rve077d05,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+chfd23fcf,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch4a03684,chat,D,,other_issue,,E,,other_issue,bot failure concrete support problem,topics+residual
+rvfaa6d3b,review,D,,empty,,E,,empty,,topics+residual
+chd203de0,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch1008826,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch87277c1,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch33cd136,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv082bf01,review,D,,other_issue,transfer to person excluded,E,,other_issue,transfer to person excluded from payment_stuck,topics+residual
+rvccf3f51,review,D,,other_issue,,E,,other_issue,could not pay with no hang/pending,topics+residual
+chdbbddcb,chat,D,,no_issue,,E,,no_issue,,topics+residual
+cha570946,chat,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+rvac95ce1,review,D,,empty,,E,,empty,,topics+residual
+chfc55462,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch8662650,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rv1cfecd9,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch84c8312,chat,D,cashback_missing;cashback_rules,,,E,cashback_missing;cashback_rules,,,topics+residual
+chceafc54,chat,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+ch341379d,chat,D,cashback_rules,,lower than usual = rules; transfer excluded,E,cashback_rules,,transfer excluded; cashback lower than usual,topics+residual
+rv1f290ac,review,D,,vague,,E,,vague,negative emoji only,topics+residual
+che21daba,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rvabaade7,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch3c41ca6,chat,D,cashback_missing,,pending-cashback question plus complaint (v1.1),E,cashback_missing,,pending question plus not what was promised (v1.1),topics+residual
+rv070a886,review,D,,no_issue,,E,,no_issue,,topics+residual
+chdae3b02,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv647d560,review,D,,no_issue,,E,,no_issue,,topics+residual
+ch9bb16e2,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv924e09c,review,D,home_navigation,,irony about finding pay button,E,home_navigation,,irony about finding pay button,topics+residual
+chb06eb2f,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rvd1bdb59,review,D,,empty,,E,,empty,,topics+residual
+chb4dbe2e,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch6828f21,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch528783e,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch50f5820,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv807b5fc,review,D,,no_issue,,E,,no_issue,,topics+residual
+cha0c1cdf,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rve4ae43f,review,D,cashback_rules,,,E,cashback_rules,,,topics+residual
+rvefad75a,review,D,,other_issue,,E,,other_issue,,topics+residual
+ch8fafcbd,chat,D,,other_issue,,E,,other_issue,slow support reply is concrete,topics+residual
+rva5b3d4f,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+rv257970f,review,D,,empty,,E,,empty,,topics+residual
+rva54ff66,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvc81ee0c,review,D,,other_issue,,E,,other_issue,purchase completed; activation failure not a hang,topics+residual
+ch4a2ac8d,chat,D,,other_issue,referral bonus excluded,E,,other_issue,,topics+residual
+chba1c3a0,chat,D,payment_stuck,,,E,payment_stuck,,,topics+residual
+rvd2d72dc,review,D,home_navigation,,,E,home_navigation,,,topics+residual
+rv4580243,review,D,,no_issue,,E,,no_issue,,topics+residual
+chdc36c63,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch960268f,chat,D,,other_issue,,E,,other_issue,,topics+residual
+rva75955e,review,D,,other_issue,,E,,other_issue,,topics+residual
+che526a8d,chat,D,cashback_missing;cashback_rules,,"not credited, and lower than usual",E,cashback_missing;cashback_rules,,lower than usual + purchase cashback not credited,topics+residual
+chc784fd4,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rva795b26,review,D,,no_issue,,E,,no_issue,,topics+residual
+rvfc51769,review,D,cashback_rules,,,E,cashback_rules,,category removed; lower because of rules,topics+residual
+chf65f5ca,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch7b94c7b,chat,D,,other_issue,,E,,other_issue,,topics+residual
+ch42bf069,chat,D,,no_issue,,E,,no_issue,,topics+residual
+ch30c332c,chat,D,,other_issue,,E,,other_issue,failed payment with no hang/money held,topics+residual
+ch32aafbb,chat,D,,no_issue,,E,,no_issue,,topics+residual
+rv3499c27,review,D,cashback_rules,,,E,cashback_rules,,sarcasm + lower than usual,topics+residual
+rv63f77fb,review,D,,other_issue,,E,,other_issue,support delay is a concrete problem outside topics,topics+residual
+ch3c346e0,chat,D,,other_issue,"scanner failure, no payment hung",E,,other_issue,QR scanner fails to start; no hang or pending,topics+residual
+rv21c29b4,review,F,,no_issue,feature wish,G,,no_issue,feature wish,topics+residual
+ch9e36223,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv82bcd14,review,F,cashback_rules,,cashback worse now = rules complaint; slower paying not a hang,G,cashback_rules,,cashback a joke now = devalued programme,topics+residual
+rv589a16c,review,F,,other_issue,scanner not opening is not a hung payment,G,,other_issue,scanner fails to open; no hang/pending/money held,topics+residual
+ch97695a4,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch4260fe6,chat,F,,other_issue,plan change not applied; no payment hang,G,,other_issue,plan change not applied; not a stuck payment,topics+residual
+rvd163496,review,F,,other_issue,search quality excluded from navigation,G,,other_issue,search quality exclusion,topics+residual
+rv6c064bf,review,F,,no_issue,,G,,no_issue,,topics+residual
+chf77c277,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rva9640b5,review,F,home_navigation,,irony plus saved billers disappeared (v1.1),G,home_navigation,,irony + disappeared saved billers (v1.1),topics+residual
+che25cbd1,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv209d8b2,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv1c0610c,review,F,,vague,,G,,vague,,topics+residual
+rve31e183,review,F,,no_issue,,G,,no_issue,,topics+residual
+chfbf1e40,chat,F,,other_issue,,G,,other_issue,chat closed without answer: concrete support issue,topics+residual
+chcf65a2b,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch6695971,chat,F,,other_issue,referral pending excluded,G,,other_issue,referral pending exclusion,topics+residual
+rv2694f41,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch090ae23,chat,F,,other_issue,bot failure stated,G,,other_issue,bot failure: concrete support issue,topics+residual
+rvbe4debb,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+rv6f1aad3,review,F,payment_stuck,,money taken payment lost (v1.1),G,payment_stuck,,payment lost with money taken,topics+residual
+rv69fc5fc,review,F,,other_issue,fees,G,,other_issue,fees,topics+residual
+rved41be4,review,F,,empty,,G,,empty,,topics+residual
+rvf2806f5,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch84be6bf,chat,F,,other_issue,data balance not cashback,G,,other_issue,,topics+residual
+rv78fe4ca,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch2b676b5,chat,F,payment_stuck,,failed but money held (v1.1),G,payment_stuck,,failed payment with money held (v1.1),topics+residual
+ch6d71430,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv33e5f9b,review,F,,no_issue,feature wish,G,,no_issue,feature wish,topics+residual
+rv29d7ac8,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch0dbbcce,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch779f584,chat,F,,other_issue,pack activation failure not payment hang,G,,other_issue,purchase completed but not activated; no hang,topics+residual
+ch411e77f,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rvd9aa6d2,review,F,,empty,,G,,empty,,topics+residual
+chfbce325,chat,F,,other_issue,bank transfer excluded,G,,other_issue,bank transfer exclusion,topics+residual
+ch6522f3c,chat,F,,other_issue,plastic card delivery,G,,other_issue,plastic card delivery exclusion,topics+residual
+ch1924075,chat,F,,no_issue,,G,,no_issue,,topics+residual
+chfde869f,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rvb3821bb,review,F,,vague,,G,,vague,,topics+residual
+rvf546b8d,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch1b5ee99,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv61a9b93,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv8c068c4,review,F,,no_issue,,G,,no_issue,,topics+residual
+chc248a5d,chat,F,,no_issue,,G,,no_issue,how-to question,topics+residual
+rv158fec3,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch5982de0,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv6ac36a1,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv304b931,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv72bfec0,review,F,,other_issue,could not pay without hang stated,G,,other_issue,,topics+residual
+rv2520617,review,F,,empty,,G,,empty,,topics+residual
+rvdefa5c4,review,F,,other_issue,failed payment no hang; redesign blame rule,G,,other_issue,gave up paying; no hang or finding problem stated,topics+residual
+rv9a9a4f3,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv10598e0,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv845f260,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch1516716,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv1130feb,review,F,,no_issue,praise,G,,no_issue,,topics+residual
+rvf005250,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+rv6073ee0,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv66f2e65,review,F,cashback_rules,,,G,cashback_rules,,,topics+residual
+rvdf4cf6d,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch57581a2,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv47527b7,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv1f0f22e,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch19c4589,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch0cca204,chat,F,,other_issue,double billing without frozen payment,G,,other_issue,double charge without frozen first payment,topics+residual
+rva84bc3f,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvb83bbe5,review,F,,no_issue,,G,,no_issue,,topics+residual
+rve5a3b90,review,F,,no_issue,,G,,no_issue,,topics+residual
+chb993508,chat,F,,other_issue,went through in end refers to claim not payment,G,,other_issue,went through in the end; claim form is not a payment,topics+residual
+rv72d1bc7,review,F,,other_issue,redesign blame rule; scanner fault,G,,other_issue,redesign blame exclusion; scanner fails to open,topics+residual
+ch3a39d36,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv8f5926d,review,F,cashback_rules,,instead of the usual = rules positive,G,cashback_rules,,lower than usual for same spending,topics+residual
+rv9ce6b92,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+ch1cd9813,chat,F,cashback_missing,,,G,cashback_missing,,cashback not credited/short; no rules change stated,topics+residual
+rv6645451,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv30ccbd0,review,F,,vague,angry emoji = unhappy without detail,G,,vague,angry emoji only,topics+residual
+chfc92671,chat,F,,other_issue,workaround on its own excluded,G,,other_issue,,topics+residual
+rv9a8035c,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv991c80a,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch7d65705,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv49357cb,review,F,,vague,,G,,vague,,topics+residual
+rv3907cb7,review,F,,other_issue,,G,,other_issue,,topics+residual
+rvef52ffe,review,F,,empty,,G,,empty,,topics+residual
+rv4149701,review,F,,vague,,G,,vague,,topics+residual
+rv4f9cf29,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch3c5b187,chat,F,,other_issue,transfer excluded,G,,other_issue,transfer processing exclusion,topics+residual
+chfd90daf,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv8cfd424,review,F,,no_issue,,G,,no_issue,,topics+residual
+chb710f28,chat,F,home_navigation,,where a settings screen lives (include),G,home_navigation,,where-question about settings screen,topics+residual
+ch0c0f0f7,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch11e0526,chat,F,payment_stuck,,payee did not receive (v1.1),G,payment_stuck,,payee non-receipt (v1.1),topics+residual
+rvd7a0b80,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvcd3e8ba,review,F,,no_issue,,G,,no_issue,,topics+residual
+chbed56fc,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rva4ae9eb,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvcc34354,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv1682158,review,F,,no_issue,feature wish,G,,no_issue,feature wish,topics+residual
+rv38762a8,review,F,,no_issue,,G,,no_issue,,topics+residual
+che80693c,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rve0f3720,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv6b66ba1,review,F,,no_issue,,G,,no_issue,,topics+residual
+chc4bd0ba,chat,F,,no_issue,,G,,no_issue,,topics+residual
+che07e487,chat,F,,other_issue,,G,,other_issue,,topics+residual
+chb587d77,chat,F,cashback_missing,,not credited; slower paying not a hang,G,cashback_missing,,cashback not credited/short; no rules change stated,topics+residual
+chb129098,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv4a076b8,review,F,,no_issue,,G,,no_issue,,topics+residual
+chcc68800,chat,F,,no_issue,,G,,no_issue,,topics+residual
+ch2435a3b,chat,F,,no_issue,,G,,no_issue,,topics+residual
+ch7811bdc,chat,F,,other_issue,support unanswered,G,,other_issue,no reply from support: concrete support issue,topics+residual
+rv79770bb,review,F,,other_issue,,G,,other_issue,,topics+residual
+ch09fe3ca,chat,F,,other_issue,,G,,other_issue,late reminders are notifications not stuck payment,topics+residual
+ch95d18f3,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv8ae30b1,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch08c2825,chat,F,,no_issue,info question,G,,no_issue,rules question without complaint,topics+residual
+rv8f3d636,review,F,,no_issue,,G,,no_issue,,topics+residual
+chd736a25,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch0295f85,chat,F,,other_issue,transfer to person,G,,other_issue,transfer to wrong number,topics+residual
+ch84b22ca,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch2539f88,chat,F,,no_issue,card freeze how-to,G,,no_issue,,topics+residual
+rveb9a82d,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch419e096,chat,F,,other_issue,,G,,other_issue,,topics+residual
+chf2d041d,chat,F,,no_issue,how-to question,G,,no_issue,,topics+residual
+chf307707,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv14e569f,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch7589474,chat,F,,no_issue,,G,,no_issue,,topics+residual
+chb8d79bd,chat,F,,no_issue,,G,,no_issue,,topics+residual
+chbbc7e13,chat,F,,other_issue,start-up white screen excluded,G,,other_issue,,topics+residual
+cha4f29f4,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv3d8b1c1,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch29c65fd,chat,F,,other_issue,bank transfer excluded,G,,other_issue,bank transfer exclusion,topics+residual
+rv1cd5619,review,F,,vague,mild displeasure no detail,G,,vague,,topics+residual
+rveb22766,review,F,,other_issue,,G,,other_issue,,topics+residual
+ch18aa3a0,chat,F,,other_issue,welcome bonus excluded (Growth),G,,other_issue,welcome bonus exclusion; not-as-promised complaint,topics+residual
+ch69d7e42,chat,F,,no_issue,,G,,no_issue,,topics+residual
+ch4948acc,chat,F,,no_issue,how-to question,G,,no_issue,,topics+residual
+chdb6f2f6,chat,F,,other_issue,,G,,other_issue,transfer processing exclusion,topics+residual
+rvc064cde,review,F,,vague,,G,,vague,,topics+residual
+rvba2c028,review,F,,other_issue,referral bonus excluded,G,,other_issue,referral bonus exclusion,topics+residual
+chfdf2fbc,chat,F,,other_issue,,G,,other_issue,verification pending exclusion,topics+residual
+chf8dfb78,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rvdabefd4,review,F,cashback_rules,,now pennies = much lower than usual,G,cashback_rules,,cashback now pennies = much lower than before,topics+residual
+rv49e0569,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv345bfb1,review,F,,no_issue,,G,,no_issue,,topics+residual
+rve94aa42,review,F,,other_issue,,G,,other_issue,,topics+residual
+ch29b7acf,chat,F,,other_issue,ticket not opening; no payment hang,G,,other_issue,,topics+residual
+rv2b42fc8,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvc93ee10,review,F,,other_issue,,G,,other_issue,slow support reply: concrete support issue,topics+residual
+rv60d11b5,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+rve31d8f2,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch16deef1,chat,F,,other_issue,person transfer excluded,G,,other_issue,person-to-person transfer exclusion,topics+residual
+rv382a247,review,F,,other_issue,,G,,other_issue,,topics+residual
+rv80d8b82,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv075fe69,review,F,payment_stuck,,payee says nothing received (v1.1),G,payment_stuck,,payee non-receipt + named payment (v1.1),topics+residual
+rvb72ff33,review,F,payment_stuck,,payment took days to arrive (v1.1),G,payment_stuck,,slow arrival with late fee (v1.1),topics+residual
+rv87b3122,review,F,,empty,,G,,empty,,topics+residual
+ch669f23c,chat,F,,no_issue,pending cashback question no complaint,G,,no_issue,pending cashback question without complaint,topics+residual
+ch37ceb9d,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rvb7d9bbe,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv6645f4a,review,F,,no_issue,,G,,no_issue,,topics+residual
+checce795,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv92c9b64,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvfb3af1d,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch3a110c3,chat,F,,other_issue,,G,,other_issue,,topics+residual
+chc4da1f8,chat,F,,no_issue,,G,,no_issue,how-to question,topics+residual
+rv4e3fab5,review,F,,other_issue,,G,,other_issue,,topics+residual
+rve8cf49f,review,F,,other_issue,workaround on its own excluded,G,,other_issue,,topics+residual
+ch60e5a29,chat,F,,other_issue,,G,,other_issue,plan change not applied; not a stuck payment,topics+residual
+ch9ea7ebc,chat,F,,no_issue,info question like 'where can I see the new rules',G,,no_issue,where-can-I how-to question,topics+residual
+chf7e3ead,chat,F,payment_stuck,,named QuickPay payment went through in the end (v1.1),G,payment_stuck,,QuickPay named; went through in the end (v1.1),topics+residual
+ch5faa040,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch062fc19,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rva8e89d6,review,F,,other_issue,,G,,other_issue,,topics+residual
+rvf3f57af,review,F,,no_issue,feature wish,G,,no_issue,feature wish,topics+residual
+rvcc9ef50,review,F,,empty,,G,,empty,,topics+residual
+rv94805d4,review,F,cashback_rules,,,G,cashback_rules,,category removed,topics+residual
+rvc2a758b,review,F,cashback_rules,,Nimbus Plus downgrade complaint,G,cashback_rules,,Nimbus Plus complaint,topics+residual
+chf8db642,chat,F,,no_issue,,G,,no_issue,,topics+residual
+ch843559e,chat,F,,other_issue,card payment fails without hang,G,,other_issue,,topics+residual
+ch240bfc1,chat,F,,no_issue,,G,,no_issue,,topics+residual
+ch597f1b9,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rvb119661,review,F,,no_issue,praise,G,,no_issue,,topics+residual
+rv0329d9f,review,F,cashback_rules,,instead of the usual = rules positive,G,cashback_rules,,lower than usual for same spending,topics+residual
+chd33d65c,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch946ea0b,chat,F,,no_issue,,G,,no_issue,how-to question,topics+residual
+rvc2387c1,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvd3bca6c,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv060b0c4,review,F,,vague,,G,,vague,,topics+residual
+rv55496fc,review,F,,other_issue,,G,,other_issue,,topics+residual
+rv2b41c5f,review,F,,other_issue,,G,,other_issue,,topics+residual
+rve6dcb9f,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv952c19a,review,F,,empty,,G,,empty,,topics+residual
+chf9c4fa4,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv03dc438,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvcf9ae51,review,F,,vague,slower paying with no stated cause,G,,vague,slower paying with no hang detail; unnamed bonus,topics+residual
+chc405c85,chat,F,,other_issue,support unanswered,G,,other_issue,no reply from support: concrete support issue,topics+residual
+cha779a8d,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv58b7ad9,review,F,,no_issue,feature wish,G,,no_issue,feature wish,topics+residual
+ch67b7091,chat,F,,other_issue,pack activation failure not payment hang,G,,other_issue,purchase completed but not activated; no hang,topics+residual
+ch93ce7bc,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rvb8ffcb2,review,F,cashback_rules,,categories changed quietly,G,cashback_rules,,categories changed in small print = rules change,topics+residual
+chac060d3,chat,F,,no_issue,card freeze how-to,G,,no_issue,,topics+residual
+rv1460342,review,F,,vague,,G,,vague,,topics+residual
+rvbaf734e,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv63fae8e,review,F,,no_issue,,G,,no_issue,,topics+residual
+chacb8f38,chat,F,home_navigation,,codebook positive where-question,G,home_navigation,,where-question about feature location,topics+residual
+ch618c494,chat,F,,no_issue,how-to question,G,,no_issue,,topics+residual
+ch991b30a,chat,F,,no_issue,neutral remark,G,,no_issue,no problem stated,topics+residual
+che3544d4,chat,F,cashback_rules,,,G,cashback_rules,,,topics+residual
+ch74b0bae,chat,F,home_navigation,,codebook positive where-question,G,home_navigation,,where-question about feature location,topics+residual
+rvb959451,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv309cfef,review,F,,no_issue,feature wish,G,,no_issue,feature wish,topics+residual
+rvf7007fb,review,F,,empty,,G,,empty,,topics+residual
+rv8fd109c,review,F,,no_issue,,G,,no_issue,,topics+residual
+che78d4cb,chat,F,,no_issue,how-to question,G,,no_issue,,topics+residual
+ch8ce6cfd,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv20c0be0,review,F,payment_stuck,,money held a week then returned (v1.1),G,payment_stuck,,failed payment with money held a week (v1.1),topics+residual
+rv88a27d8,review,F,,other_issue,,G,,other_issue,,topics+residual
+che0ece08,chat,F,cashback_missing,,,G,cashback_missing,,,topics+residual
+rveef7ecc,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvb715903,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+ch2e7a4c8,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch37c1346,chat,F,,no_issue,info question,G,,no_issue,"where-can-I how-to question, like ""where can I see rules""",topics+residual
+ch89a5425,chat,F,payment_stuck,,named ticket purchase went through in the end (v1.1),G,payment_stuck,,named purchase went through in the end (v1.1),topics+residual
+rv95d3599,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvc9778de,review,F,,no_issue,neutral remark,G,,no_issue,neutral remark,topics+residual
+ch59b139e,chat,F,,no_issue,,G,,no_issue,,topics+residual
+ch7c37a92,chat,F,payment_stuck,,failed but money held (v1.1),G,payment_stuck,,failed payment with money held (v1.1),topics+residual
+ch2179b0e,chat,F,,other_issue,,G,,other_issue,plan change not applied; not a stuck payment,topics+residual
+ch003eff9,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv4d20b63,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvd04e314,review,F,,no_issue,,G,,no_issue,,topics+residual
+chb6e2ae8,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv026aa35,review,F,cashback_rules,,,G,cashback_rules,,,topics+residual
+che58d98b,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv2297c41,review,F,,empty,,G,,empty,,topics+residual
+chfb789f0,chat,F,cashback_missing,,,G,cashback_missing,,,topics+residual
+rv13aa66f,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+ch06921da,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rve854881,review,F,,other_issue,went-through on its own; no payment named,G,,other_issue,went through in the end with no payment named,topics+residual
+cha97562c,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv6d600cb,review,F,,other_issue,,G,,other_issue,,topics+residual
+ch4d02f61,chat,F,,other_issue,failed payment no hang; workaround alone excluded,G,,other_issue,app won't open; no payment hang,topics+residual
+chcfbdbbf,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rvf5c5fba,review,F,,other_issue,support inconsistency,G,,other_issue,"support inconsistency; $ shortfall unnamed, no cashback evidence",topics+residual
+rv783af38,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv0d29664,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch364d8d9,chat,F,cashback_missing,,,G,cashback_missing,,,topics+residual
+rv10dd21a,review,F,cashback_missing,,,G,cashback_missing,,,topics+residual
+rv2144b09,review,F,payment_stuck,,money taken payment lost,G,payment_stuck,,payment lost with money taken,topics+residual
+ch8eb3565,chat,F,,no_issue,how-to question,G,,no_issue,,topics+residual
+rv8ee7e5f,review,F,,other_issue,,G,,other_issue,chat closed without solving: concrete support issue,topics+residual
+chcd74648,chat,F,,other_issue,referral bonus excluded,G,,other_issue,referral bonus exclusion,topics+residual
+chef0c63e,chat,F,,other_issue,referral pending excluded,G,,other_issue,referral pending exclusion,topics+residual
+rva03b212,review,F,,empty,,G,,empty,,topics+residual
+ch3403f5a,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch5bac252,chat,F,,other_issue,,G,,other_issue,support reply delay: concrete support issue,topics+residual
+chfd32cf1,chat,F,,no_issue,pending cashback question no complaint,G,,no_issue,pending cashback question without complaint,topics+residual
+chff24e1f,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rve72fa1a,review,F,,other_issue,fees,G,,other_issue,fees,topics+residual
+ch20f6a1e,chat,F,,no_issue,,G,,no_issue,,topics+residual
+chbc53dde,chat,F,,other_issue,,G,,other_issue,plan change not applied; not a stuck payment,topics+residual
+ch9e0b2aa,chat,F,cashback_missing,,,G,cashback_missing,,,topics+residual
+rvcb225d6,review,F,,other_issue,,G,,other_issue,,topics+residual
+ch079bb89,chat,F,,no_issue,,G,,no_issue,how-to question,topics+residual
+ch2079cdf,chat,F,,other_issue,fees,G,,other_issue,fees,topics+residual
+ch5986d0f,chat,F,cashback_missing,,,G,cashback_missing,,,topics+residual
+rv8261fb2,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch8dd5a8d,chat,F,,other_issue,card payment fails; no in-app payment hold stated,G,,other_issue,,topics+residual
+ch2e44880,chat,F,,no_issue,,G,,no_issue,information question; no problem stated,topics+residual
+rv6cda742,review,F,,other_issue,repeated review prompts,G,,other_issue,complaint about repeated review prompts,topics+residual
+rvc8dd007,review,F,,vague,one-word complaint,G,,vague,,topics+residual
+ch37939d5,chat,F,,other_issue,,G,,other_issue,,topics+residual
+cha563a6b,chat,F,,no_issue,,G,,no_issue,how-to question,topics+residual
+ch783ba8f,chat,F,,other_issue,,G,,other_issue,verification pending exclusion,topics+residual
+rvbe3f798,review,F,,vague,,G,,vague,,topics+residual
+rv9a8c16a,review,F,,vague,,G,,vague,,topics+residual
+rv2334e02,review,F,,other_issue,bank transfer excluded,G,,other_issue,bank transfer exclusion,topics+residual
+rv2a43cef,review,F,payment_stuck,,named fuel payment went through in the end,G,payment_stuck,,named fuel payment went through in the end (v1.1),topics+residual
+rvef856d4,review,F,,empty,,G,,empty,,topics+residual
+rv4514904,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv3daec8e,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvbe83ded,review,F,cashback_missing,,,G,cashback_missing,,,topics+residual
+rv1594540,review,F,,other_issue,,G,,other_issue,,topics+residual
+chb017090,chat,F,,other_issue,plan change delay not a payment,G,,other_issue,plan change delay is not a stuck payment,topics+residual
+chf3abc7a,chat,F,cashback_missing,,pending question plus not-as-promised complaint (v1.1),G,cashback_missing,,pending question plus not-as-promised complaint (v1.1),topics+residual
+ch8fdea13,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rve890d3e,review,F,cashback_rules,,,G,cashback_rules,,,topics+residual
+ch26459bd,chat,F,,no_issue,,G,,no_issue,information question; no delay stated,topics+residual
+cha302651,chat,F,cashback_rules,,,G,cashback_rules,,,topics+residual
+rvf8a335e,review,F,cashback_rules,,categories changed quietly,G,cashback_rules,,categories changed quietly = rules change,topics+residual
+rv79655ae,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch81795c1,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv118c242,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch75de039,chat,F,,no_issue,,G,,no_issue,,topics+residual
+che7f4f52,chat,F,,other_issue,,G,,other_issue,verification pending exclusion,topics+residual
+rv96a8dd8,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv48f808f,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvff3a7ab,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+chcb56c5e,chat,F,,other_issue,,G,,other_issue,transfer to wrong number,topics+residual
+rvda696f8,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch0b22d77,chat,F,,no_issue,,G,,no_issue,,topics+residual
+chd21c6a6,chat,F,,no_issue,card freeze how-to,G,,no_issue,,topics+residual
+ch656468d,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rvf12b096,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch277e224,chat,F,,no_issue,,G,,no_issue,,topics+residual
+ch1c78ab2,chat,F,,other_issue,,G,,vague,unresolved problem never named; vague,topics
+cha1fd7f4,chat,F,,other_issue,,G,,other_issue,,topics+residual
+chedfb881,chat,F,,other_issue,,G,,other_issue,"login error + no reply; $ shortfall unnamed, no cashback evidence",topics+residual
+chdeb6468,chat,F,,other_issue,plan change delay not a payment,G,,other_issue,plan change delay is not a stuck payment,topics+residual
+rv45a108f,review,F,payment_stuck,,,G,payment_stuck,,,topics+residual
+chd54d039,chat,F,,other_issue,PIN issue concrete; payments-broken phrase vague,G,,other_issue,PIN recovery concrete; payments broken alone would be vague,topics+residual
+rv37d3af8,review,F,,other_issue,notification overload not finding a feature; referral excluded,G,,other_issue,notification clutter not app navigation; referral = other,topics+residual
+chda51629,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv7264e6b,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+che1491f4,chat,F,home_navigation,,codebook positive where-question,G,home_navigation,,where-question about feature location,topics+residual
+rv6dc3c25,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+rv4a50ca9,review,F,,other_issue,,G,,other_issue,,topics+residual
+ch6119e97,chat,F,,other_issue,,G,,other_issue,late reminders are notifications not stuck payment,topics+residual
+ch6321d03,chat,F,home_navigation,,where a settings screen lives (include),G,home_navigation,,where-question about settings screen,topics+residual
+rvb308845,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch9693cb7,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv64b6d0f,review,F,,no_issue,,G,,no_issue,,topics+residual
+cha1f5839,chat,F,,other_issue,,G,,vague,unresolved problem never named; vague,topics
+rv4c5767f,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv40c22c4,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch183a462,chat,F,,no_issue,info question,G,,no_issue,"where-can-I how-to question, like ""where can I see rules""",topics+residual
+ch73a5eac,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rv28d2a36,review,F,,vague,,G,,vague,,topics+residual
+chab1658b,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch8eb9082,chat,F,,other_issue,scanner not starting; no payment hang,G,,other_issue,scanner fails to start; no hang/pending/money held,topics+residual
+rv7ac7ed3,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch5ad564d,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv562bb1b,review,F,,no_issue,neutral remark,G,,no_issue,,topics+residual
+ch0520f45,chat,F,home_navigation,,,G,home_navigation,,,topics+residual
+rv5333941,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch2f92bbb,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv9489f1f,review,F,home_navigation,,,G,home_navigation,,,topics+residual
+rvc6790e6,review,F,cashback_rules,,same spend much lower cashback,G,cashback_rules,,much lower cashback for same spending,topics+residual
+rv4dbbe1f,review,F,,other_issue,crash; cannot pay without hang,G,,other_issue,crash is concrete; cannot pay has no hang detail,topics+residual
+rvb96e0d3,review,F,,no_issue,feature wish,G,,no_issue,,topics+residual
+rv9358045,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch6dd54c2,chat,F,,no_issue,,G,,no_issue,,topics+residual
+chef0e892,chat,F,,other_issue,bank transfer excluded,G,,other_issue,bank transfer exclusion,topics+residual
+rv9297611,review,F,,no_issue,,G,,no_issue,,topics+residual
+chd721503,chat,F,,other_issue,plastic card delivery,G,,other_issue,plastic card delivery exclusion,topics+residual
+chfe19dbc,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ch4ff7b91,chat,F,cashback_missing,,,G,cashback_missing,,,topics+residual
+rv048ce18,review,F,,no_issue,,G,,no_issue,,topics+residual
+chf256024,chat,F,,other_issue,,G,,other_issue,,topics+residual
+chbced2f8,chat,F,,no_issue,pending cashback question no complaint,G,,no_issue,pending cashback question without complaint,topics+residual
+ch0ce4c2d,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rvae7376b,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch912fa07,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv691630a,review,F,,other_issue,search quality excluded,G,,other_issue,search quality exclusion,topics+residual
+rv6153682,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv3ec2c2f,review,F,,no_issue,,G,,no_issue,,topics+residual
+chf56576d,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv0ec6a0e,review,F,,other_issue,support inconsistency,G,,other_issue,"support inconsistency; $ shortfall unnamed, no cashback evidence",topics+residual
+rvae78891,review,F,cashback_rules,,Nimbus Plus downgrade complaint,G,cashback_rules,,Nimbus Plus complaint,topics+residual
+ch8659484,chat,F,payment_stuck,,failed but money held (v1.1),G,payment_stuck,,failed payment with money held (v1.1),topics+residual
+ch9178925,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rve3f4d4f,review,F,,other_issue,outdated FAQ,G,,other_issue,outdated FAQ; not a finding problem,topics+residual
+rv8dfd1b4,review,F,,empty,,G,,empty,,topics+residual
+rv834ddc0,review,F,,other_issue,fees,G,,other_issue,,topics+residual
+rv25d2200,review,F,,vague,,G,,vague,,topics+residual
+ch7281f54,chat,F,payment_stuck,,failed but money held (v1.1),G,payment_stuck,,failed payment with money held (v1.1),topics+residual
+rvf7bc894,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch4ddfa83,chat,F,,other_issue,,G,,vague,$ shortfall with no cashback evidence; issue unnamed,topics
+rvfbbdba9,review,F,,no_issue,punctuation only; text present,G,,no_issue,punctuation only; text present so not empty,topics+residual
+ch798e636,chat,F,,other_issue,scanner black screen; no payment hang,G,,other_issue,scanner black screen; no hang/pending/money held,topics+residual
+ch5eb6de1,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rvd464509,review,F,,other_issue,help search quality,G,,other_issue,,topics+residual
+ch14c9611,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rvbd044f6,review,F,,other_issue,sarcasm about slow person transfer,G,,no_issue,,topics
+rv56d2ae9,review,F,,other_issue,,G,,other_issue,,topics+residual
+rvfdbfd05,review,F,cashback_rules,,cashback worse now = rules complaint,G,cashback_rules,,cashback a joke now = devalued programme,topics+residual
+ch5fe42e9,chat,F,,other_issue,workaround on its own excluded,G,,other_issue,,topics+residual
+ch5c58a07,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv067405e,review,F,,other_issue,help search quality,G,,other_issue,,topics+residual
+ch53e3172,chat,F,,other_issue,,G,,other_issue,,topics+residual
+chec1c1a5,chat,F,,other_issue,scanner black screen; no payment hang,G,,other_issue,scanner black screen; no hang/pending/money held,topics+residual
+rvae6ff2c,review,F,,no_issue,,G,,no_issue,,topics+residual
+rvc37a17d,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch5533bbd,chat,F,,other_issue,,G,,other_issue,chat closed without answer: concrete support issue,topics+residual
+ch2220d3e,chat,F,,no_issue,,G,,no_issue,,topics+residual
+chf023d2e,chat,F,,other_issue,plan change delay not a payment,G,,other_issue,plan change delay is not a stuck payment,topics+residual
+ch9a11802,chat,F,,no_issue,,G,,no_issue,,topics+residual
+rvf006c41,review,F,,no_issue,,G,,no_issue,,topics+residual
+rva414fea,review,F,,other_issue,policy refund missing,G,,other_issue,,topics+residual
+che8aa208,chat,F,,other_issue,,G,,other_issue,,topics+residual
+rv2e97741,review,F,cashback_rules,,,G,cashback_rules,,,topics+residual
+ch2c9bdd6,chat,F,,other_issue,pack activation failure not payment hang,G,,other_issue,purchase completed but not activated; no hang,topics+residual
+rv7060181,review,F,,no_issue,,G,,no_issue,,topics+residual
+ch29959c4,chat,F,,other_issue,,G,,other_issue,chat closed without answer: concrete support issue,topics+residual
+ch4afdf7b,chat,F,,other_issue,,G,,other_issue,,topics+residual
+ched661e7,chat,F,,other_issue,,G,,other_issue,card declined; not in-app payment hang,topics+residual
+rv5b3792e,review,F,,other_issue,parking zone detection; no payment hang,G,,other_issue,parking zone detection failure; no hang,topics+residual
+chcbb5521,chat,F,,no_issue,pending cashback question no complaint,G,,no_issue,pending cashback question without complaint,topics+residual
+rv6913f6b,review,F,,no_issue,,G,,no_issue,,topics+residual
+rv5178abf,review,F,,no_issue,,G,,no_issue,,topics+residual

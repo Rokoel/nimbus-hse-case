@@ -1,0 +1,406 @@
+{
+ "run_id": "pilot_v1__aaf1e5ae73c9647f__2026-12-07T20-36-42",
+ "set": "pilot_v1",
+ "title": "Pilot-period sample v1",
+ "role": "200 + 200 records from the pilot period, one stand-in reader per item (codebook v1.0); scored with v1.0 together with test v1, errors read afterwards.",
+ "kind": "first scoring",
+ "scored_at": "2026-12-07T20:36:42",
+ "python": "3.9.6",
+ "versions": {
+  "app_version": "1.0.0",
+  "code_and_rules_sha256_16": "aaf1e5ae73c9647f",
+  "model_files": [
+   "nimbus/ingest.py",
+   "nimbus/classify.py",
+   "nimbus/taxonomy.json",
+   "nimbus/real_words.txt"
+  ],
+  "taxonomy_version": "1.0.0",
+  "codebook": "codebook_v1.0.md",
+  "codebook_sha256_16": "ffa156323a89b2e4",
+  "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
+  "split_manifest": "splits.json",
+  "split_manifest_sha256_16": "29d2c4796b111d5b",
+  "split_seed": "nimbus-split-v1",
+  "labels": "pilot_labels.csv",
+  "labels_sha256_16": "7419ae2fd414e81c"
+ },
+ "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, per topic per source",
+ "threshold": {
+  "precision": 0.9,
+  "recall": 0.8,
+  "min_positives_for_a_pass": 20
+ },
+ "records": {
+  "review": 200,
+  "chat": 200
+ },
+ "rows": [
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "payment_stuck",
+   "positives": 2,
+   "predicted": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "precision_ci": [
+    0.2065,
+    1
+   ],
+   "recall": 0.5,
+   "recall_ci": [
+    0.0945,
+    0.9055
+   ],
+   "records": 200,
+   "verdict": "fail"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "home_navigation",
+   "positives": 9,
+   "predicted": 9,
+   "tp": 8,
+   "fp": 1,
+   "fn": 1,
+   "precision": 0.8889,
+   "precision_ci": [
+    0.565,
+    0.9801
+   ],
+   "recall": 0.8889,
+   "recall_ci": [
+    0.565,
+    0.9801
+   ],
+   "records": 200,
+   "verdict": "fail"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_missing",
+   "positives": 4,
+   "predicted": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5101,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5101,
+    1
+   ],
+   "records": 200,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_rules",
+   "positives": 17,
+   "predicted": 17,
+   "tp": 17,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8157,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.8157,
+    1
+   ],
+   "records": 200,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "positives": 10,
+   "predicted": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 6,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5101,
+    1
+   ],
+   "recall": 0.4,
+   "recall_ci": [
+    0.1682,
+    0.6873
+   ],
+   "records": 200,
+   "verdict": "fail"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "home_navigation",
+   "positives": 5,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5655,
+    1
+   ],
+   "records": 200,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "positives": 6,
+   "predicted": 6,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.6097,
+    1.0
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.6097,
+    1.0
+   ],
+   "records": 200,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "positives": 5,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5655,
+    1
+   ],
+   "records": 200,
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "pooled",
+   "source": "review",
+   "topic": "all four topics",
+   "positives": 32,
+   "predicted": 31,
+   "tp": 30,
+   "fp": 1,
+   "fn": 2,
+   "precision": 0.9677,
+   "precision_ci": [
+    0.8381,
+    0.9943
+   ],
+   "recall": 0.9375,
+   "recall_ci": [
+    0.7985,
+    0.9827
+   ],
+   "records": 200,
+   "verdict": "pass"
+  },
+  {
+   "set": "pilot_v1",
+   "scope": "pooled",
+   "source": "chat",
+   "topic": "all four topics",
+   "positives": 26,
+   "predicted": 20,
+   "tp": 20,
+   "fp": 0,
+   "fn": 6,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8389,
+    1
+   ],
+   "recall": 0.7692,
+   "recall_ci": [
+    0.5795,
+    0.8897
+   ],
+   "records": 200,
+   "verdict": "fail"
+  }
+ ],
+ "residual": {
+  "records_with_no_topic_in_both": 342,
+  "status_agreement": 277,
+  "confusion": {
+   "empty -> empty": 14,
+   "no_issue -> no_issue": 155,
+   "no_issue -> other_issue": 18,
+   "no_issue -> vague": 2,
+   "other_issue -> no_issue": 30,
+   "other_issue -> other_issue": 104,
+   "other_issue -> vague": 6,
+   "vague -> no_issue": 4,
+   "vague -> other_issue": 5,
+   "vague -> vague": 4
+  }
+ },
+ "errors": [
+  {
+   "record_id": "ch8764025",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Look, hi team, I need a confirmation that my payment to Pedalo bike rental went through. When will it be fixed? Just saying."
+  },
+  {
+   "record_id": "ch2f080df",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "hello the fuel pyament failed at the pump but $34 was held waiting for your reply"
+  },
+  {
+   "record_id": "ch5b18a33",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Good morning. The fuel payment failed at the pump but $58.30 was held. Waiting for your reply."
+  },
+  {
+   "record_id": "chd137ee0",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Hello, I need help. I need a confirmation that my payment to the school lunch account went through."
+  },
+  {
+   "record_id": "rv2f2724c",
+   "source": "review",
+   "topic": "home_navigation",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "home_navigation",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "text": "Icons all look the same now. So many banners and stories, I just want my payments. Irritating, but I can live with it. Four stars until it is fixed."
+  },
+  {
+   "record_id": "ch499c716",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Listen, hey. I need a confirmation that my payment to Pedalo bike rental went through. $16.28 of my money is gone. Please check. Come on."
+  },
+  {
+   "record_id": "ch66ebcf8",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "Look, URGENT. The fuel payment failed at the pump but $21.99 was held. Also, online payment with the virtual card fails. Left without paying. Please check. \ud83d\udc4e"
+  },
+  {
+   "record_id": "rvdd7dc3c",
+   "source": "review",
+   "topic": "payment_stuck",
+   "error": "FN",
+   "rule": "",
+   "matched": "",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "text": "used to love this app started right after the new home screen arrived paid citypark parking they say they got nothing reference pm-254288 15 july around 13:20"
+  },
+  {
+   "record_id": "rv468f433",
+   "source": "review",
+   "topic": "home_navigation",
+   "error": "FP",
+   "rule": "HN10",
+   "matched": "Where did my recent searches go",
+   "gold_topics": "",
+   "gold_residual": "other_issue",
+   "pred_topics": "home_navigation",
+   "pred_status": "topic",
+   "text": "Where did my recent searches go? Irritating, but I can live with it."
+  }
+ ],
+ "provenance": "Converted on 2026-12-07 from the single v1.0 scoring at 2026-12-07T20:36:42 (results.json and errors_pilot.csv of commit c0d685e). Counts are unchanged; verdicts are recomputed under the per-topic gate. Codebook file is the v1.0 text used for labeling."
+}

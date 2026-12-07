@@ -1,0 +1,623 @@
+{
+ "run_id": "test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24",
+ "set": "test_v2",
+ "title": "Fresh test set v2",
+ "role": "400 reviews + 400 chats never read during development, drawn from the held-out pilot period; two independent blind stand-in readers per item, disagreements adjudicated by a third. Scored once for the locked rules.",
+ "kind": "first scoring",
+ "scored_at": "2026-12-07T21:36:24",
+ "python": "3.9.6",
+ "versions": {
+  "app_version": "1.1.0",
+  "code_and_rules_sha256_16": "0dfc7ee9484cfdb7",
+  "model_files": [
+   "nimbus/ingest.py",
+   "nimbus/classify.py",
+   "nimbus/taxonomy.json",
+   "nimbus/real_words.txt"
+  ],
+  "taxonomy_version": "1.1.0",
+  "codebook": "codebook.md",
+  "codebook_sha256_16": "366689f7f5b1a20e",
+  "data_pack_sha256": "c1ae5e5c6b57eca2f548dfe52051d2e61f92cc1af14563dd3dd9761af51dd558",
+  "split_manifest": "splits_v2.json",
+  "split_manifest_sha256_16": "fefcdb5f7512b9d6",
+  "split_seed": "nimbus-split-v2",
+  "labels": "test_v2_labels.csv",
+  "labels_sha256_16": "0c279980db231c8f"
+ },
+ "metric": "precision = TP/(TP+FP), recall = TP/(TP+FN) over (record, topic) pairs, per topic per source",
+ "threshold": {
+  "precision": 0.9,
+  "recall": 0.8,
+  "min_positives_for_a_pass": 20
+ },
+ "records": {
+  "chat": 400,
+  "review": 400
+ },
+ "rows": [
+  {
+   "set": "test_v2",
+   "scope": "topic",
+   "source": "review",
+   "topic": "payment_stuck",
+   "records": 400,
+   "positives": 12,
+   "predicted": 9,
+   "tp": 9,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "precision_ci": [
+    0.7008,
+    1
+   ],
+   "recall": 0.75,
+   "recall_ci": [
+    0.4677,
+    0.9111
+   ],
+   "verdict": "fail"
+  },
+  {
+   "set": "test_v2",
+   "scope": "topic",
+   "source": "review",
+   "topic": "home_navigation",
+   "records": 400,
+   "positives": 22,
+   "predicted": 22,
+   "tp": 22,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8513,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.8513,
+    1
+   ],
+   "verdict": "pass"
+  },
+  {
+   "set": "test_v2",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_missing",
+   "records": 400,
+   "positives": 4,
+   "predicted": 4,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5101,
+    1
+   ],
+   "recall": 1.0,
+   "recall_ci": [
+    0.5101,
+    1
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "test_v2",
+   "scope": "topic",
+   "source": "review",
+   "topic": "cashback_rules",
+   "records": 400,
+   "positives": 34,
+   "predicted": 31,
+   "tp": 31,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8897,
+    1.0
+   ],
+   "recall": 0.9118,
+   "recall_ci": [
+    0.7704,
+    0.9695
+   ],
+   "verdict": "pass"
+  },
+  {
+   "set": "test_v2",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "records": 400,
+   "positives": 20,
+   "predicted": 14,
+   "tp": 14,
+   "fp": 0,
+   "fn": 6,
+   "precision": 1.0,
+   "precision_ci": [
+    0.7847,
+    1
+   ],
+   "recall": 0.7,
+   "recall_ci": [
+    0.481,
+    0.8545
+   ],
+   "verdict": "fail"
+  },
+  {
+   "set": "test_v2",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "home_navigation",
+   "records": 400,
+   "positives": 16,
+   "predicted": 14,
+   "tp": 14,
+   "fp": 0,
+   "fn": 2,
+   "precision": 1.0,
+   "precision_ci": [
+    0.7847,
+    1
+   ],
+   "recall": 0.875,
+   "recall_ci": [
+    0.6398,
+    0.965
+   ],
+   "verdict": "insufficient evidence"
+  },
+  {
+   "set": "test_v2",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "records": 400,
+   "positives": 24,
+   "predicted": 20,
+   "tp": 20,
+   "fp": 0,
+   "fn": 4,
+   "precision": 1.0,
+   "precision_ci": [
+    0.8389,
+    1
+   ],
+   "recall": 0.8333,
+   "recall_ci": [
+    0.6415,
+    0.9332
+   ],
+   "verdict": "pass"
+  },
+  {
+   "set": "test_v2",
+   "scope": "topic",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "records": 400,
+   "positives": 11,
+   "predicted": 5,
+   "tp": 5,
+   "fp": 0,
+   "fn": 6,
+   "precision": 1.0,
+   "precision_ci": [
+    0.5655,
+    1
+   ],
+   "recall": 0.4545,
+   "recall_ci": [
+    0.2127,
+    0.7199
+   ],
+   "verdict": "fail"
+  },
+  {
+   "set": "test_v2",
+   "scope": "pooled",
+   "source": "review",
+   "topic": "all four topics",
+   "records": 400,
+   "positives": 72,
+   "predicted": 66,
+   "tp": 66,
+   "fp": 0,
+   "fn": 6,
+   "precision": 1.0,
+   "precision_ci": [
+    0.945,
+    1
+   ],
+   "recall": 0.9167,
+   "recall_ci": [
+    0.8299,
+    0.9612
+   ],
+   "verdict": "pass"
+  },
+  {
+   "set": "test_v2",
+   "scope": "pooled",
+   "source": "chat",
+   "topic": "all four topics",
+   "records": 400,
+   "positives": 71,
+   "predicted": 53,
+   "tp": 53,
+   "fp": 0,
+   "fn": 18,
+   "precision": 1.0,
+   "precision_ci": [
+    0.9324,
+    1
+   ],
+   "recall": 0.7465,
+   "recall_ci": [
+    0.6345,
+    0.8332
+   ],
+   "verdict": "fail"
+  }
+ ],
+ "residual": {
+  "records_with_no_topic_in_both": 664,
+  "status_agreement": 530,
+  "confusion": {
+   "empty -> empty": 29,
+   "no_issue -> no_issue": 290,
+   "no_issue -> other_issue": 34,
+   "other_issue -> no_issue": 67,
+   "other_issue -> other_issue": 200,
+   "other_issue -> vague": 13,
+   "vague -> no_issue": 8,
+   "vague -> other_issue": 12,
+   "vague -> vague": 11
+  }
+ },
+ "errors": [
+  {
+   "record_id": "chc552869",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "gold_topics": "cashback_missing",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "good morning when is pending cashback paid out? i am seriously thinking of closing the account please check",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "cha4be3ce",
+   "source": "chat",
+   "topic": "home_navigation",
+   "gold_topics": "home_navigation",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "partial": "",
+   "text": "Where can I download a receipt for my payment of $13.19?",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "rv1890446",
+   "source": "review",
+   "topic": "payment_stuck",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "partial": "",
+   "text": "Insurance price changed at last step, from $169 to more. It went through in end, after 20 nervous minutes. Version 5.27.0, Orchard 11.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "chab2f0b3",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "gold_topics": "cashback_missing",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "Good morning, when is pending cashback paid out? I am seriously thinking of closing the account. Waiting for your reply.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch6b13d12",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_missing;cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "cashback_missing",
+   "pred_status": "topic",
+   "partial": "",
+   "text": "cashback for my groceries purchases was not credited, only $3.18 came. Also, login loop on my phone, already reinstalled. What else can I do? For June I got $3.18, year ago it was $17. That is $3.18 less than I was promised. Waiting for your reply.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch342439f",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "good evening a payment was returned after a week why? wasted 19 minutes on this please check :(",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch97f9fae",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "gold_topics": "cashback_missing;payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "cashback_missing",
+   "pred_status": "topic",
+   "partial": "",
+   "text": "So, hello, I need help. I did not get cashback for a purchase of $34 in groceries. Besides, A payment was returned after a week, why? Not the end of the world, but not what was promised. You can do better.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "chb711239",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "gold_topics": "cashback_missing",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "Hi team, when is pending cashback paid out? It is a few dollars a month, but it is my money. I need an answer today.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch6c1128d",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "Honestly, hi, the transit ticket I bought does not open. $21 of my money is held. Thanks in advance.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "chf1cdfdb",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_missing;cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "cashback_missing",
+   "pred_status": "topic",
+   "partial": "",
+   "text": "Hello, I need help. Why did I get no cashback for fuel this month? Nobody warned us. What should I do?",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch3f08a95",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_missing;cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "cashback_missing",
+   "pred_status": "topic",
+   "partial": "",
+   "text": "URGENT. The cashback for my pharmacies purchases was not credited, only $2.94 came. Nobody warned us. What should I do?",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "chd861a6a",
+   "source": "chat",
+   "topic": "cashback_missing",
+   "gold_topics": "cashback_missing",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "Hello, I need help. When is pending cashback paid out? Besides, the app does not open after the update, white screen. It is several dollars a month, but it is my money. I need an answer today. The reference is PM-634526.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch239e911",
+   "source": "chat",
+   "topic": "home_navigation",
+   "gold_topics": "home_navigation",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "partial": "",
+   "text": "Guys, where can I download a receipt for my payment of $39? Thank you.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch49a534b",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "URGENT. A payment was returned after a week, why?",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch84c8312",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_missing;cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "cashback_missing",
+   "pred_status": "topic",
+   "partial": "cashback_rules",
+   "text": "Hello, cashback for my fuel purchases was not credited, only $6 came. Where can I see new cashback rules? Nobody told me about $10 cap. Also, I uploaded my ID 10 times already. Nobody warned us. Thanks in advance. reference is PM-826954.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch341379d",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "partial": "",
+   "text": "Hey. The transfer of $58.15 from 16 July is still processing. And another thing: my cashback for June is $4.84, it is usually around $21.40. Is this a mistake?",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "che526a8d",
+   "source": "chat",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_missing;cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "cashback_missing",
+   "pred_status": "topic",
+   "partial": "",
+   "text": "Hey. My cashback for July is $3.87, it is usually around $25. Is this a mistake? The cashback for my pharmacies purchases was not credited, only $3.87 came. All I need is to make one payment.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "rv82bcd14",
+   "source": "review",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "partial": "",
+   "text": "Well, paying used to take ten seconds, and the cashback is a joke now.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "chf7e3ead",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "Guys, good morning. The QuickPay scanner shows a black screen with error QR-7. Camera permission is granted. How do I fix the black screen in the QR scanner? It went through in the end, after 17 nervous minutes. I use Galaxia S10.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "rvb8ffcb2",
+   "source": "review",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "no_issue",
+   "partial": "",
+   "text": "They changed the categories in the small print.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "rv20c0be0",
+   "source": "review",
+   "topic": "payment_stuck",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "Honest review. It asks me to log in again and again. Also, biller not found, payment returned after a week.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "ch89a5425",
+   "source": "chat",
+   "topic": "payment_stuck",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "hello i need help the transit ticket i bought does not open it went through in the end afer 9 nervous minutes waiting for your reply",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "rv2a43cef",
+   "source": "review",
+   "topic": "payment_stuck",
+   "gold_topics": "payment_stuck",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "near_miss",
+   "partial": "payment_stuck",
+   "text": "NOT HAPPY. FUEL PAYMENT FAILED AT THE PUMP. IT WENT THROUGH IN THE END, AFTER 9 NERVOUS MINUTES. DELETING THIS GARBAGE. SINCE 10 AUGUST.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  },
+  {
+   "record_id": "rvfdbfd05",
+   "source": "review",
+   "topic": "cashback_rules",
+   "gold_topics": "cashback_rules",
+   "gold_residual": "",
+   "pred_topics": "",
+   "pred_status": "other_issue",
+   "partial": "",
+   "text": "Really? Can't pay again, and the cashback is a joke now.",
+   "error": "FN",
+   "rule": "",
+   "matched": ""
+  }
+ ]
+}

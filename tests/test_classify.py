@@ -190,16 +190,10 @@ if __name__ == "__main__":
 
 
 class KnownFailuresV1(unittest.TestCase):
-    """Bugs found by the single test scoring (evaluation/results/known_failures.md, B1/B2).
+    """Bugs found by the single v1 test scoring (evaluation/results/known_failures.md, B1/B2), fixed in v1.1."""
 
-    Marked expectedFailure: rules v1.0.0 stay locked so the published numbers remain valid.
-    When v1.1 ships, remove the decorator; the test must then pass.
-    """
-
-    @unittest.expectedFailure
     def test_b1_negation_must_not_cross_sentences(self):
         self.assertIn("payment_stuck", topics("Not happy. Payment stuck as pending over the weekend."))
 
-    @unittest.expectedFailure
     def test_b2_saved_billers_on_home_is_navigation(self):
         self.assertIn("home_navigation", topics("I can't find my saved billers on the new home screen."))

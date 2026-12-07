@@ -4,6 +4,8 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
+SCHEMA_VERSION = "2"
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
 
@@ -12,6 +14,9 @@ CREATE TABLE IF NOT EXISTS import_batch(
   file TEXT NOT NULL, sha256 TEXT NOT NULL, imported_at TEXT NOT NULL,
   rows_read INTEGER, rows_loaded INTEGER, rows_quarantined INTEGER,
   rows_duplicate INTEGER, rows_repaired INTEGER, cutoff TEXT,
+  source TEXT,
+  coverage_start TEXT, coverage_end TEXT,   -- the period the export declares it covers [start, end)
+  coverage_declared_by TEXT,
   UNIQUE(file, sha256)
 );
 
@@ -47,8 +52,8 @@ CREATE TABLE IF NOT EXISTS assignment(
 );
 CREATE TABLE IF NOT EXISTS record_status(
   record_id TEXT PRIMARY KEY,
-  status TEXT NOT NULL,          -- topic | empty | no_issue | unresolved
-  near_miss TEXT                 -- topics with partial evidence (comma list) for the audit queue
+  status TEXT NOT NULL,          -- topic | empty | no_issue | vague | near_miss | other_issue
+  near_miss TEXT                 -- topics with partial evidence (comma list), also when another topic is supported
 );
 
 -- Analyst corrections. They change the next snapshot, never the automatic assignment.
@@ -67,16 +72,23 @@ CREATE TABLE IF NOT EXISTS snapshot(
   taxonomy_version TEXT, code_version TEXT, data_sha256 TEXT,
   checks TEXT NOT NULL,          -- JSON list of {name, ok, detail}
   note TEXT,
+  feeds TEXT,                    -- JSON per source: file, sha256, imported_at, declared coverage, eligible
   UNIQUE(week, edition)
 );
+-- A frozen edition carries its own evidence, so a later import or rules change cannot alter it.
 CREATE TABLE IF NOT EXISTS snapshot_member(
   snapshot_id INTEGER NOT NULL, record_id TEXT NOT NULL, source TEXT NOT NULL,
+  status TEXT,                   -- automatic status at freeze time
+  near_miss TEXT,                -- topics with partial evidence at freeze time
+  final_status TEXT,             -- 'topic' or the residual after corrections; every member has exactly one
+  record_json TEXT,              -- the record as shown at freeze time (text and metadata)
   PRIMARY KEY(snapshot_id, record_id)
 );
 CREATE TABLE IF NOT EXISTS snapshot_assignment(
   snapshot_id INTEGER NOT NULL, record_id TEXT NOT NULL, topic TEXT NOT NULL,
   origin TEXT NOT NULL,          -- rule | analyst
   rule_id TEXT,
+  span_start INTEGER, span_end INTEGER, matched TEXT, taxonomy_version TEXT,
   PRIMARY KEY(snapshot_id, record_id, topic)
 );
 CREATE TABLE IF NOT EXISTS snapshot_count(
@@ -109,6 +121,7 @@ def connect(path: Path) -> sqlite3.Connection:
     # Create the schema only when it is missing: running the DDL script on every page request
     # takes a write lock and makes simultaneous readers wait.
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='audit_item'").fetchone():
+        # A brand-new file: create the current schema. Older files are upgraded by build.ensure_db.
         conn.execute("PRAGMA journal_mode=WAL")
         conn.executescript(SCHEMA)
     return conn

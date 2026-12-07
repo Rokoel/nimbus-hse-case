@@ -26,68 +26,106 @@ Ctrl+C. If port 8765 is busy, the app takes the next free one and prints the add
 |---|---|
 | `python run.py --no-browser` | do not open a browser window |
 | `python run.py --port 9000` | use another port |
-| `python run.py --rebuild` | rebuild the database from the pack (keeps decisions and corrections) |
-| `python -m unittest discover -s tests` | run the 28 tests (2 are known failures, marked as expected) |
-| `python evaluation/evaluate.py --pilot-only` | recompute the pilot results (the test set was scored once; see below) |
+| `python run.py --rebuild` | rebuild derived data from the pack; published editions, their quotes, corrections and decisions are kept |
+| `python -m unittest discover -s tests` | run the 42 tests |
+| `python evaluation/evaluate.py` | rebuild the evaluation report from the stored run records (no rescoring) |
+| `python evaluation/evaluate.py --set pilot_v1` | rescore a development set; locked test sets refuse changed rules |
 | `python evaluation/bench.py` | rerun the operating measurements |
+| `python evaluation/scorecard.py` | regenerate the acceptance scorecard (about 40 s) |
 
-The generated database lives in `var/` and is not part of the repository.
+The generated database lives in `var/` and is not part of the repository. A rebuild is staged in a separate file
+and switched in only when it is complete, so an interrupted rebuild leaves the working database as it was. The
+database is also rebuilt when any input that changes derived data changes (pack, rules, classifier, importer,
+typo dictionary, sampling settings); weeks that already have a frozen edition keep it.
 
 ## Demo: the three cases we show
 
 These are the exact inputs we rehearse. The demo video uses the same run.
 
 **1 · Typical: a Payments lead checks stuck payments.** Open *Weekly digest* and pick week **2026-01-19**,
-the week after release R-17. *Payment stuck or not completed* is **5.8% of store reviews (23 of 400)** and
-**10.9% of support chats (13 of 119)**. Click the share to see the 23 quotes, each with its matched words
+the week after release R-17. *Payment stuck or not completed* is **7.0% of store reviews (28 of 400)** and
+**14.3% of support chats (17 of 119)**. Click the share to see the 28 quotes, each with its matched words
 highlighted, the rule that matched, the app version and the release. The chart shows that chats peaked that week
-and reviews peaked a week later (9.5% in week 2026-01-26), as the Head of Support said. By the latest week
-(2026-08-24) the share is back to 0.8% of reviews, below the Sep–Dec 2025 level of 1.2%: *the data supports the
-Payments lead's view that it is no longer them*. Record *investigate* with a reason. It appears in the *Decision
-log*. On the same page, *Can't find features on Home* tells the opposite story: 0.35% of reviews in Sep–Dec 2025,
-17.0% in week 2026-03-16 right after the redesign (R-21), and still 5.4% in Jul–Aug 2026.
+and reviews peaked a week later (10.2% in week 2026-01-26), as the Head of Support said. By the latest week
+(2026-08-24) the share is 1.2% of reviews, below the Sep–Dec 2025 level of 2.3%. **Qualified:** on the fresh test
+the rules found 75% of stuck-payment reviews and 70% of chats, with no false positives, so these shares undercount
+and the topic fails the recall gate. The chip *recall 75% on test · undercounts* says so next to each share. The
+trend supports the Payments lead's view only if the misses are spread evenly over time, which is not tested.
+Record *investigate* with a reason. It appears in the *Decision log*. On the same page, *Can't find features on
+Home* tells the opposite story: 0.35% of reviews in Sep–Dec 2025, 18.8% in week 2026-03-16 right after the
+redesign (R-21), and still 5.8% in Jul–Aug 2026. Store reviews are the one cell where that topic passes the gate.
 
 **2 · Hard: one chat with two problems and a misleading tag.** Search **`ch9993c8b`**: *"payment is stuck in
 processing, can you push it through? On top of that, my card is blocked…"*. The Support agent closed it as
 *Account access / Blocked account or card*. The digest still counts it as a stuck payment, and the evidence
 shows rule PS1 and the matched span. The blocked card stays visible as the agent's tag. Other hard inputs the
 rules handle: typos ("casback", "paymnet"), `DD.MM.YYYY` dates, HTML entities, and "pending" that belongs to
-verification, a transfer or cashback rather than a payment (`chc5da17b`).
+verification, a transfer or cashback rather than a payment (`chc5da17b`). A record that has one supported topic
+and partial evidence for another lists both, and goes to the audit queue for the unresolved one.
 
-**3 · Failure, and what happens next.** Rules v1.0 miss **`rv8aab7c0`**: *"Money was taken but the payment never
-went through."* It has no stall word, so the rule does not fire. Because it names a payment problem, the record
-is marked *partial evidence* and placed in the week's **Audit queue** (week 2026-01-19, stratum *near-miss*).
-The analyst opens it, adds *Payment stuck* with a reason, and presses **Publish revised edition** on the digest
-page. Edition 2 counts 24 of 400, and the automatic label is kept unchanged for evaluation. A pipeline failure
-works the same way: **Simulate a late Support export** creates an edition whose chat feed check fails. That
-edition is **held**, and the page shows the last verified edition with the reason.
+**3 · Failure, and what happens next.** Rules v1.1 miss **`rv2a43cef`**, a fresh-test record: *"FUEL PAYMENT
+FAILED AT THE PUMP. IT WENT THROUGH IN THE END, AFTER 9 NERVOUS MINUTES."* The codebook counts it as a stuck
+payment; the rules have no pattern for "went through in the end" (cause V4 in `known_failures.md`). Because it
+names a payment problem, the record is marked *partial evidence* and placed in the week's **Audit queue** (week
+2026-08-10, stratum *near-miss*). The analyst opens it, adds *Payment stuck* with a reason, and presses **Publish
+revised edition** on the digest page. Edition 2 counts 5 of 400 reviews instead of 4; edition 1 stays readable
+at `/week/2026-08-10?edition=1`, and the record page links to each edition. The automatic label is kept
+unchanged for evaluation. A pipeline failure works the same way: **Simulate a late Support export** creates an
+edition whose Support export covers only Monday and Tuesday. That edition is **held** with the reason, the page
+shows the last verified edition, and the banner tells Product Ops what to do; this prototype sends no
+notifications. A week with no verified edition at all shows the hold reason and no numbers.
 
-## Results on the frozen test set and the pilot
+## Results
 
-Metric (from the specification and the architecture board): **precision = TP/(TP+FP) and recall = TP/(TP+FN)**,
-counted per (record, topic) for the four priority topics. Threshold: **precision ≥ 90% and recall ≥ 80%** per
-source. The test set was **scored once**, with rules locked
-(`evaluation/results/scoring_log.md`, `test_scored.lock`).
+Gate (architecture board): **for each priority topic in each source, precision = TP/(TP+FP) ≥ 90% and recall =
+TP/(TP+FN) ≥ 80%**, counted per (record, topic). A cell passes only with at least 20 labeled positives; a cell that
+meets the targets on fewer is *insufficient evidence*. Pooled numbers are context only.
 
-| Set | Source | Records | Positives | Precision | Recall | Meets threshold |
-|---|---|---|---|---|---|---|
-| Frozen test (Jan 5 – Jul 5 2026) | Store reviews | 400 | 52 | 100.0% (44/44) | 84.6% (44/52) | yes |
-| Frozen test | Support chats | 400 | 50 | 97.2% (35/36) | 70.0% (35/50) | **no**: recall |
-| Frozen test | Both | 800 | 102 | 98.8% (79/80) | 77.5% (79/102) | **no**: recall |
-| Pilot (Jul 6 – Aug 30 2026) | Store reviews | 200 | 32 | 96.8% (30/31) | 93.8% (30/32) | yes |
-| Pilot | Support chats | 200 | 26 | 100.0% (20/20) | 76.9% (20/26) | **no**: recall |
-| Pilot | Both | 400 | 58 | 98.0% (50/51) | 86.2% (50/58) | yes |
+**Rules v1.1 on the fresh test v2: 3 of 8 cells pass, 3 fail, 2 have insufficient evidence.** Scored once,
+after the rules were frozen (`evaluation/results/locks/rules_v1.1_prereg.json`, run record in `results/runs/`).
 
-Per-topic rows, 95% intervals and every error are in [`evaluation/results/results.md`](evaluation/results/results.md)
-and `errors_test.csv`. Most misses are **stuck payments described in words the rules do not know**, mostly in
-chats. The errors are grouped by cause, with examples and what was done, in
-[`evaluation/results/known_failures.md`](evaluation/results/known_failures.md). That file covers 2 rule bugs,
-3 phrase gaps, 4 codebook boundaries and labeler inconsistency. The pilot scores higher than the test set mainly
-because stuck payments, the weakest topic, had faded by the pilot period. Rules stay at v1.0.0 so these numbers
-stay valid. The fixes are designed for v1.1 and need a fresh labeled sample before anyone claims a new number.
+| Topic | Store reviews: P / R (positives) | Verdict | Support chats: P / R (positives) | Verdict |
+|---|---|---|---|---|
+| Payment stuck | 100% / 75.0% (12) | **fail** | 100% / 70.0% (20) | **fail** |
+| Home navigation | 100% / 100% (22) | pass | 100% / 87.5% (16) | **insufficient evidence** |
+| Missing cashback | 100% / 100% (4) | **insufficient evidence** | 100% / 83.3% (24) | pass |
+| Cashback rules | 100% / 91.2% (34) | pass | 100% / 45.5% (11) | **fail** |
+
+There were no false positives in any cell. All 24 misses are grouped by cause in
+[`known_failures.md`](evaluation/results/known_failures.md): rules-change wording (9), pending-cashback questions
+with frustration (4), payments returned after a week (4), "went through in the end" (4), money held for a purchase
+(1) and one codebook boundary (2). Each cause names a v1.2 candidate or a codebook decision for the team. Nothing
+was changed after scoring: a v1.2 needs another untouched labeled sample before it can claim a number.
+[`results.md`](evaluation/results/results.md) has the intervals; the scorecard below has every gate.
+
+**How the fresh test was made.** The v1 test was consumed: it was scored with v1.0, and its errors were read and
+used to write v1.1. A new sample of 400 reviews and 400 chats was drawn from the pilot period (6 Jul – 30 Aug
+2026), excluding the 400 v1 pilot records (seed `nimbus-split-v2`, `evaluation/make_fresh_test.py`). The pack has
+no later period, so the fresh test and the replayed pilot share those weeks. Four blind stand-in readers labeled it
+under codebook v1.1: two readers per item, splitting the sample into two halves. They agreed on the topic set for
+796 of 800 items (Cohen's κ per topic 0.97–1.00). A third blind reader settled the 8 disagreements. All readings
+are kept in `evaluation/data/labels/test_v2_readers.csv`. 160 of 771 non-empty texts also occur word for word in
+data that was read during development.
+
+**Candidates compared before locking** ([`candidates.md`](evaluation/results/candidates.md), development data
+only, 5 folds grouped by text template): rules v1.0, rules v1.1, a local TF-IDF + logistic classifier with
+per-topic thresholds and abstention, and a hybrid. TF-IDF missed a target in 7 of 8 cells (recall 30–56% in six)
+and abstained on 5–7% of records. The hybrid added no true positives and lowered precision. Rules v1.1 were
+locked. An LLM candidate was not run: it would need a fixed model, a measured cost and an offline demo plan.
+
+**History: rules v1.0 on test v1: 1 of 8 cells pass, 3 fail, 4 insufficient evidence** (one stand-in reader per
+item, codebook v1.0). The earlier README reported this as a pooled per-source pass; that pooling is dropped. All
+33 v1 errors, and what v1.1 did about each cause, are in the second part of `known_failures.md`.
+
+**Acceptance scorecard** ([`scorecard.md`](evaluation/results/scorecard.md)): one row per gate with target,
+observed value, sample, version and verdict. Integrity gates are checked by `tests/test_integrity.py` and
+`tests/test_evaluation.py`, and all pass: rebuilds keep editions, quotes and decision links; incomplete weeks
+are held; composition adds up after corrections; edition links open the right edition. **The release decision
+rule is not met**: three classification cells fail and two are unproven, and the live operating criteria
+(freshness and Monday schedule, adoption, backup operator, retention and restore, analyst minutes) are unverified.
 
 Operating measurements on a laptop ([`ops_measurements.md`](evaluation/results/ops_measurements.md)):
-- **Pages:** with 12 leads opening pages at once, p95 was 274 ms (target ≤ 2 s).
+- **Pages:** with 12 leads opening pages at once, p95 was 286 ms (target ≤ 2 s).
 - **Import:** a full replay of the pack (import, validation, classification and 52 weekly snapshots) ran far
   above the 1,450 and 4,350 records/hour targets.
 
@@ -95,22 +133,25 @@ Operating measurements on a laptop ([`ops_measurements.md`](evaluation/results/o
 
 | What | Version |
 |---|---|
-| Rules ("the model") | `nimbus/taxonomy.json` **v1.0.0** with `classify.py`, `ingest.py` and `real_words.txt`: code+rules SHA-256 prefix **`aaf1e5ae73c9647f`** (in `results.json`) |
-| Codebook | `evaluation/codebook.md` v1.0 |
+| App | 1.1.0 |
+| Rules ("the model") | `nimbus/taxonomy.json` **v1.1.0** with `classify.py`, `ingest.py` and `real_words.txt`: code+rules SHA-256 prefix **`0dfc7ee9484cfdb7`** (in each run record). History: v1.0.0, `aaf1e5ae73c9647f` |
+| Codebook | `evaluation/codebook.md` **v1.1** (changes listed at its end); v1.0 kept as `codebook_v1.0.md` |
 | Data | Nimbus data pack v1, `materials/case-06-nimbus-data.zip`, SHA-256 `c1ae5e5c6b57…` (full value in `evaluation/data/splits.json`) |
-| Split | seed `nimbus-split-v1`, record IDs in `evaluation/data/splits.json` |
+| Splits | fresh test: seed `nimbus-split-v2`, `evaluation/data/splits_v2.json`; v1 test and pilot sample: seed `nimbus-split-v1`, `splits.json` |
+| Evaluation runs | one immutable JSON per scoring in `evaluation/results/runs/`, with its own code, rules, codebook, label, split and pack hashes, Python version and time; locks in `results/locks/` |
 | Runtime | Python standard library only; tested from a clean copy on Python 3.9.6, 3.12 and 3.14 (macOS) |
 
 The prototype stands in for parts of a real pilot. Each stand-in is listed here.
 
 | Real thing | Stand-in in this repository |
 |---|---|
-| Two independent human reviewers with adjudication | **Claude stand-in labelers.** Three separate Claude agents labeled the test set (A, B) and the pilot sample (C). Each saw only `evaluation/codebook.md` and the texts: no rules, ratings, Support tags, dates or predictions. Labels are in `evaluation/data/labels/`. Their hand-back notes named a few test records. No topic rule was changed after the first note arrived. A **human spot-check of 50 labels** is prepared in `evaluation/data/labels/spotcheck_50.csv` (score it with `python evaluation/spotcheck.py score`). Until a teammate fills it in, the labels are provisional. |
-| A live pilot with Nimbus users | The **last 8 complete weeks of the pack** (6 Jul – 30 Aug 2026) were held out of all rule writing and replayed as the pilot period: 6,206 reviews and 1,030 chats, about 731,560 real records at the export rates. Users, usage and money are not in the pack. |
-| Daily Store and Support exports | One import of the pack ZIP. Its checksums and cutoffs are recorded on the *Data & evaluation* page. |
+| Two independent human reviewers with adjudication | **Claude stand-in readers.** Fresh test v2: four separate Claude agents (D, E on one half; F, G on the other), each seeing only `evaluation/codebook.md` and the texts, with no rules, ratings, Support tags, dates or predictions. A fifth settled the disagreements under the same constraints, seeing the two readings and their notes. The rules were frozen before any of these labels was opened. Test v1 and the pilot sample were labeled by three earlier agents (A, B, C), one per item. Human spot-check sheets are ready: `evaluation/data/labels/spotcheck_v2.csv` (68 records, including every record where the app and the label disagree) and `spotcheck_50.csv` for v1. Score them with `python evaluation/spotcheck.py score v2`. Until a teammate fills them in, the labels are provisional. |
+| A live pilot with Nimbus users | The **last 8 complete weeks of the pack** (6 Jul – 30 Aug 2026) were held out of writing rules v1.0 and replayed as the pilot period (v1.1 also used the 400 labeled pilot v1 records from it, never the fresh v2 records): 6,206 reviews and 1,030 chats, about 731,560 real records at the export rates. Users, usage and money are not in the pack. |
+| Daily Store and Support exports | One import of the pack ZIP. Each file's checksum, last record, import time and **declared coverage window** (from the pack README: reviews Sep 2023 – Aug 2026, chats Sep 2025 – Aug 2026) are recorded on the *Data & evaluation* page. A real export would declare its own window. |
 | A late or missing export | The *Simulate a late Support export* button. |
-| Scheduled Monday publication | The weekly editions are built on start-up. Revised editions come from the *Publish* button. |
-| Encrypted backup storage | Not built. The database is rebuilt from versioned inputs in seconds. |
+| Scheduled Monday publication | The weekly editions are built on start-up. Revised editions come from the *Publish* button. Arrival lag, freshness and the Monday deadline are therefore not measured. |
+| Notification of Product Ops on a hold | Not built. The hold banner states the action required and says that no notification is sent. |
+| Encrypted backup storage, 12-month retention | Not built. Derived data is rebuilt from versioned inputs in seconds, but corrections and decisions live only in `var/`; restore from backup is untested. |
 | Lead decisions and analyst corrections | Entered in the UI during the demo. None ship with the repository. |
 
 ## How the numbers are computed
@@ -128,12 +169,17 @@ The prototype stands in for parts of a real pilot. Each stand-in is listed here.
   separately.
 - **Releases:** they join on the app version the customer reported. Web chats have no version and stay in an
   *unknown* bucket. A release is context for an investigation, not proof of cause.
-- **Freeze:** each weekly edition freezes its member IDs, assignments, counts, versions and cutoff in one
-  transaction. It is published only when four checks pass:
-  1. both feeds are complete against their trailing 8-week median;
+- **Freeze:** each weekly edition freezes its members with their text, statuses and partial evidence, the
+  assignments with their matched spans, counts, versions, feed checksums and cutoff, in one transaction. Later
+  imports, rule changes and rebuilds cannot alter it. It is published only when all checks pass:
+  1. each feed **declares coverage through the end of the week** (a volume comparison with the trailing 8-week
+     median is kept as a second, anomaly check; with no 8-week history, coverage alone decides);
   2. the release calendar is fresh;
-  3. every count equals the number of quotes it links to;
-  4. otherwise it is **held**.
+  3. every count equals the number of quotes it links to, and the sample composition adds up to the denominator;
+  4. otherwise the edition is **held**, and the last verified edition stays on screen.
+- **Composition:** every sampled record is either in a priority topic or in exactly one residual category (empty,
+  no issue, vague, partial evidence, other issue, or *topic removed by an analyst*).
+- **Accuracy chips:** each share carries the result of the locked test of the rules that froze it.
 - **Import repairs:** the importer quarantines 78 reviews that have no timestamp and drops 178 duplicate rows. It
   also repairs 215 `DD.MM.YYYY` dates, which fill exactly the 4–12 Nov 2024 gap, plus store, rating and version
   formats and HTML entities. Every repair is listed on the record.
@@ -144,38 +190,53 @@ The prototype stands in for parts of a real pilot. Each stand-in is listed here.
 run.py                      the one command
 nimbus/
   ingest.py                 read the ZIP, validate, repair or quarantine, dedupe, join releases
-  classify.py, taxonomy.json  explicit rules with rule IDs, matched spans and typo repair
+  classify.py, taxonomy.json  explicit rules (v1.1.0) with rule IDs, matched spans, typo repair, partial evidence
   real_words.txt            dictionary that stops typo repair from changing real words (built from dev data)
   digest.py                 weekly sample, shares, intervals, snapshot freeze, publication checks, audit draw
   web.py, charts.py, static/  local web interface and inline SVG charts
-  build.py, db.py, config.py
+  build.py                  staged rebuild that keeps frozen editions, corrections and decisions
+  db.py, config.py
 evaluation/
-  codebook.md               labeling instructions
-  make_splits.py            froze the test and pilot samples before any rule was written
-  data/                     split manifest, labeling sheets, stand-in labels, spot-check sheet
-  evaluate.py               scores the test set (once) and the pilot
-  known_failures.py         groups every error by cause
-  bench.py                  operating measurements
-  results/                  results.md/json, errors_*.csv, known_failures.md, ops_measurements.md
-tests/                      rule regression tests, import/digest/web integration tests
+  codebook.md               labeling instructions v1.1 (codebook_v1.0.md: the text test v1 was labeled with)
+  make_splits.py            froze the v1 test and pilot samples before any rule was written
+  make_fresh_test.py        drew the fresh v2 test from the untouched part of the pilot period
+  data/                     split manifests, labeling sheets, all readers' labels, spot-check sheets
+  evaluate.py               scores a set into an immutable run record and composes the report
+  compare_candidates.py     rules v1.0 / v1.1 / TF-IDF / hybrid on grouped development folds
+  known_failures.py         groups every error by cause (fresh test, then v1 history)
+  bench.py, scorecard.py    operating measurements; acceptance scorecard
+  results/                  results.md/json, runs/, locks/, errors_*.csv, known_failures.md, candidates.md,
+                            ops_measurements.md, scorecard.md, scoring_log.md
+tests/                      rule regression tests, import/digest/web integration tests, integrity and
+                            evaluation-provenance tests from the acceptance audit
 materials/                  the case, brief, report, pitch, architecture board, HW6 brief and data pack
 IMPLEMENTATION_PLAN.md      the plan this prototype follows
+PROTOTYPE_AUDIT.md          the acceptance audit of the first prototype; AUDIT_RESPONSE.md maps each finding
+                            to its change and its check
 ```
 
 **Where this build departs from the plan:**
 - It uses only Python's standard library instead of Flask, so it runs on a clean machine without installing
   anything.
-- The test set is drawn from Jan–Jul 2026, when the three incidents were active, so each topic has positives.
-- The headline metric is pooled across the four topics, because the per-topic counts are small.
+- The v1 test set was drawn from Jan–Jul 2026, when the three incidents were active, so each topic has positives.
+  The fresh v2 test had to come from the pilot period, the only untouched data left; some cells there have fewer
+  than 20 positives and are reported as insufficient evidence.
+- The gate is applied per topic and per source, as on the architecture board. The first prototype pooled the four
+  topics per source; that is withdrawn.
+- Rules v1.1 were written after reading the v1 errors, which the plan allows only with a fresh test afterwards;
+  that fresh test is v2.
 
 ## Limitations
 
-- **Synthetic, template-built texts.** 176 of the 770 non-empty test texts also occur word for word in
-  development data, while the records themselves are disjoint. Real feedback will be more varied, and recall will
-  drop.
-- **Rules miss paraphrases and irony.** That is the expected weakness of the rules-first design. The audit queue
-  is the safety net. If the misses keep coming, the plan's trigger to compare a local TF-IDF classifier with
-  abstention applies.
+- **Synthetic, template-built texts.** 160 of the 771 non-empty fresh-test texts (176 of 770 in test v1) also
+  occur word for word in data read during development, while the records themselves are disjoint. Real feedback
+  will be more varied, and recall will drop.
+- **Rules miss paraphrases and irony.** That is the expected weakness of the rules-first design, and the fresh
+  test confirms it for stuck payments and rules-change complaints in chats. The audit queue is the safety net. The
+  TF-IDF comparison the plan triggers was run and did worse; an LLM comparison is the next candidate if a v1.2 of
+  the rules still misses the gate on fresh data.
+- **Thin positives.** Several cells have 4–16 positives even with 400 records per source; a pass there would need
+  a larger or deliberately enriched labeled sample, reported separately from representative estimates.
 - **Reference labels come from stand-ins** until the human spot-check is done.
 - **No usage, conversion or cost data is in the pack.** Adoption and money figures belong to the pilot design,
   not to this repository.

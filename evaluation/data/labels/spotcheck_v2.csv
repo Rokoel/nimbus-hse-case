@@ -1,0 +1,69 @@
+record_id,text,human_topics,comment,standin_topics,standin_residual,stratum
+rvd65768f,Best,,,,no_issue,agreed negative
+rv1c0610c,Trash,,,,vague,agreed negative
+rv38762a8,😍,,,,no_issue,agreed negative
+chc4bd0ba,"Hello, how do I change my plan to Family 45? Thank you.",,,,no_issue,agreed negative
+chc4da1f8,"Guys, hello, I need help. Can I cancel a payment I just made? Thanks in advance.",,,,no_issue,agreed negative
+ch6c40746,"Hello, the referral status shows pending for 8 days.",,,,other_issue,agreed negative
+rv7ddf339,"FIVE STARS, WELL DESERVED.",,,,no_issue,agreed negative
+ch26459bd,"Hello, I need help. How long does identity verification take? It happened on 3 August around 21:00.",,,,no_issue,agreed negative
+chb9b45c0,"what are the limits for transfers? i am on galaxia a7, version 5.30.0",,,,no_issue,agreed negative
+ch3f08a95,"URGENT. The cashback for my pharmacies purchases was not credited, only $2.94 came. Nobody warned us. What should I do?",,,cashback_missing;cashback_rules,,app disagrees
+rv6f1aad3,"One star. Payment is lost, $193 taken. Also, logged out at random. Reference PM-923236.",,,payment_stuck,,agreed positive
+rv47527b7,Good app.,,,,no_issue,agreed negative
+rv58b7ad9,Add the kindergarten fee to the billers list. Makes life easier. Mostly transfers for me.,,,,no_issue,agreed negative
+rv2e97741,"Guys, I feel cheated by the new cashback rules. Besides, verification pending for 10 days. Nobody warned us. I am seriously thinking of closing the account. Two stars until it is fixed.",,,cashback_rules,,agreed positive
+rvb26e014,,,,,empty,agreed negative
+che80693c,"Hi team, can I transfer to a bank account? My phone is Orchard Mini 6.",,,,no_issue,agreed negative
+chb6e2ae8,"Okay so good morning, I changed my phone and cannot log in. Wasted 4 minutes on this. Thanks in advance.",,,,other_issue,agreed negative
+rv7d96a5a,"Hidden fees are scam. Also, app shows 0 GB, I have plenty. Since 3 August.",,,,other_issue,agreed negative
+rv4b4eaf9,Honest review! Solid app! Does what it should!,,,,no_issue,agreed negative
+rv924e09c,Okay so five stars for hide and seek. Found the pay button on day three.,,,home_navigation,,agreed positive
+ch5eb6de1,"Good evening, how do I set up a recurring payment? Waiting for your reply.",,,,no_issue,agreed negative
+rv2b42fc8,good app,,,,no_issue,agreed negative
+rv6c064bf,QuickPay at the market works every time. Pay all my bills in two minutes. Installed it on my mother's Orchard 14 too.,,,,no_issue,agreed negative
+rvcc34354,"Love it. Convenient, thanks.",,,,no_issue,agreed negative
+ch82ae6ce,"urgent. where can i see the new cashback rules? nobody told me about the $10 cap. i am seriously thinking of closing the account. i need an answer today. my phone is galaxia m3, app version 5.28.0. ???",,,cashback_rules,,agreed positive
+rvfc51769,fuel no longer counts for cashback. seriously? that is $1.68 less than i was promised.,,,cashback_rules,,agreed positive
+chfb789f0,"Good morning! I did not get cashback for a purchase of $103.31 in groceries! It is a few dollars a month, but it is my money! Do I need to go to the office for this?",,,cashback_missing,,agreed positive
+rvae78891,nimbus plus is a joke. all i need is to make one payment. i am seriously thinking of closing the account. one star until it is fixed. my phone is galxia a7.,,,cashback_rules,,agreed positive
+chacb8f38,"Hi team, where is the list of all services? Please help.",,,home_navigation,,agreed positive
+chb710f28,"Hi, where are notification settings?",,,home_navigation,,agreed positive
+rv6dc3c25,"Give us back the old menu. Can't find transfers after the update. User since 2021. I found a way around it, but it takes twice as long.",,,home_navigation,,agreed positive
+rv10dd21a,"Cashback pending forever. Not the end of the world, but not what was promised. Moving to Zephyr.",,,cashback_missing,,agreed positive
+rv026aa35,"The cap is now $10 a month, it used to be $25. Lower caps, fewer categories, same fees. Not the end of the world, but not what was promised.",,,cashback_rules,,agreed positive
+chba1c3a0,"Hello, the fuel payment failed at the pump but $55 was held. And another thing: heatwave Gas says they did not receive my payment of $70.53 made on 11 July. Please help. I use Orchard 12.",,,payment_stuck,,agreed positive
+ch7c37a92,"The fuel payment failed at the pump but $31.82 was held. Besides, the app crashes when I open payment history.",,,payment_stuck,,agreed positive
+chf1cdfdb,"Hello, I need help. Why did I get no cashback for fuel this month? Nobody warned us. What should I do?",,,cashback_missing;cashback_rules,,app disagrees
+rv38a445b,"pinned shortcuts help a bit but the hub is still confusing. first scan & pay vanished from the home screen, now it is called quickpay and lives in the hub. cold not finish what i came for.",,,home_navigation,,agreed positive
+ch8a3a02e,"So, hello, the cashback for my groceries purchases was not credited, only $1.92 came. Also, the fuel payment failed at the pump but $24.37 was held. I am seriously thinking of closing the account. Thanks in advance.",,,cashback_missing;payment_stuck,,agreed positive
+rv45a108f,Used to love this app. Before the redesign this never happened. Payment to Voltera Energy pending for 10 days.,,,payment_stuck,,agreed positive
+che1491f4,"Good morning, where is the list of all services?",,,home_navigation,,agreed positive
+rv2a43cef,"NOT HAPPY. FUEL PAYMENT FAILED AT THE PUMP. IT WENT THROUGH IN THE END, AFTER 9 NERVOUS MINUTES. DELETING THIS GARBAGE. SINCE 10 AUGUST.",,,payment_stuck,,app disagrees
+rv27d3f64,"What a great upgrade: less cashback, more categories I never use. I feel cheated by the new cashback rules.",,,cashback_rules,,agreed positive
+ch1cd9813,why did i get no cashback for fuel this month? the cashback for my fuel purchases was not credited only $4.03 came also why is my transfer under review? i need an answer today,,,cashback_missing,,agreed positive
+ch239e911,"Guys, where can I download a receipt for my payment of $39? Thank you.",,,home_navigation,,app disagrees
+ch341379d,"Hey. The transfer of $58.15 from 16 July is still processing. And another thing: my cashback for June is $4.84, it is usually around $21.40. Is this a mistake?",,,cashback_rules,,app disagrees
+rvfdbfd05,"Really? Can't pay again, and the cashback is a joke now.",,,cashback_rules,,app disagrees
+chf7e3ead,"Guys, good morning. The QuickPay scanner shows a black screen with error QR-7. Camera permission is granted. How do I fix the black screen in the QR scanner? It went through in the end, after 17 nervous minutes. I use Galaxia S10.",,,payment_stuck,,app disagrees
+ch342439f,good evening a payment was returned after a week why? wasted 19 minutes on this please check :(,,,payment_stuck,,app disagrees
+cha1f5839,"Hey. This is my third chat about same problem, nobody solved it. Please check.",,,,vague,adjudicated
+ch1c78ab2,hey this is my third chat about the same problem nobody solved it it is a few dollars a month but it is my money what should i do? app version 5.9.0,,,,vague,adjudicated
+ch97f9fae,"So, hello, I need help. I did not get cashback for a purchase of $34 in groceries. Besides, A payment was returned after a week, why? Not the end of the world, but not what was promised. You can do better.",,,cashback_missing;payment_stuck,,app disagrees
+chc552869,good morning when is pending cashback paid out? i am seriously thinking of closing the account please check,,,cashback_missing,,app disagrees
+ch84c8312,"Hello, cashback for my fuel purchases was not credited, only $6 came. Where can I see new cashback rules? Nobody told me about $10 cap. Also, I uploaded my ID 10 times already. Nobody warned us. Thanks in advance. reference is PM-826954.",,,cashback_missing;cashback_rules,,app disagrees
+chd861a6a,"Hello, I need help. When is pending cashback paid out? Besides, the app does not open after the update, white screen. It is several dollars a month, but it is my money. I need an answer today. The reference is PM-634526.",,,cashback_missing,,app disagrees
+cha4be3ce,Where can I download a receipt for my payment of $13.19?,,,home_navigation,,app disagrees
+ch49a534b,"URGENT. A payment was returned after a week, why?",,,payment_stuck,,app disagrees
+chab2f0b3,"Good morning, when is pending cashback paid out? I am seriously thinking of closing the account. Waiting for your reply.",,,cashback_missing,,app disagrees
+rvb8ffcb2,They changed the categories in the small print.,,,cashback_rules,,app disagrees
+rvbd044f6,"Great job, team, really. Sent $197.42 to a friend, arrived the next day.",,,,other_issue,adjudicated
+ch6b13d12,"cashback for my groceries purchases was not credited, only $3.18 came. Also, login loop on my phone, already reinstalled. What else can I do? For June I got $3.18, year ago it was $17. That is $3.18 less than I was promised. Waiting for your reply.",,,cashback_missing;cashback_rules,,app disagrees
+ch6c1128d,"Honestly, hi, the transit ticket I bought does not open. $21 of my money is held. Thanks in advance.",,,payment_stuck,,app disagrees
+ch89a5425,hello i need help the transit ticket i bought does not open it went through in the end afer 9 nervous minutes waiting for your reply,,,payment_stuck,,app disagrees
+rv20c0be0,"Honest review. It asks me to log in again and again. Also, biller not found, payment returned after a week.",,,payment_stuck,,app disagrees
+rv82bcd14,"Well, paying used to take ten seconds, and the cashback is a joke now.",,,cashback_rules,,app disagrees
+ch4ddfa83,"Look, hello, I need help. This is my third chat about the same problem, nobody solved it. That is $160.03 less than I was promised. Thanks for reading.",,,,vague,adjudicated
+che526a8d,"Hey. My cashback for July is $3.87, it is usually around $25. Is this a mistake? The cashback for my pharmacies purchases was not credited, only $3.87 came. All I need is to make one payment.",,,cashback_missing;cashback_rules,,app disagrees
+rv1890446,"Insurance price changed at last step, from $169 to more. It went through in end, after 20 nervous minutes. Version 5.27.0, Orchard 11.",,,payment_stuck,,app disagrees
+chb711239,"Hi team, when is pending cashback paid out? It is a few dollars a month, but it is my money. I need an answer today.",,,cashback_missing,,app disagrees

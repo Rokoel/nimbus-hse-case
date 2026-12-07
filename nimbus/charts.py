@@ -51,7 +51,8 @@ def line_chart(series: list, markers: list, title: str, width: int = 620, height
     xi = {w: i for i, w in enumerate(weeks)}
     step = pw / max(1, len(weeks) - 1)
     vmax = max([n / d * 100 for _s, _l, pts in series for _w, n, d in pts if d] + [1.0])
-    nice = next(v for v in (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100) if v >= vmax * 1.1)
+    # A share cannot exceed 100%, so the axis ceiling is capped there (a 1-of-1 week is a valid 100%).
+    nice = next((v for v in (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80) if v >= vmax * 1.1), 100)
 
     def X(w):
         return left + xi[w] * step

@@ -133,7 +133,10 @@ class Classifier:
                 hit = None
                 for m in r["re"].finditer(norm):
                     if r["negatable"]:
-                        before = norm[max(0, m.start() - 12):m.start()]
+                        # the negation window never crosses into the previous sentence (v1.1, bug B1)
+                        lo = max(0, m.start() - 12)
+                        lo = max((b.end() for b in SENT_BOUND.finditer(norm, lo, m.start())), default=lo)
+                        before = norm[lo:m.start()]
                         if NEGATOR.search(m.group(0)) or NEGATOR.search(before):
                             continue
                     if r["unless"] and r["unless"].search(self._sentence(norm, m.start(), m.end())):
@@ -144,9 +147,12 @@ class Classifier:
                     s, e = idx[hit.start()], idx[hit.end() - 1] + 1
                     evidence.append(Evidence(t["id"], r["id"], s, e, text[s:e]))
                     break
+        # Partial evidence is tracked per topic, also next to a supported topic: one supported issue must not
+        # hide an unresolved second one from the audit queue.
+        supported = {e.topic for e in evidence}
+        near = [t["id"] for t in self.topics if t["id"] not in supported and t["near_miss"].search(norm)]
         if evidence:
-            return Result(status="topic", evidence=evidence)
-        near = [t["id"] for t in self.topics if t["near_miss"].search(norm)]
+            return Result(status="topic", evidence=evidence, near_miss=near)
         if near:
             return Result(status="near_miss", near_miss=near)
         if self.re_vague.match(norm.strip()):

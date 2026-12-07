@@ -1,0 +1,25 @@
+record_id,source,topic,error,rule,matched,gold_topics,gold_residual,pred_topics,pred_status,partial,text
+rv19119d8,review,payment_stuck,FN,,,payment_stuck,,,other_issue,,"not happy. payment stuck as pending over the weekend. $30 of my money is gone. 28 june, around 16:10."
+rvddaa5a2,review,payment_stuck,FN,,,payment_stuck,,,other_issue,,"UPDATE: PAYMENT TO BRIGHTSIDE INSURANCE TOOK 3 DAYS TO ARRIVE, GOT A LATE FEE. IT WAS $24.32 TO CITYPARK PARKING. I AM OUT $24.32 AND NOBODY CAN SAY WHEN IT COMES BACK. UNUSABLE. HOPE SOMEONE READS THIS."
+ch942bb02,chat,payment_stuck,FN,,,payment_stuck,,,near_miss,,"Hi, I need a confirmation that my payment to CityPark parking went through. It was $16 to CityPark parking. Almost missed the due date because of this. Reference PM-849177, 16 January."
+ch894e5b2,chat,payment_stuck,FN,,,payment_stuck,,,other_issue,,"Honestly, hi, the kindergarten fee says they did not receive my payment of $145.71 made on 26 February. I am out $145.71 and nobody can say when it comes back."
+rvadd65b2,review,cashback_rules,FN,,,cashback_rules,,,no_issue,,Nimbus Plus. Plus for whom? Fix it. With Nimbus since 2023.
+rvd81ecf8,review,payment_stuck,FN,,,payment_stuck;cashback_rules,,cashback_rules,topic,,"First you cut the cashback, now this. Payment to my landline took 8 days to arrive, got a late fee. Will change the rating when it works. App version 5.28.0."
+rvdbebfc9,review,home_navigation,FN,,,home_navigation,,,no_issue,,"Great update, now paying a bill is a treasure hunt. Moving to Zephyr."
+ch1d0793b,chat,payment_stuck,FN,,,payment_stuck;cashback_missing,,cashback_missing,topic,,"URGENT. I did not get cashback for a purchase of $17 in groceries. Also, when will $17 come back? The payment to Lumen Internet failed on 19 January and the money is still held."
+chd1c8856,chat,payment_stuck,FN,,,payment_stuck,,,no_issue,,Good evening. The spinner kept spinning after I confirmed $78.55 to AquaNet Water and now the balance is lower but there is no receipt.
+chc89d810,chat,payment_stuck,FN,,,payment_stuck,,,near_miss,,"Well, hey. I need a confirmation that my payment to my landline went through. Waiting for your reply."
+rv8aab7c0,review,payment_stuck,FN,,,payment_stuck,,,near_miss,,"Money was taken but the payment never went through. Left without paying. Fix it. Customer since 2024. Version 5.16.0, Orchard 14."
+ch077dfa0,chat,cashback_missing,FN,,,cashback_missing,,,other_issue,,"Hello, I need help. When is pending cashback paid out? Not the end of the world, but not what was promised. Thanks in advance."
+ch259963d,chat,payment_stuck,FN,,,payment_stuck,,,other_issue,,good afternoon my parking session did not start and i got a fine it went through in the end after 18 nervous minutes what should i do?
+ch48903b6,chat,payment_stuck,FN,,,payment_stuck;home_navigation,,,near_miss,,"Good afternoon. I need a confirmation that my payment to my landline went through. Besides, I can't find my saved billers on the new home screen."
+ch48903b6,chat,home_navigation,FN,,,payment_stuck;home_navigation,,,near_miss,,"Good afternoon. I need a confirmation that my payment to my landline went through. Besides, I can't find my saved billers on the new home screen."
+ch88c8c89,chat,cashback_missing,FN,,,cashback_missing,,,other_issue,,"Hi team, when is pending cashback paid out? That is $135.33 less than I was promised! Do I need to go to the office for this? Waiting for your reply!"
+ch8e7a09f,chat,payment_stuck,FN,,,payment_stuck,,,near_miss,,"Hi, when will $36 come back? The payment to the school lunch account failed on 22 January and the money is still held. On top of that, I do not remember my PIN and the recovery link does not come. It went through in the end, after 10 nervous minutes. Please check."
+ch7bab99d,chat,payment_stuck,FN,,,payment_stuck,,,near_miss,,"Hello, I need help. The fuel payment failed at the pump but $21.22 was held. Please help."
+rv5b8a926,review,cashback_missing,FN,,,cashback_missing,,,other_issue,,"OFFER SAID 10% BACK, GOT NOTHING. IT IS SEVERAL DOLLARS A MONTH, BUT IT IS MY MONEY. DELETING THIS GARBAGE."
+chce4ddee,chat,payment_stuck,FN,,,payment_stuck,,,near_miss,,Hey. I need a confirmation that my payment to my landline went through. Reference PM-613484. Do I need to go to the office for this? Waiting for your reply!!!!!!
+ch79d1de1,chat,cashback_missing,FP,CM1,cashback for my groceries purchases was not credited,cashback_rules,,cashback_missing;cashback_rules,topic,,"I want the old cashback conditions back or I close my account. The cashback for my groceries purchases was not credited, only $2 came."
+rv6307f06,review,payment_stuck,FN,,,payment_stuck,,,near_miss,,One star. Payments take forever since the latest update. Had to kill the app three times to see if my payment went through. Noticed it on 22 January.
+ch2629486,chat,payment_stuck,FN,,,payment_stuck,,,other_issue,,"Hello, CityPark parking says they did not receive my payment of $50.43 made on 16 January. Reference PM-118870."
+ch8579916,chat,home_navigation,FN,,,home_navigation,,,no_issue,,Hey. Where can I find parking after the update?

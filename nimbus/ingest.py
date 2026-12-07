@@ -38,6 +38,9 @@ class Batch:
     rows_duplicate: int = 0
     rows_repaired: int = 0
     cutoff: str | None = None
+    source: str = ""
+    coverage_start: str = ""     # declared coverage [start, end), ISO datetimes
+    coverage_end: str = ""
 
 
 @dataclass
@@ -110,7 +113,10 @@ def load_pack(zip_path: Path = config.PACK_ZIP) -> Pack:
             ("chat", "support_chats_sample.csv.gz", "chat_id", "started_at"),
         ):
             rows, digest = _read_member(zf, member)
-            batch = Batch(file=member, sha256=digest, rows_read=len(rows))
+            d0, d1 = config.FEED_DECLARED[source]
+            batch = Batch(file=member, sha256=digest, rows_read=len(rows), source=source,
+                          coverage_start=f"{d0.isoformat()} 00:00:00",
+                          coverage_end=f"{(d1 + dt.timedelta(days=1)).isoformat()} 00:00:00")
             seen: dict[str, dict] = {}
             cutoff = None
             for row in rows:
@@ -210,10 +216,12 @@ def store_pack(conn, pack: Pack) -> None:
         for b in pack.batches:
             cur = conn.execute(
                 "INSERT INTO import_batch(file,sha256,imported_at,rows_read,rows_loaded,rows_quarantined,"
-                "rows_duplicate,rows_repaired,cutoff) VALUES(?,?,?,?,?,?,?,?,?)",
+                "rows_duplicate,rows_repaired,cutoff,source,coverage_start,coverage_end,coverage_declared_by) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (b.file, b.sha256, now, b.rows_read, b.rows_loaded, b.rows_quarantined,
-                 b.rows_duplicate, b.rows_repaired, b.cutoff))
-            batch_ids["review" if b.file.startswith("store") else "chat"] = cur.lastrowid
+                 b.rows_duplicate, b.rows_repaired, b.cutoff, b.source, b.coverage_start, b.coverage_end,
+                 "data pack README (one window per file)"))
+            batch_ids[b.source] = cur.lastrowid
         cols = ["record_id", "source", "ts", "day", "week", "text", "text_raw", "rating", "store",
                 "platform", "channel", "app_version", "release_id", "version_status", "category_l1",
                 "category_l2", "helpful_votes", "issues"]

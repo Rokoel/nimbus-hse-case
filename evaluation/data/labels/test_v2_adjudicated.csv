@@ -1,0 +1,9 @@
+record_id,topics,residual,rule
+cha4be3ce,home_navigation,,"home_navigation includes questions asking where an app feature lives (cf. ""Where is the list of all services?""); receipt download is an in-app feature, not a physical item or how-to."
+chf1cdfdb,cashback_missing;cashback_rules,,"Expected fuel cashback not credited is cashback_missing, and ""Nobody warned us"" is separate evidence of rules changed without warning (cashback_rules); several topics each with own evidence are all labeled."
+ch3f08a95,cashback_missing;cashback_rules,,"Cashback not credited/short is cashback_missing, and ""Nobody warned us"" is separate evidence of a change without warning (cashback_rules); each topic with its own evidence is labeled."
+ch239e911,home_navigation,,"home_navigation includes questions asking where an app feature lives; asking where to download a receipt is such a where-question about an in-app feature."
+ch1c78ab2,,vague,"Customer is unhappy but never names the issue (a few dollars a month, unspecified), so residual vague rather than other_issue which needs a concrete stated problem."
+cha1f5839,,vague,"Repeat contact about an unnamed problem gives too little detail to name the issue, so residual vague."
+ch4ddfa83,,vague,"A $ shortfall versus a promise with no cashback or other context does not name the issue (evidence, not guesswork), so residual vague."
+rvbd044f6,,other_issue,"Clear sarcasm counts: ironic praise of a next-day transfer to a friend is a delayed person-to-person transfer, which payment_stuck excludes, so other_issue."
