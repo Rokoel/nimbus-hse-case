@@ -9,7 +9,9 @@ Training needs the pinned packages in evaluation/requirements-train.txt (scikit-
 does not: it reads the exported JSON with the standard library (nimbus/tfidf.py).
 
 Declared design (fixed before the comparison was run):
-* Data: evaluation/data/labels/dev_v1.2_labels.csv, all labels under codebook v1.2. "representative" rows (random
+* Data: the frozen development base (evaluation/dev_base.py: dev_base_v1.2.json, one list of IDs, template groups
+  and folds shared with every other candidate) over evaluation/data/labels/dev_v1.2_labels.csv, all labels under
+  codebook v1.2 (ratified in CODEBOOK_V1_2_DECISION_RU.md). "representative" rows (random
   samples: test v1, pilot v1, test v2) give every metric; "enriched" rows (keyword strata) are used for training
   and reported separately as a diagnostic, never as precision estimates.
 * Input: the record text only (no IDs, notes, dates, releases, ratings). Empty texts keep the empty status.
@@ -26,7 +28,10 @@ Declared design (fixed before the comparison was run):
   >= 20 positive template groups in the inner predictions; then one per source. No threshold reaching 90%
   precision -> the topic is never assigned and its cells fail.
 * Uncertainty: a score in [band x threshold, threshold) is unresolved: not counted, sent to the audit queue, and
-  an FN in every metric. The band factor is chosen at export from the weekly audit budget.
+  an FN in every metric. The band factor is chosen at export from the weekly audit budget, on the weekly digest
+  samples minus every reserved final-sample ID.
+* Export follows the same procedure one level up: grid and thresholds from grouped 5-fold out-of-fold predictions
+  over all development data, with the same source-specific rule, so the app applies what was evaluated.
 * Arm choice: the proposed arm (word + char) is exported; the number-token variant replaces it only if it is no
   worse in any representative cell (precision and recall) and better in at least one.
 """
@@ -53,10 +58,11 @@ from sklearn.linear_model import LogisticRegression
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "evaluation"))
-from nimbus import config, digest, ingest  # noqa: E402
+from nimbus import config, ingest  # noqa: E402
 from nimbus.classify import Classifier  # noqa: E402
 from nimbus.tfidf import prep  # noqa: E402
 import compare_candidates as cc  # noqa: E402
+import dev_base  # noqa: E402
 
 TOPICS = ["payment_stuck", "home_navigation", "cashback_missing", "cashback_rules"]
 SOURCES = ["review", "chat"]
@@ -71,7 +77,7 @@ P_TARGET, R_TARGET, MIN_SUPPORT = 0.90, 0.80, 20
 SOURCE_SPECIFIC_MIN_GROUPS = 20
 BAND_FACTORS = (0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3)
 NEAR_MISS_CAPACITY = config.AUDIT_BUDGET_PER_WEEK // 6        # near-miss stratum, per source and week
-MODEL_VERSION = "1.0.0"
+MODEL_VERSION = "1.1.0"      # 1.1.0: source-specific thresholds as evaluated; band chosen without reserved IDs
 
 ARMS = {
     "word": {"vectorizers": [("word", (1, 2))], "numnorm": False},
@@ -106,15 +112,9 @@ def wilson(k: int, n: int, z: float = 1.96):
 
 # ---------------------------------------------------------------- data
 def load_items() -> list:
-    recs = {r["record_id"]: r for r in ingest.load_pack().records}
-    items = []
-    with open(LABELS, newline="", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            rec = recs[r["record_id"]]
-            items.append({"id": r["record_id"], "source": rec["source"], "text": rec["text"], "part": r["part"],
-                          "stratum": r["stratum"], "group": r["template_group"],
-                          "gold": {t for t in r["topics"].split(";") if t},
-                          "outer": fold_of(r["template_group"], OUTER, "outer")})
+    """The frozen development base: same IDs, groups and folds for every candidate (checks the label hash)."""
+    items = dev_base.load()
+    assert all(it["outer"] == fold_of(it["group"], OUTER, "outer") for it in items)
     return items
 
 
@@ -393,6 +393,11 @@ def compare() -> None:
         "created": dt.datetime.now().isoformat(timespec="seconds"),
         "labels": {"file": LABELS.name, "sha256_16": sha(LABELS)}, "codebook": {"file": CODEBOOK.name,
                                                                                  "sha256_16": sha(CODEBOOK)},
+        "development_base": {"file": dev_base.BASE.name, "sha256_16": sha(dev_base.BASE)},
+        "decision_parameters": {
+            "rules v1.1": "a rule match assigns the topic; partial evidence (near miss) is unresolved, an FN",
+            "TF-IDF": "per outer fold: grid point and threshold(s) chosen on inner folds (see results.*.choices); "
+                      "unresolved band 0.5 x threshold, an FN"},
         "folds": {"outer": OUTER, "inner": INNER, "rule": "sha256('outer|' + template_group) % 5",
                   "assignment_sha256_16": h(json.dumps(sorted((it["id"], it["outer"]) for it in items)))[:16]},
         "dependencies": {"python": platform.python_version(), "scikit-learn": sklearn.__version__,
@@ -464,37 +469,59 @@ def write_report(results, folds, paired, items, manifest) -> None:
 
 
 # ---------------------------------------------------------------- export
+def thr_for(thresholds: dict, t: str, source: str) -> float:
+    v = thresholds[t]
+    return v[source] if isinstance(v, dict) else v
+
+
 def weekly_band(featurizer, models, thresholds) -> tuple:
-    """Smallest band factor whose unresolved records fit the near-miss stratum in every week and source."""
+    """Smallest band factor whose unresolved records fit the near-miss stratum in every week and source.
+
+    Scored on the weekly digest samples minus every reserved final-sample ID (dev_base.weekly_samples). The reserve
+    sits in the pilot weeks, where it is about a third of the sample, so each week's count is scaled up to the
+    week's full sample size (a count of IDs; no reserved text is scored)."""
     pack = ingest.load_pack()
-    by_week = defaultdict(list)
-    for r in pack.records:
-        if r["week"] >= config.DIGEST_FIRST_WEEK.isoformat() and r["source"] in SOURCES:
-            by_week[(r["week"], r["source"])].append(r)
-    sample = []
-    for (week, s), rs in by_week.items():
-        rs = sorted(rs, key=lambda r: digest._order_key(week, s, r["record_id"]))[:config.DIGEST_SAMPLE_PER_SOURCE]
-        sample += [(week, s, r["text"]) for r in rs if r["text"].strip()]
+    sample = [(r["week"], r["source"], r["text"]) for r in dev_base.weekly_samples(pack)]
+    full, used = dev_base.weekly_sample_sizes(pack), Counter((w, s) for w, s, _ in sample)
     X = featurizer.transform([x[2] for x in sample])
     S = {t: lr_scores(models[t], X) for t in TOPICS}
     table = {}
     for f in BAND_FACTORS:
         counts = Counter()
         for n, (week, s, _) in enumerate(sample):
-            unres = any(thresholds[t] > S[t][n] >= f * thresholds[t] for t in TOPICS)
-            if unres:
+            if any(thr_for(thresholds, t, s) > S[t][n] >= f * thr_for(thresholds, t, s) for t in TOPICS):
                 counts[(week, s)] += 1
-        table[f] = max(counts.values()) if counts else 0
+        table[f] = round(max(k * full[ws] / used[ws] for ws, k in counts.items()), 1) if counts else 0
     fits = [f for f in BAND_FACTORS if table[f] <= NEAR_MISS_CAPACITY]
-    return (min(fits) if fits else None), table
+    return (min(fits) if fits else None), table, len(sample)
+
+
+def development_quality(arm: str) -> dict | None:
+    """The exported arm's out-of-fold cells from the last comparison, shown in the app as its own quality."""
+    path = OUT / "manifest.json"
+    if not path.exists():
+        return None
+    m = json.loads(path.read_text())
+    r = m["results"].get(f"TF-IDF {arm}")
+    if not r or m["development_base"]["sha256_16"] != sha(dev_base.BASE):
+        return None
+    rows = []
+    for key, c in r["representative"].items():
+        s, t = key.split("/")
+        rows.append({"source": s, "topic": t, "scope": "topic", **{k: c[k] for k in (
+            "positives", "tp", "fp", "fn", "precision", "recall", "verdict")}})
+    return {"kind": "development (out-of-fold)", "title": "grouped 5-fold cross-validation on the development base",
+            "records": m["items"]["representative"], "comparison_created": m["created"], "rows": rows}
 
 
 def export(arm: str = PROPOSED) -> None:
     items = load_items()
-    rep_mask = [it["part"] == "history" for it in items]
     use = [it for it in items if it["text"].strip()]
     texts = np.array([it["text"] for it in use], dtype=object)
-    # hyper-parameters and thresholds: grouped 5-fold CV over all development data, as in the comparison
+    src = np.array([it["source"] for it in use])
+    # Same procedure as the comparison, one level up: grid point and threshold(s) from grouped out-of-fold
+    # predictions over all development data; one threshold per source when both sources have enough positive
+    # template groups among the representative records (SOURCE_SPECIFIC_MIN_GROUPS), otherwise one shared.
     choice = {}
     rep = np.array([it["part"] == "history" for it in use])
     folds = []
@@ -512,17 +539,29 @@ def export(arm: str = PROPOSED) -> None:
             thr, r, p = best_threshold(sc[rep], y[rep])
             key = (r, p or 0, -C)
             if best is None or key > best[0]:
-                best = (key, C, cw, thr)
-        _, C, cw, thr = best
-        choice[t] = {"C": C, "class_weight": cw, "threshold": thr}
-        print(f"  {t}: C={C} class_weight={cw or 'none'} threshold={thr}")
+                best = (key, C, cw, thr, sc)
+        _, C, cw, thr, sc = best
+        pos_groups = {s_: len({it["group"] for it in use if it["part"] == "history" and it["source"] == s_
+                               and t in it["gold"]}) for s_ in SOURCES}
+        threshold = thr
+        if all(n >= SOURCE_SPECIFIC_MIN_GROUPS for n in pos_groups.values()):
+            threshold = {s_: best_threshold(sc[rep & (src == s_)], y[rep & (src == s_)])[0] for s_ in SOURCES}
+        choice[t] = {"C": C, "class_weight": cw, "threshold": threshold, "positive_groups": pos_groups}
+        print(f"  {t}: C={C} class_weight={cw or 'none'} threshold={threshold} positive groups={pos_groups}")
     fz = Featurizer(arm).fit(texts)
     X = fz.transform(texts)
     models = {t: fit_lr(X, np.array([int(t in it["gold"]) for it in use]), choice[t]["C"], choice[t]["class_weight"])
               for t in TOPICS}
-    thresholds = {t: (choice[t]["threshold"] if choice[t]["threshold"] is not None else 1.01) for t in TOPICS}
-    band, band_table = weekly_band(fz, models, thresholds)
+
+    def never(v):                      # no threshold reached 90% precision: the topic is never assigned
+        return 1.01 if v is None else v
+    thresholds = {t: ({k: never(v) for k, v in choice[t]["threshold"].items()}
+                      if isinstance(choice[t]["threshold"], dict) else never(choice[t]["threshold"])) for t in TOPICS}
+    band, band_table, n_band = weekly_band(fz, models, thresholds)
     band = band if band is not None else 0.95
+
+    def scaled(v):
+        return {k: x * band for k, x in v.items()} if isinstance(v, dict) else v * band
     art = {
         "version": MODEL_VERSION,
         "created": dt.datetime.now().isoformat(timespec="seconds"),
@@ -535,23 +574,30 @@ def export(arm: str = PROPOSED) -> None:
              "vocabulary": [term for term, _ in sorted(v.vocabulary_.items(), key=lambda kv: kv[1])],
              "idf": [float(x) for x in v.idf_]} for v in fz.vecs]},
         "model": {t: {"coef": [float(x) for x in models[t].coef_[0]], "intercept": float(models[t].intercept_[0]),
-                      "threshold": thresholds[t], "band_low": thresholds[t] * band,
-                      "C": choice[t]["C"], "class_weight": choice[t]["class_weight"] or "none"} for t in TOPICS},
+                      "threshold": thresholds[t], "band_low": scaled(thresholds[t]),
+                      "C": choice[t]["C"], "class_weight": choice[t]["class_weight"] or "none",
+                      "positive_groups": choice[t]["positive_groups"]} for t in TOPICS},
         "selection": {"threshold_rule": f"highest recall with precision >= {P_TARGET} on grouped out-of-fold "
-                                        "representative predictions; ties to the higher threshold",
+                                        "representative predictions; ties to the higher threshold; one threshold per "
+                                        f"source when both sources have >= {SOURCE_SPECIFIC_MIN_GROUPS} positive "
+                                        "template groups, as in the comparison",
                       "band_factor": band, "band_rule": f"smallest factor in {list(BAND_FACTORS)} whose weekly "
                       f"unresolved records fit the near-miss audit stratum ({NEAR_MISS_CAPACITY} per source)",
+                      "band_sample": f"weekly digest samples of all weeks, non-empty, minus every reserved final-sample "
+                                     f"ID: {n_band} records; each week's count scaled to its full sample size",
                       "max_weekly_unresolved_by_factor": {str(k): v for k, v in band_table.items()},
                       "score": "decision score (logistic output), not a calibrated probability"},
         "training": {"labels": LABELS.name, "labels_sha256_16": sha(LABELS), "codebook_sha256_16": sha(CODEBOOK),
-                     "records": len(use), "representative": sum(rep_mask), "dependencies": {
+                     "development_base_sha256_16": sha(dev_base.BASE),
+                     "records": len(use), "representative": int(rep.sum()), "dependencies": {
                          "python": platform.python_version(), "scikit-learn": sklearn.__version__,
                          "numpy": np.__version__, "scipy": scipy.__version__}},
+        "quality": development_quality(arm),
     }
     ARTIFACT.parent.mkdir(parents=True, exist_ok=True)
     ARTIFACT.write_text(json.dumps(art, separators=(",", ":")))
     print(f"wrote {ARTIFACT} ({ARTIFACT.stat().st_size / 1e6:.1f} MB); band factor {band}; "
-          f"max weekly unresolved by factor {band_table}")
+          f"max weekly unresolved by factor {band_table} on {n_band} records")
     write_fixture(fz, models, thresholds, band, use)
 
 

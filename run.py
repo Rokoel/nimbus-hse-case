@@ -4,6 +4,7 @@
     python run.py --rebuild      # rebuild from the data pack
     python run.py --port 9000 --no-browser
     python run.py --classifier tfidf   # the TF-IDF candidate, in its own database (var/nimbus-tfidf.sqlite3)
+    python run.py --classifier gigachat   # the GigaChat candidate: offline replay of cached answers, own database
 """
 import argparse
 import sys
@@ -25,14 +26,19 @@ def main() -> None:
     ap.add_argument("--rebuild", action="store_true", help="rebuild the database from the data pack")
     ap.add_argument("--no-browser", action="store_true", help="do not open a browser window")
     ap.add_argument("--build-only", action="store_true", help="build the database and exit")
-    ap.add_argument("--classifier", choices=("rules", "tfidf"), default=None,
-                    help="rules (released, default) or tfidf (candidate; uses its own database)")
+    ap.add_argument("--classifier", choices=("rules", "tfidf", "gigachat"), default=None,
+                    help="rules (released, default), or a candidate in its own database: tfidf, or gigachat "
+                         "(replays cached answers offline; never calls the API)")
     args = ap.parse_args()
     if args.classifier:
         config.CLASSIFIER = args.classifier
     if config.CLASSIFIER != "rules":
-        if not config.TFIDF_ARTIFACT.exists():
-            sys.exit(f"No model artifact at {config.TFIDF_ARTIFACT}: run evaluation/train_tfidf.py first.")
+        need = {"tfidf": (config.TFIDF_ARTIFACT, "run evaluation/train_tfidf.py export first"),
+                "gigachat": (config.GIGACHAT_FROZEN, "no frozen GigaChat candidate yet: run the development trial "
+                                                     "(evaluation/gigachat_trial.py), then its freeze command")}
+        path, how = need[config.CLASSIFIER]
+        if not path.exists():
+            sys.exit(f"No {path.name}: {how}.")
         config.DB_PATH = config.VAR_DIR / f"nimbus-{config.CLASSIFIER}.sqlite3"
         print(f"Candidate classifier '{config.CLASSIFIER}': using {config.DB_PATH.name}, separate from the "
               f"released digest.")

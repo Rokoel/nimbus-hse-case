@@ -12,7 +12,7 @@ import subprocess
 from . import __version__, config, db
 from .classify import Classifier
 
-STATUSES = ("empty", "no_issue", "vague", "near_miss", "other_issue", "analyst_cleared")
+STATUSES = ("empty", "no_issue", "vague", "near_miss", "other_issue", "analyst_cleared", "model_error")
 
 
 def code_version() -> str:
@@ -40,10 +40,11 @@ def _order_key(week: str, source: str, record_id: str) -> str:
 
 # ---------------------------------------------------------------- classification of the ledger
 def classify_all(conn, classifier: Classifier) -> None:
-    rows = conn.execute("SELECT record_id, text FROM record").fetchall()
+    rows = conn.execute("SELECT record_id, source, text FROM record").fetchall()
     assigns, statuses = [], []
+    by_source = getattr(classifier, "uses_source", False)     # candidates may apply source-specific thresholds
     for r in rows:
-        res = classifier.classify(r["text"])
+        res = classifier.classify(r["text"], source=r["source"]) if by_source else classifier.classify(r["text"])
         statuses.append((r["record_id"], res.status, ",".join(res.near_miss) or None))
         for e in res.evidence:
             feats = getattr(e, "features", None)
@@ -224,7 +225,8 @@ def build_snapshot(conn, week: str, classifier: Classifier, *, simulate_late_fee
             near = [r for r in ids if st.get(r, (None, None))[1]]
             nset = set(near)
             assigned = [r for r in sorted(with_topic) if r not in nset]
-            unassigned = [r for r in ids if r not in with_topic and r not in nset and final_status[r] != "empty"]
+            unassigned = [r for r in ids if r not in with_topic and r not in nset and
+                          final_status[r] not in ("empty", "model_error")]
             picks = []
             for stratum, pool in (("near-miss", near), ("random: has topic", assigned),
                                   ("random: no topic", unassigned)):
@@ -232,6 +234,18 @@ def build_snapshot(conn, week: str, classifier: Classifier, *, simulate_late_fee
                     picks.append((sid, rid, stratum))
             conn.executemany("INSERT OR IGNORE INTO audit_item VALUES(?,?,?)", picks)
 
+        # A language-model candidate must have a valid answer for every sampled record; otherwise the edition is
+        # held (the last verified edition stays) and the records are listed.
+        if getattr(classifier, "needs_answers", False):
+            sampled = [rid for src in config.SOURCES for rid in members[src]]
+            missing = sorted(r["record_id"] for r in _rows_in(
+                conn, "SELECT record_id FROM record_status WHERE status='model_error' AND record_id IN ({ids})",
+                sampled))
+            checks.append({"name": "Model answered every sampled record", "ok": not missing,
+                           "detail": (f"{len(missing)} sampled records have no valid {classifier.version} answer "
+                                      f"({getattr(classifier, 'mode', 'cache')}), e.g. {', '.join(missing[:5])}"
+                                      if missing else f"every sampled record has a valid {classifier.version} "
+                                                      f"answer")})
         # Evidence check: every count links to exactly that many quote IDs, and the composition adds up.
         bad = []
         for c in conn.execute("SELECT source, topic, n, denom FROM snapshot_count WHERE snapshot_id=? AND topic NOT "

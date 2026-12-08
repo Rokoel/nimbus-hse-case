@@ -1,0 +1,37 @@
+{
+ "frozen_at": "2026-12-08T10:04:52",
+ "manifest": {
+  "file": "evaluation/data/splits_final.json",
+  "sha256": "5698d617016b9e21b8911675c190c2ab09297d288bb6dea1cbb5ade11ec11c07"
+ },
+ "novelty": {
+  "file": "evaluation/data/splits_final_templates.json",
+  "sha256": "bcbb1e824e3695bfba42c665d83b2f329c8941c4b2ad9c31eaf43c321c8451cc"
+ },
+ "ids": {
+  "review": 1970,
+  "chat": 430
+ },
+ "novelty_counts": {
+  "review": {
+   "close-seen": 672,
+   "new": 437,
+   "exact-seen": 754,
+   "empty": 107
+  },
+  "chat": {
+   "close-seen": 322,
+   "new": 65,
+   "exact-seen": 43
+  }
+ },
+ "touched_so_far": [
+  "No reserved record has a label, and none was ever shown to a labeler or the developer as a labeled item.",
+  "TF-IDF 1.0.0 scored the 1,418 reserved records that fall in weekly digest samples while choosing its uncertainty band (unlabeled, a count of unresolved records per week). The band is re-chosen without them from TF-IDF 1.1.0 on (evaluation/dev_base.py weekly_samples).",
+  "evaluation/candidate_run.py and the candidate app classify every pack record, reserved ones included, to compare product behaviour; no parameter is chosen from that output."
+ ],
+ "rules": [
+  "Reserved IDs never enter development labels, GigaChat examples, threshold or band selection, or prompt choice (tests/test_reserve.py).",
+  "The reserve is labeled only after a candidate is frozen, and scored once (TFIDF_CLASSIFIER_PROPOSAL.md, step 5.2). Results are reported on all reserved records and separately on the 'new' subset."
+ ]
+}

@@ -9,11 +9,18 @@ ROOT = Path(__file__).resolve().parent.parent
 PACK_ZIP = ROOT / "materials" / "case-06-nimbus-data.zip"
 PACK_PREFIX = "case-06-nimbus-data/"
 TAXONOMY = Path(__file__).resolve().parent / "taxonomy.json"
-# Which classifier feeds the digest. "rules" (taxonomy.json) is the released one; "tfidf" is the candidate from
-# TFIDF_CLASSIFIER_PROPOSAL.md, selected with `python run.py --classifier tfidf` or NIMBUS_CLASSIFIER=tfidf
-# (nimbus/classifiers.py).
+# Which classifier feeds the digest. "rules" (taxonomy.json) is the released one; "tfidf" (TFIDF_CLASSIFIER_PROPOSAL.md)
+# and "gigachat" (CODEBOOK_V1_2_DECISION_RU.md; offline replay of cached answers) are candidates, selected with
+# `python run.py --classifier NAME` or NIMBUS_CLASSIFIER=NAME (nimbus/classifiers.py).
 CLASSIFIER = os.environ.get("NIMBUS_CLASSIFIER", "rules")
 TFIDF_ARTIFACT = Path(__file__).resolve().parent / "models" / "tfidf.json"
+GIGACHAT_FROZEN = Path(__file__).resolve().parent / "models" / "gigachat.json"
+GIGACHAT_CACHE = Path(__file__).resolve().parent / "models" / "gigachat_cache.jsonl"
+
+
+def candidate_files(kind: str) -> tuple:
+    """The files a candidate classifier reads; they are part of the rebuild fingerprint."""
+    return {"tfidf": (TFIDF_ARTIFACT,), "gigachat": (GIGACHAT_FROZEN, GIGACHAT_CACHE)}.get(kind, ())
 VAR_DIR = ROOT / "var"                      # generated, not committed
 DB_PATH = VAR_DIR / "nimbus.sqlite3"
 

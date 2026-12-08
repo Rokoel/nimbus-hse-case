@@ -160,7 +160,8 @@ def main() -> None:
           f"{platform.system()} {platform.machine()}, Python {platform.python_version()}.", "",
           "Classification rows come from the single scoring of the fresh test (run "
           f"`{run['run_id']}`). Labels are blind Claude stand-in readings (two per item, a third adjudicating), "
-          "pending a human spot-check. Operating rows are laptop replays.", "",
+          "spot-checked by a second model reader (Codex, 56 of 68 identical; results/spotcheck_v2_codex.md), not "
+          "by a human. Operating rows are laptop replays.", "",
           "| Gate | Target | Observed | Sample / period | Verdict | Evidence |", "|---|---|---|---|---|---|"]
     md += [f"| {' | '.join(r)} |" for r in rows]
     n_pass = sum(1 for r in rows[:8] if r[4] == "pass")

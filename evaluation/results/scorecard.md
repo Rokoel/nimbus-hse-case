@@ -2,7 +2,7 @@
 
 Candidate: app **1.1.0**, rules **1.1.0** (code+rules sha256 `0dfc7ee9484cfdb7`), codebook `codebook.md` (366689f7f5b1a20e), data pack c1ae5e5c6b57. Generated 2026-12-07T21:41:59 on Darwin arm64, Python 3.9.6.
 
-Classification rows come from the single scoring of the fresh test (run `test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24`). Labels are blind Claude stand-in readings (two per item, a third adjudicating), pending a human spot-check. Operating rows are laptop replays.
+Classification rows come from the single scoring of the fresh test (run `test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24`). Labels are blind Claude stand-in readings (two per item, a third adjudicating), spot-checked by a second model reader (Codex, 56 of 68 identical; results/spotcheck_v2_codex.md), not by a human. Operating rows are laptop replays.
 
 | Gate | Target | Observed | Sample / period | Verdict | Evidence |
 |---|---|---|---|---|---|

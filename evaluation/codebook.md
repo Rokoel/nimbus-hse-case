@@ -162,8 +162,10 @@ codebook is versioned up; labels are never changed to fit a prediction.
 
 ## Changes from v1.1 (v1.2)
 
-Proposed in `TFIDF_CLASSIFIER_PROPOSAL.md` (second audit) for the team to ratify, adopted here so that training
-labels can be reconciled; ratification is pending.
+Proposed in `TFIDF_CLASSIFIER_PROPOSAL.md` (second audit) and ratified by the team in
+`CODEBOOK_V1_2_DECISION_RU.md`, which approves the edition of commit e0bfed6. This file is that edition; only this
+status note has changed. The decision's table restates the four boundaries, including that a record gets both
+cashback topics only when the text supports each one separately (an under-credited purchase, and worse terms).
 
 * `cashback_missing`: a pending-cashback timing question needs explicit evidence of a shortfall or delay;
   general frustration is not enough.

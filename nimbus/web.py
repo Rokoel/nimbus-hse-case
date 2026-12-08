@@ -7,6 +7,7 @@ import json
 import re
 import threading
 import urllib.parse
+from pathlib import Path
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -17,7 +18,8 @@ RESULTS = config.ROOT / "evaluation" / "results"
 CASE_RELEASES = {"R-17": "R-17 payments", "R-21": "R-21 new Home", "R-25": "R-25 cashback rules"}
 STATUS_LABEL = {"empty": "empty text", "no_issue": "no actionable issue", "vague": "too vague to name",
                 "near_miss": "partial evidence (audit)", "other_issue": "issue outside the codebook",
-                "analyst_cleared": "topic removed by an analyst"}
+                "analyst_cleared": "topic removed by an analyst",
+                "model_error": "no valid model answer (holds the week)"}
 _write_lock = threading.Lock()
 
 
@@ -31,8 +33,12 @@ def pct(n, d, digits=1) -> str:
 
 
 def model_why(r) -> str:
-    """How a model assignment is explained: score, threshold and the features that weighed most.
-    These are model features, not matched rules."""
+    """How a model assignment is explained. TF-IDF: score, threshold and the features that weighed most (model
+    features, not matched rules). GigaChat: the quote it gave, highlighted in the text, and the candidate version."""
+    if r["score"] is None:
+        return (f'model {e(r["model"])} quoted “{e(r["matched"] if "matched" in r.keys() else "")}”'
+                f'<span class="muted"> (language-model answer replayed from the cache; the quote is checked '
+                f'against the text)</span>')
     feats = json.loads(r["features"]) if r["features"] else []
     shown = " · ".join((f'“{e(f["feature"])}”' if f["kind"] == "word" else
                         f'<span class="mono">‹{e(f["feature"].strip())}›</span>') for f in feats)
@@ -62,9 +68,21 @@ class App:
                 f'<body class="viz-root"><header><div class="brand">Nimbus · Voice of the customer</div>'
                 f'<nav>{links}</nav><form action="/search" class="search"><input name="q" '
                 f'placeholder="Record ID or words" aria-label="Search records"></form></header>'
-                f'<main>{body}</main><footer>Prototype on Nimbus data pack v1 (synthetic). Counts are feedback '
+                f'{self.candidate_banner()}<main>{body}</main><footer>Prototype on Nimbus data pack v1 (synthetic). Counts are feedback '
                 f'records, not people. Release dates and app versions are context for an investigation; they '
                 f'cannot establish what caused a change.</footer></body></html>')
+
+    def candidate_banner(self) -> str:
+        """Every page of a candidate run names the active model, says it is not released, and how it runs."""
+        clf = self.classifier
+        if getattr(clf, "kind", "rules") == "rules":
+            return ""
+        mode = getattr(clf, "mode", "")
+        return (f'<div class="banner info candidate">Candidate classifier <b>{e(clf.version)}</b>, not released · '
+                f'own database <code>{e(Path(self.db_path).name)}</code>'
+                f'{" · " + e(mode) + " (no API calls)" if mode else ""} · quality shown below is its own '
+                f'development estimate, not a locked test. The released digest runs rules '
+                f'{e(clf.rules.version)}.</div>')
 
     def topic_label(self, tid: str) -> str:
         t = self.topics.get(tid)
@@ -242,14 +260,24 @@ class App:
             if r.get("kind") == "first scoring" and r["versions"].get("taxonomy_version") == taxonomy_version:
                 runs.append(r)
         if not runs:
+            q = getattr(self.classifier, "quality", None)          # a candidate's own development estimate
+            if q and getattr(self.classifier, "version", None) == taxonomy_version:
+                return q, {(x["source"], x["topic"]): x for x in q["rows"]}
             return None, {}
         r = max(runs, key=lambda x: x["scored_at"])
         return r, {(x["source"], x["topic"]): x for x in r["rows"] if x["scope"] == "topic"}
 
     def quality_note(self, run: dict | None, version: str | None) -> str:
+        what = "Rules" if not str(version or "").startswith(("tfidf-", "gigachat-")) else "Classifier"
         if not run:
-            return (f'<p class="muted small">Rules {e(version or "?")} that froze this edition have no locked test '
+            return (f'<p class="muted small">{what} {e(version or "?")} that froze this edition have no locked test '
                     f'result, so its shares carry no measured accuracy.</p>')
+        if run.get("kind") != "first scoring":
+            bad = [x for x in run["rows"] if x["verdict"] != "pass"]
+            return (f'<p class="muted small"><b>Accuracy of these numbers.</b> Candidate {e(version)} has only a '
+                    f'development estimate ({e(run["title"])}, {run["records"]:,} representative records): '
+                    f'{8 - len(bad)} of 8 topic/source cells meet precision ≥ 90% and recall ≥ 80% with enough '
+                    f'positives. It is not a locked test. A chip marks the others; hover it for the counts.</p>')
         bad = [x for x in run["rows"] if x["scope"] == "topic" and x["verdict"] != "pass"]
         return (f'<p class="muted small"><b>Accuracy of these numbers.</b> Rules {e(version)} were scored once on a '
                 f'fresh labeled test ({e(run["title"])}, run <code>{e(run["run_id"])}</code>): '
@@ -258,6 +286,11 @@ class App:
                 f'<a href="/data">Data &amp; evaluation</a>.</p>')
 
     def quality_chip(self, q: dict | None) -> str:
+        if q and "records" not in q:                              # a development estimate, not a locked test
+            if q["verdict"] == "pass":
+                return ""
+            return (f'<span class="chip" title="Development estimate (out-of-fold): TP {q["tp"]}, FP {q["fp"]}, '
+                    f'FN {q["fn"]} of {q["positives"]} positives.">dev: {q["verdict"]}</span>')
         if not q:
             return '<span class="chip" title="These rules have no locked test result.">accuracy unmeasured</span>'
         if q["verdict"] == "pass":
@@ -298,14 +331,16 @@ class App:
         k = digest.counts(c, snap["snapshot_id"]).get((source, tid))
         rows = []
         for x in c.execute(
-                "SELECT sm.record_json, sa.origin, sa.rule_id AS s_rule, sa.span_start, sa.span_end, sa.score, "
+                "SELECT sm.record_json, sa.origin, sa.rule_id AS s_rule, sa.span_start, sa.span_end, sa.matched, "
+                "sa.score, "
                 "sa.threshold, sa.model, sa.features FROM "
                 "snapshot_assignment sa JOIN snapshot_member sm ON sm.snapshot_id=sa.snapshot_id AND "
                 "sm.record_id=sa.record_id WHERE sa.snapshot_id=? AND sm.source=? AND sa.topic=?",
                 (snap["snapshot_id"], source, tid)):
             r = json.loads(x["record_json"]) if x["record_json"] else {}
             r.update(origin=x["origin"], s_rule=x["s_rule"], span_start=x["span_start"], span_end=x["span_end"],
-                     score=x["score"], threshold=x["threshold"], model=x["model"], features=x["features"])
+                     score=x["score"], threshold=x["threshold"], model=x["model"], features=x["features"],
+                     matched=x["matched"])
             rows.append(r)
         rows.sort(key=lambda r: r.get("ts") or "")
         unresolved = c.execute("SELECT COUNT(*) FROM snapshot_member WHERE snapshot_id=? AND source=? AND "
@@ -315,7 +350,7 @@ class App:
         quotes = []
         for r in rows:
             txt = r.get("text") or ""
-            if r["span_start"] is not None and r["origin"] == "rule":
+            if r["span_start"] is not None and r["origin"] in ("rule", "model"):
                 s, en = r["span_start"], r["span_end"]
                 shown = f'{e(txt[:s])}<mark>{e(txt[s:en])}</mark>{e(txt[en:])}'
             else:

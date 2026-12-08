@@ -8,7 +8,8 @@ LogisticRegression.decision_function exactly; `tests/test_tfidf.py` checks featu
 against the training pipeline.
 
 Contract: the same topic IDs and residual statuses as the rules (`classify.Classifier`). A topic is assigned when
-its score is at or above its threshold. A score in [band_low, threshold) is *unresolved*: no topic, but the
+its score is at or above its threshold. A topic's threshold is one number, or one per source when the training
+procedure chose source-specific thresholds (then `classify` needs the record's source, as the digest passes it). A score in [band_low, threshold) is *unresolved*: no topic, but the
 record carries partial evidence for that topic and goes to the audit queue. A record without any topic gets the
 rules' residual status (empty, vague, other_issue, no_issue). The score is a decision score, not a calibrated
 probability.
@@ -140,6 +141,19 @@ class TfidfClassifier:
         self.intercept = {t: art["model"][t]["intercept"] for t in self.topic_ids}
         self.threshold = {t: art["model"][t]["threshold"] for t in self.topic_ids}
         self.band_low = {t: art["model"][t]["band_low"] for t in self.topic_ids}
+        self.uses_source = any(isinstance(v, dict) for v in self.threshold.values())
+        self.quality = art.get("quality")
+
+    def thresholds_for(self, source: str | None) -> tuple:
+        """(threshold, band_low) per topic for a record of this source."""
+        def pick(v, t):
+            if not isinstance(v, dict):
+                return v
+            if source not in v:
+                raise ValueError(f"{self.version} has source-specific thresholds for {t}: pass source=review|chat")
+            return v[source]
+        return ({t: pick(self.threshold[t], t) for t in self.topic_ids},
+                {t: pick(self.band_low[t], t) for t in self.topic_ids})
 
     def features(self, text: str) -> dict:
         doc = prep(text, self.numnorm)
@@ -166,18 +180,19 @@ class TfidfClassifier:
         contrib = sorted(((val * w[j], j) for j, val in x.items() if val * w[j] > 0), reverse=True)[:k]
         return [{"feature": self.names[j], "kind": self.kinds[j], "weight": round(c, 4)} for c, j in contrib]
 
-    def classify(self, text: str) -> Result:
+    def classify(self, text: str, source: str | None = None) -> Result:
         if not (text or "").strip():
             return Result(status="empty")
+        thr, low = self.thresholds_for(source)
         x = self.features(text)
         evidence, near = [], []
         for t in self.topic_ids:
             s = self.squash(self.decision(x, t))
-            if s >= self.threshold[t]:
+            if s >= thr[t]:
                 evidence.append(ModelEvidence(t, f"model:{self.model_version}", None, None, "", score=s,
-                                         threshold=self.threshold[t], model=self.version,
+                                         threshold=thr[t], model=self.version,
                                          features=self.top_features(x, t)))
-            elif s >= self.band_low[t]:
+            elif s >= low[t]:
                 near.append(t)
         if evidence:
             return Result(status="topic", evidence=evidence, near_miss=near)

@@ -1,12 +1,20 @@
 {
- "created": "2026-12-07T23:32:59",
+ "created": "2026-12-08T10:07:02",
  "labels": {
   "file": "dev_v1.2_labels.csv",
   "sha256_16": "11029841ccc39d5f"
  },
  "codebook": {
   "file": "codebook.md",
-  "sha256_16": "d11b75ffebbe3bc3"
+  "sha256_16": "0be1222742b95305"
+ },
+ "development_base": {
+  "file": "dev_base_v1.2.json",
+  "sha256_16": "88735081e5e556c5"
+ },
+ "decision_parameters": {
+  "rules v1.1": "a rule match assigns the topic; partial evidence (near miss) is unresolved, an FN",
+  "TF-IDF": "per outer fold: grid point and threshold(s) chosen on inner folds (see results.*.choices); unresolved band 0.5 x threshold, an FN"
  },
  "folds": {
   "outer": 5,
@@ -3495,5 +3503,5 @@
    ]
   }
  },
- "seconds": 51.0
+ "seconds": 51.9
 }

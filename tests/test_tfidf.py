@@ -45,16 +45,30 @@ class Parity(unittest.TestCase):
             for t, z in case["decision"].items():
                 mine = self.clf.decision(x, t)
                 self.assertAlmostEqual(mine, z, places=9, msg=f"{t}: {case['text'][:40]}")
-                thr = self.clf.threshold[t]
                 p_ref = 1 / (1 + math.exp(-z))
-                if abs(p_ref - thr) > 1e-9:          # away from an exact tie the decision must be identical
-                    self.assertEqual(self.clf.squash(mine) >= thr, p_ref >= thr, f"{t}: {case['text'][:40]}")
+                for src in config.SOURCES:
+                    thr = self.clf.thresholds_for(src)[0][t]
+                    if abs(p_ref - thr) > 1e-9:      # away from an exact tie the decision must be identical
+                        self.assertEqual(self.clf.squash(mine) >= thr, p_ref >= thr, f"{t}: {case['text'][:40]}")
+
+    def test_thresholds_follow_the_evaluated_procedure(self):
+        """One threshold per source exactly when both sources have >= 20 positive template groups (as in the
+        comparison), and the uncertainty band was sized without any reserved final-sample ID."""
+        art = self.clf.artifact
+        for t in self.clf.topic_ids:
+            m = art["model"][t]
+            per_source = all(n >= 20 for n in m["positive_groups"].values())
+            self.assertEqual(isinstance(m["threshold"], dict), per_source, t)
+        self.assertIn("minus every reserved", art["selection"]["band_sample"])
+        if self.clf.uses_source:
+            with self.assertRaises(ValueError):
+                self.clf.classify("My payment is stuck in processing.")
 
     def test_contract(self):
         self.assertEqual(self.clf.classify("").status, "empty")
         self.assertEqual(self.clf.classify("   \n").status, "empty")
-        for case in self.fx["cases"]:
-            r = self.clf.classify(case["text"])
+        for case, src in ((c, s) for c in self.fx["cases"] for s in config.SOURCES):
+            r = self.clf.classify(case["text"], source=src)
             self.assertIn(r.status, ("topic", "empty", "near_miss", "vague", "other_issue", "no_issue"))
             self.assertEqual(r.status == "topic", bool(r.evidence))
             for ev in r.evidence:
@@ -81,6 +95,14 @@ class TieAndPreprocessing(unittest.TestCase):
         p = Path(tempfile.mkdtemp()) / "a.json"
         p.write_text(json.dumps(art))
         return tfidf.TfidfClassifier(p)
+
+    def test_source_specific_threshold(self):
+        clf = self.artifact({"review": 0.5, "chat": 0.6})   # score exactly 0.5
+        self.assertTrue(clf.uses_source)
+        self.assertEqual(clf.classify("anything", source="review").topics, clf.topic_ids)
+        self.assertEqual(clf.classify("anything", source="chat").status, "near_miss")
+        with self.assertRaises(ValueError):
+            clf.classify("anything")
 
     def test_score_equal_to_threshold_is_positive(self):
         clf = self.artifact(0.5)                       # all weights 0 -> score exactly 0.5

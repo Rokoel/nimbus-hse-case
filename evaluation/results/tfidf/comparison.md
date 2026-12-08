@@ -1,6 +1,6 @@
 # TF-IDF candidates on development data
 
-Generated 2026-12-07T23:32:59 by `evaluation/train_tfidf.py compare` (Python 3.12.5, scikit-learn 1.8.0). Labels `dev_v1.2_labels.csv` (11029841ccc39d5f), codebook v1.2 (d11b75ffebbe3bc3). Design: see the module docstring; everything below is out-of-fold.
+Generated 2026-12-08T10:07:02 by `evaluation/train_tfidf.py compare` (Python 3.12.5, scikit-learn 1.8.0). Labels `dev_v1.2_labels.csv` (11029841ccc39d5f), codebook v1.2 (0be1222742b95305). Design: see the module docstring; everything below is out-of-fold.
 
 **Representative development records:** 1000 reviews and 1000 chats (test v1, pilot v1, test v2; labels reconciled to codebook v1.2). These were read while writing rules v1.1, so the rules' row is optimistic; the TF-IDF rows are honest out-of-fold estimates on the same records.
 

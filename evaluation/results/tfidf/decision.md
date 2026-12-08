@@ -39,8 +39,9 @@ The rules' numbers on these records are optimistic, so this comparison favours t
    untouched chat left in the pack: 430. At development prevalence, chat home navigation and chat cashback rules
    reach 20 positives with probability 12% and 1%. A passing verdict in all eight cells needs a new export.
 
-The reserved final sample was not labeled or scored, so it is still untouched: a GigaChat candidate can use it
-for its single locked test.
+The reserved final sample has never been labeled. TF-IDF 1.0.0 did score 1,418 reserved texts, unlabeled, while
+sizing its uncertainty band; 1.1.0 sizes the band without them, and the reserve is now frozen with a lock
+(`evaluation/results/locks/final_reserve.lock`). It can serve a GigaChat candidate's single locked test.
 
 ## What is ready
 
@@ -51,20 +52,26 @@ for its single locked test.
   the manifest (label, codebook and split hashes, dependency versions, settings, chosen parameters and
   thresholds per fold), and paired errors (`evaluation/results/tfidf/`).
 * A stdlib inference module and a versioned artifact (`nimbus/tfidf.py`, `nimbus/models/tfidf.json`) that
-  match scikit-learn to 12 decimal places on features and 9 on scores (`tests/test_tfidf.py`).
+  match scikit-learn to 12 decimal places on features and 9 on scores (`tests/test_tfidf.py`). Model 1.1.0
+  applies what the comparison evaluated: payment_stuck has one threshold per source (0.60 for reviews, 0.68 for
+  chats), because both sources have at least 20 positive template groups; the other topics share one. The
+  uncertainty band (0.5 × threshold) is sized on the weekly samples without any reserved ID.
 * Product integration as a candidate: `python run.py --classifier tfidf` runs in its own database; assignments
   store the score, threshold, model version and top features, shown as model features, not rules; the artifact is
   in the rebuild fingerprint; switching back keeps every edition, quote and decision.
 * A candidate run on all 52 weeks (`candidate_run.md`): audit queue 55–92 records a week, at most 15 unresolved
-  sampled records a week (the uncertainty band fits the near-miss audit stratum).
+  sampled records a week (the uncertainty band fits the near-miss audit stratum). The model and the rules disagree
+  on 819 (record, topic) pairs out of 44,573 records; 681 of them only the model assigns.
 
 ## Next steps
 
-1. The team ratifies codebook v1.2 (`evaluation/codebook.md`, "Changes from v1.1") and fills the human
-   spot-check (`spotcheck_v2.csv`).
+1. Done: the team ratified codebook v1.2 (`CODEBOOK_V1_2_DECISION_RU.md`). The spot-check was read by a second
+   model reader, Codex, not a human (`evaluation/results/spotcheck_v2_codex.md`): 56 of 68 identical; all 12
+   differences are topics the app missed and Codex also does not see.
 2. More review labels with missing cashback: enriched records for training, and the declared extension of the
    reserved review sample (1,970 records) for evaluation.
-3. GigaChat trial (proposal 5.3), which needs from the team: API access and approval to send the redacted texts;
+3. GigaChat trial (proposal 5.3; harness ready in `evaluation/gigachat_trial.py`, see
+   `CODEBOOK_V1_2_RESPONSE_RU.md`), which needs from the team: API access and approval to send the cleaned texts;
    a pinned model identifier and prompt version; structured output with topic IDs and verbatim spans, validated
    before use; a measurement of errors, abstentions, latency, retries and cost per weekly batch; and for the demo,
    cached versioned predictions shown in replay mode. On service failure the digest keeps the last verified

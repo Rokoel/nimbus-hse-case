@@ -18,7 +18,7 @@ from . import __version__, classifiers, config, db, digest, ingest
 PKG = Path(__file__).resolve().parent
 # Every input that changes derived data. A change to any of them triggers a staged rebuild on start.
 DERIVED_INPUTS = ("__init__.py", "config.py", "db.py", "ingest.py", "classify.py", "classifiers.py", "tfidf.py",
-                  "digest.py", "build.py", "taxonomy.json", "real_words.txt")
+                  "gigachat.py", "digest.py", "build.py", "taxonomy.json", "real_words.txt")
 # Human records and frozen editions: carried over by every rebuild, never regenerated.
 PRESERVED = ("snapshot", "snapshot_member", "snapshot_assignment", "snapshot_count", "audit_item",
              "correction", "decision")
@@ -31,10 +31,12 @@ def fingerprint() -> str:
         h.update(name.encode())
         h.update((PKG / name).read_bytes())
     h.update(__version__.encode())
-    # the classifier in use and, when there is one, the model artifact (vocabulary, weights, thresholds)
+    # the classifier in use and its files: the TF-IDF artifact (vocabulary, weights, thresholds) or the frozen
+    # GigaChat prompt and its answer cache
     h.update(f"classifier={config.CLASSIFIER}".encode())
-    if config.TFIDF_ARTIFACT.exists():
-        h.update(config.TFIDF_ARTIFACT.read_bytes())
+    for f in config.candidate_files(config.CLASSIFIER):
+        if f.exists():
+            h.update(f.read_bytes())
     return h.hexdigest()
 
 
