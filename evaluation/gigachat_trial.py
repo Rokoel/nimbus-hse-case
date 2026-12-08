@@ -2,6 +2,7 @@
 
 Calls need API access and the team's approval to send cleaned record texts. Settings come from the environment:
   GIGACHAT_CREDENTIALS   authorization key (the Basic key); read here, never written or printed
+  GIGACHAT_CREDENTIALS_FILE  or: a file outside the repository holding only that key
   GIGACHAT_SCOPE         GIGACHAT_API_PERS (default), GIGACHAT_API_B2B or GIGACHAT_API_CORP
   GIGACHAT_CA_FILE       the Russian Trusted Root CA file, if the system does not trust it
   GIGACHAT_MODEL         a model ID from `models` (or pass --model)
@@ -148,6 +149,12 @@ def params() -> dict:
 
 def client_from_env() -> gc.GigaChatClient:
     key = os.environ.get("GIGACHAT_CREDENTIALS", "").strip()
+    key_file = os.environ.get("GIGACHAT_CREDENTIALS_FILE", "").strip()
+    if not key and key_file:
+        path = Path(key_file).expanduser().resolve()
+        if ROOT in path.parents:
+            raise SystemExit("Keep the key file outside the repository.")
+        key = path.read_text(encoding="utf-8").strip().removeprefix("GIGACHAT_CREDENTIALS=").strip("\"'")
     if not key:
         raise SystemExit("Set GIGACHAT_CREDENTIALS (the authorization key). Calls also need the team's approval to "
                          "send cleaned record texts (CODEBOOK_V1_2_DECISION_RU.md).")
