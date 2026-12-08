@@ -242,7 +242,8 @@ def build_snapshot(conn, week: str, classifier: Classifier, *, simulate_late_fee
                 conn, "SELECT record_id FROM record_status WHERE status='model_error' AND record_id IN ({ids})",
                 sampled))
             checks.append({"name": "Model answered every sampled record", "ok": not missing,
-                           "detail": (f"{len(missing)} sampled records have no valid {classifier.version} answer "
+                           "detail": (f"{len(missing)} sampled record{'s have' if len(missing) != 1 else ' has'} no "
+                                      f"valid {classifier.version} answer "
                                       f"({getattr(classifier, 'mode', 'cache')}), e.g. {', '.join(missing[:5])}"
                                       if missing else f"every sampled record has a valid {classifier.version} "
                                                       f"answer")})

@@ -17,6 +17,7 @@ from . import charts, classifiers, config, db, digest
 STATIC = config.ROOT / "nimbus" / "static"
 RESULTS = config.ROOT / "evaluation" / "results"
 CASE_RELEASES = {"R-17": "R-17 payments", "R-21": "R-21 new Home", "R-25": "R-25 cashback rules"}
+MODEL_CHECK = "Model answered every sampled record"   # the check digest.build_snapshot adds for a model candidate
 STATUS_LABEL = {"empty": "empty text", "no_issue": "no actionable issue", "vague": "too vague to name",
                 "near_miss": "partial evidence (audit)", "other_issue": "issue outside the codebook",
                 "analyst_cleared": "topic removed by an analyst",
@@ -180,8 +181,16 @@ class App:
         if snap["status"] != "published":
             failed = [ch for ch in json.loads(snap["checks"]) if not ch["ok"]]
             reasons = "; ".join(f'{ch["name"]}: {ch["detail"]}' for ch in failed)
-            action = (" <b>Action for Product Ops:</b> obtain the missing export, import it, then press <i>Publish "
-                      "revised edition</i>. This prototype does not send notifications.")
+            model_hold = any(ch["name"] == MODEL_CHECK for ch in failed)
+            todo = []
+            if any(ch["name"] != MODEL_CHECK for ch in failed):
+                todo.append("obtain the missing export and import it")
+            if model_hold:
+                todo.append("get valid answers for the listed records (<code>evaluation/gigachat_trial.py cache-weeks "
+                            f"{e(week)} --retry-failed</code>, which sends their texts to the API and needs the "
+                            "team's approval); the released rules digest is not affected")
+            action = (f" <b>Action for Product Ops:</b> {'; '.join(todo)}, then press <i>Publish revised edition</i>. "
+                      "This prototype does not send notifications.")
             shown = None if edition else (latest_pub or digest.last_published_before(c, week))
             if shown:
                 banner = (f'<div class="banner held"><b>Edition {snap["edition"]} of this week is held, not '

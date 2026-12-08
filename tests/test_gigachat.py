@@ -248,6 +248,13 @@ class TrialDesign(unittest.TestCase):
     def test_development_base_is_disjoint_from_the_reserve(self):
         self.assertFalse({it["id"] for it in self.items} & self.dev.reserved_ids())
 
+    def test_week_cache_never_sends_a_reserved_record(self):
+        from nimbus import ingest
+        todo, skipped = self.trial.week_samples(ingest.load_pack(), ["2026-01-19", "2026-08-10"])
+        self.assertFalse({x["id"] for x in todo} & self.dev.reserved_ids())
+        self.assertGreater(skipped, 0)          # the pilot week holds reserved records; the demo week holds none
+        self.assertTrue(all(x["text"].strip() for x in todo))
+
     def test_smoke_subset_is_fixed(self):
         a = [it["id"] for it in self.trial.subset(self.items, "smoke")]
         self.assertEqual(a, [it["id"] for it in self.trial.subset(list(reversed(self.items)), "smoke")])
@@ -288,9 +295,12 @@ class HeldWeekAndRollback(unittest.TestCase):
         self.assertEqual(snap["status"], "published")
         other = digest.latest_edition(c, "2026-08-03")
         self.assertEqual(other["status"], "held")
-        check = [x for x in json.loads(other["checks"]) if x["name"] == "Model answered every sampled record"][0]
+        check = [x for x in json.loads(other["checks"]) if x["name"] == web.MODEL_CHECK][0]
         self.assertFalse(check["ok"])
         self.assertIn("no valid gigachat-minimal-", check["detail"])
+        held_page = web.App(db_path=config.DB_PATH).digest_page("2026-08-03")
+        self.assertIn("--retry-failed", held_page)          # the action names the model, not a missing export
+        self.assertNotIn("obtain the missing export", held_page)
         row = c.execute("SELECT origin, span_start, span_end, matched, model FROM snapshot_assignment WHERE "
                         "snapshot_id=? AND origin='model' LIMIT 1", (snap["snapshot_id"],)).fetchone()
         self.assertTrue(row["model"].startswith("gigachat-"))

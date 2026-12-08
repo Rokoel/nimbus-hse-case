@@ -28,8 +28,8 @@ Ctrl+C. If port 8765 is busy, the app takes the next free one and prints the add
 | `python run.py --port 9000` | use another port |
 | `python run.py --rebuild` | rebuild derived data from the pack; published editions, their quotes, corrections and decisions are kept |
 | `python run.py --classifier tfidf` | run the TF-IDF candidate (not released) in its own database, `var/nimbus-tfidf.sqlite3` |
-| `python run.py --classifier gigachat` | run the GigaChat candidate in its own database: replays cached answers of the frozen prompt offline, never calls the API (needs `nimbus/models/gigachat.json` from the trial) |
-| `python -m unittest discover -s tests` | run the 75 tests |
+| `python run.py --classifier gigachat` | run the GigaChat candidate (not released) in its own database: replays cached answers of the frozen prompt offline and never calls the API; every week is held (see the GigaChat section) |
+| `python -m unittest discover -s tests` | run the 78 tests |
 | `python evaluation/evaluate.py` | rebuild the evaluation report from the stored run records (no rescoring) |
 | `python evaluation/evaluate.py --set pilot_v1` | rescore a development set; locked test sets refuse changed rules |
 | `python evaluation/bench.py` | rerun the operating measurements |
@@ -37,7 +37,7 @@ Ctrl+C. If port 8765 is busy, the app takes the next free one and prints the add
 | `python3 evaluation/train_tfidf.py compare` / `export` | TF-IDF comparison and artifact; needs `pip install -r evaluation/requirements-train.txt` |
 | `python evaluation/candidate_run.py` | score all weeks with the TF-IDF candidate and compare with the rules |
 | `python evaluation/dev_base.py check` | verify the frozen development base (IDs, groups, folds, label and reserve hashes) |
-| `python evaluation/gigachat_trial.py models` / `probe` / `run` / `report` / `freeze` | GigaChat development trial; calls need `GIGACHAT_CREDENTIALS` and the team's approval to send cleaned texts; `report` is offline |
+| `python evaluation/gigachat_trial.py models` / `probe` / `run` / `report` / `freeze` | GigaChat development trial (and `cache-weeks WEEK` for the frozen candidate's demo answers); calls need the key in `GIGACHAT_CREDENTIALS` or in a file outside the repository named by `GIGACHAT_CREDENTIALS_FILE`, `GIGACHAT_CA_FILE` if the system does not trust the Russian Trusted Root CA, and the team's approval to send cleaned texts; `report` and `freeze` are offline |
 | `python evaluation/spotcheck.py review v2 FILE` | summarise a second reader's spot-check sheet |
 
 The generated database lives in `var/` and is not part of the repository. A rebuild is staged in a separate file
@@ -147,27 +147,63 @@ Operating measurements on a laptop ([`ops_measurements.md`](evaluation/results/o
 records relabeled under codebook v1.2, a word + character TF-IDF model passes **6 of 8** cells. Rules v1.1 pass 4
 of 8 on the same records, and those numbers are optimistic for the rules. The model fails reviews · payment stuck
 (precision 89%, 28 positives) and reviews · missing cashback (14 positives, too few). Per the proposal, TF-IDF
-tuning stops; the next candidate is GigaChat, which needs API access. The released app keeps rules v1.1. The
+tuning stops, and GigaChat was tried next (below). The released app keeps rules v1.1. The
 reserved final sample (`evaluation/data/splits_final.json`) has no labels, and its manifest shows the pack
 cannot give two chat cells 20 positives: that needs a new export.
 
 ## Codebook v1.2 decision and the GigaChat candidate
 
 The team ratified codebook v1.2 and set the next steps in
-[`CODEBOOK_V1_2_DECISION_RU.md`](CODEBOOK_V1_2_DECISION_RU.md);
-[`CODEBOOK_V1_2_RESPONSE_RU.md`](CODEBOOK_V1_2_RESPONSE_RU.md) maps each step to its output.
+[`CODEBOOK_V1_2_DECISION.md`](CODEBOOK_V1_2_DECISION.md) (Russian original:
+[`CODEBOOK_V1_2_DECISION_RU.md`](CODEBOOK_V1_2_DECISION_RU.md));
+[`CODEBOOK_V1_2_RESPONSE.md`](CODEBOOK_V1_2_RESPONSE.md) maps each step to its output (Russian version:
+[`CODEBOOK_V1_2_RESPONSE_RU.md`](CODEBOOK_V1_2_RESPONSE_RU.md)).
 * **One comparison base:** `evaluation/data/dev_base_v1.2.json` fixes the development IDs, template groups, folds
   and hashes for rules, TF-IDF and GigaChat. TF-IDF 1.1.0 now applies the source-specific thresholds the comparison
   evaluated (payment_stuck), so the comparison describes the app's candidate.
 * **Reserve isolated:** the reserved final sample is frozen with a lock and per-record template flags (only 65 of
   430 chats and 437 of 1,970 reviews have wording not read in development); no reserved ID is used for labels,
   examples, thresholds or the band (`tests/test_reserve.py`).
-* **GigaChat:** the request contract, the answer validator (topic IDs, no duplicates, every quote found in the
-  text, one residual when there is no topic), a cache keyed by text, codebook, schema, prompt, model and parameters,
-  a development trial on the same folds with two prompt variants, an offline report, and an offline replay
-  candidate in the app. Not run yet: it needs API access and approval to send cleaned texts.
+* **GigaChat built:** the request contract, the answer validator (topic IDs, no duplicates, every quote found in
+  the text, one residual when there is no topic) with up to three attempts, each failed one sent back with the
+  validator's reason, a cache keyed by text, codebook, schema, prompt, model and parameters, a development trial on
+  the same folds with two prompt variants, an offline report, and an offline replay candidate in the app.
+* **Reserve kept out of every call:** prompt examples and the demo-week cache skip reserved IDs
+  (`tests/test_gigachat.py`).
 * **Spot-check:** read by a second model reader (Codex), not a human: 56 of 68 identical
   (`evaluation/results/spotcheck_v2_codex.md`).
+
+**GigaChat trial: it does not qualify** ([`comparison.md`](evaluation/results/gigachat/comparison.md)).
+GigaChat-2-Max (version 2.0.30.01, temperature 0.1) was chosen on the 60-record smoke subset, with the first prompt:
+6.8% of its answers had no valid result, against 28.8% for GigaChat-2 and 20.3% for GigaChat-3-Lightning. On the
+1,927 non-empty representative development records, the same records and folds as above, precision / recall
+(positives):
+
+| Cell | Rules v1.1 (optimistic) | TF-IDF (out of fold) | GigaChat, frozen prompt |
+|---|---|---|---|
+| Reviews · payment stuck | 100% / 79% (28) **fail** | 89% / 89% **fail** | 46% / 96% **fail** |
+| Reviews · home navigation | 100% / 95% (60) pass | 91% / 85% pass | 86% / 95% **fail** |
+| Reviews · missing cashback | 100% / 100% (14) insufficient | 86% / 86% **fail** | 82% / 100% **fail** |
+| Reviews · cashback rules | 100% / 95% (61) pass | 96% / 85% pass | 95% / 92% pass |
+| Chats · payment stuck | 100% / 77% (56) **fail** | 98% / 86% pass | 38% / 96% **fail** |
+| Chats · home navigation | 100% / 100% (28) pass | 93% / 100% pass | 73% / 96% **fail** |
+| Chats · missing cashback | 95% / 98% (42) pass | 95% / 95% pass | 82% / 100% **fail** |
+| Chats · cashback rules | 100% / 71% (21) **fail** | 95% / 86% pass | 81% / 100% **fail** |
+| Cells passing | 4 of 8 | 6 of 8 | 1 of 8 |
+
+The prompt with labeled examples also passes 1 of 8, with more failed answers (0.5% against 0.3%), so the declared
+rule froze the minimal prompt (`nimbus/models/gigachat.json`, prompt `6496135a`). GigaChat finds almost every
+labeled topic, but it also calls many other payment problems stuck: 119 false stuck payments, of which by the quoted
+words 28 are ticket, scanner or parking faults, 23 transfers still processing, 12 double charges and 11 declined
+payments. Per record it took 1.3 s and 82 tokens beyond the cached part of the prompt; 5 of 1,940 answers stayed
+invalid after three attempts. The prompt was revised once, after reading the answers on the smoke subset
+(development records), and not after the full run. Under the decision rule the reserved sample stays unscored, and
+the released app keeps rules v1.1. `python run.py --classifier gigachat` replays the frozen answers offline. Answers
+were fetched for one week only, 2026-01-19: 484 of its 485 non-empty sampled records got a valid answer. For
+`ch815fdf1` ("my cashback from the wniter campaign is missing") the model quoted "winter" three times, and the
+validator accepts only quotes found in the text, so that week is held too and its page names the record and the
+action. Every other week is held because its answers were never fetched. The candidate therefore publishes no week,
+by design.
 
 ## Versions and stand-ins
 
@@ -177,7 +213,7 @@ The team ratified codebook v1.2 and set the next steps in
 | Rules ("the model") | `nimbus/taxonomy.json` **v1.1.0** with `classify.py`, `ingest.py` and `real_words.txt`: code+rules SHA-256 prefix **`0dfc7ee9484cfdb7`** (in each run record). History: v1.0.0, `aaf1e5ae73c9647f` |
 | Codebook | `evaluation/codebook.md` **v1.2** (ratified in `CODEBOOK_V1_2_DECISION_RU.md`; used for the development labels); `codebook_v1.1.md` labeled the fresh test v2; `codebook_v1.0.md` labeled test v1 |
 | TF-IDF candidate | `nimbus/models/tfidf.json` model 1.1.0 (word 1–2 + char_wb 3–5, four logistic regressions; source-specific thresholds for payment_stuck); not released |
-| GigaChat candidate | `nimbus/gigachat.py`, answer schema v1, prompt from codebook v1.2; no frozen prompt yet (`nimbus/models/gigachat.json` is written by the trial's `freeze`) |
+| GigaChat candidate | `nimbus/models/gigachat.json`: GigaChat-2-Max (2.0.30.01), minimal prompt from codebook v1.2 (SHA-256 prefix `6496135a`), answer schema v1 (`b0e790fd`), repair turn `03472769`, temperature 0.1; answers in `nimbus/models/gigachat_cache.jsonl`; not released: 1 of 8 development cells pass |
 | Data | Nimbus data pack v1, `materials/case-06-nimbus-data.zip`, SHA-256 `c1ae5e5c6b57…` (full value in `evaluation/data/splits.json`) |
 | Splits | fresh test: seed `nimbus-split-v2`, `evaluation/data/splits_v2.json`; v1 test and pilot sample: seed `nimbus-split-v1`, `splits.json` |
 | Evaluation runs | one immutable JSON per scoring in `evaluation/results/runs/`, with its own code, rules, codebook, label, split and pack hashes, Python version and time; locks in `results/locks/` |
@@ -291,9 +327,10 @@ CODEBOOK_V1_2_DECISION.md   the team's ratification of codebook v1.2 and the Gig
   occur word for word in data read during development, while the records themselves are disjoint. Real feedback
   will be more varied, and recall will drop.
 - **Rules miss paraphrases and irony.** That is the expected weakness of the rules-first design, and the fresh
-  test confirms it for stuck payments and rules-change complaints in chats. The audit queue is the safety net. The
-  TF-IDF comparison the plan triggers was run and did worse; an LLM comparison is the next candidate if a v1.2 of
-  the rules still misses the gate on fresh data.
+  test confirms it for stuck payments and rules-change complaints in chats. The audit queue is the safety net. On
+  the same development records, a TF-IDF model passes 6 of 8 cells and GigaChat 1 of 8 (it over-calls stuck
+  payments), so neither replaces the rules yet; the next step is new labels from a new export, not another model
+  on the same records.
 - **Thin positives.** Several cells have 4–16 positives even with 400 records per source; a pass there would need
   a larger or deliberately enriched labeled sample, reported separately from representative estimates.
 - **Reference labels come from model readers.** The spot-check was a second model reading (Codex), not a human one.

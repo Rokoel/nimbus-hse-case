@@ -23,7 +23,7 @@ rules v1.1, and the reserved final sample stays unscored for the next candidate.
 | **4 · Rollout and rollback** | `python run.py --classifier tfidf` runs the candidate offline in its own database. A candidate run scores all 52 weeks and compares with rules v1.1 by source, topic, changed records, audit queue and minutes. The artifact and the classifier choice are in the rebuild fingerprint. Switching back keeps every edition, quote and decision. | `evaluation/candidate_run.py`, `results/tfidf/candidate_run.md`, `tests/test_tfidf.py` |
 | **5.1 · Development decision** | Hold, with the reasons. | `results/tfidf/decision.md` |
 | **5.2 · Locked release test** | Not run: the candidate did not qualify on development data. | |
-| **5.3 · GigaChat** | Harness, contract, validator, cache and offline replay are built (`CODEBOOK_V1_2_RESPONSE_RU.md`). Not run: it needs API access and approval for external calls. The reserve has no labels and is frozen, so it can serve GigaChat's single locked test. | `evaluation/gigachat_trial.py` |
+| **5.3 · GigaChat** | Built and run on the same development records (`CODEBOOK_V1_2_RESPONSE.md`): GigaChat-2-Max passes 1 of 8 cells with either prompt (high recall, precision 38–46% on stuck payments). It does not qualify, so the reserve stays unscored and frozen for a future candidate. | `evaluation/gigachat_trial.py`, `evaluation/results/gigachat/comparison.md` |
 
 **Unchanged:** the released app still runs rules v1.1, and its locked fresh-test result stays valid. The rules
 files are byte-identical (hash `0dfc7ee9484cfdb7`); the new code lives in `nimbus/tfidf.py` and

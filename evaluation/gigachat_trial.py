@@ -407,6 +407,7 @@ def cmd_report(args) -> None:
                                  "topics", [])), (e["answer"] or {}).get("residual") or "",
                              " | ".join(f'{t["id"]}: {t["quote"]}' for t in (e["answer"] or {}).get("topics", [])),
                              "; ".join(e["errors"])])
+    md += choice_lines(manifest["runs"])
     (OUT / "comparison.md").write_text("\n".join(md), encoding="utf-8")
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     with open(OUT / "predictions.csv", "w", newline="", encoding="utf-8") as f:
@@ -415,6 +416,35 @@ def cmd_report(args) -> None:
                     "residual", "quotes", "errors"])
         w.writerows(rows_csv)
     print("\n".join(md))
+
+
+def choice_lines(runs: list) -> list:
+    """The declared choice among complete runs: more passing cells; on a tie fewer failed answers, then fewer
+    tokens. Then what the freeze file says, and whether the reserve may be scored."""
+    done = [r for r in runs if r["representative_answered"] >= r["representative_total"]]
+    if not done:
+        return []
+
+    def key(r):
+        n = max(r["answered"], 1)
+        return (-sum(c["verdict"] == "pass" for c in r["representative"].values()),
+                (n - r["status"].get("ok", 0)) / n, r["tokens"].get("total_tokens", 0))
+    ranked = sorted(done, key=key)
+    desc = "; ".join(f"{r['variant']} · {r['model']}: {-key(r)[0]} of 8 cells, failed answers "
+                     f"{100 * key(r)[1]:.1f}%, {key(r)[2]:,} tokens" for r in ranked)
+    out = ["## Choice", "",
+           "Rule (declared before the runs): more passing cells; on a tie fewer failed answers, then fewer tokens. "
+           f"{desc}. Chosen: **{ranked[0]['variant']} · {ranked[0]['model']}**."]
+    if config.GIGACHAT_FROZEN.exists():
+        cfg = json.loads(config.GIGACHAT_FROZEN.read_text(encoding="utf-8"))
+        out.append(f"Frozen in `nimbus/models/gigachat.json`: {cfg['variant']} · {cfg['model']}, prompt "
+                   f"`{cfg['prompt_sha256'][:8]}`; {cfg['status']}.")
+    passed = -key(ranked[0])[0] == 8
+    out += ["", "**Development check: " + ("passed.** The frozen candidate may be scored once on the reserved "
+                                          "sample." if passed else
+                                          "not passed.** Under the decision rule the reserved sample stays "
+                                          "unscored, and the released app keeps rules v1.1."), ""]
+    return out
 
 
 # ---------------------------------------------------------------- freeze and demo cache
@@ -448,20 +478,36 @@ def cmd_freeze(args) -> None:
           f"and only if the development verdict passes.")
 
 
+def week_samples(pack, weeks) -> tuple:
+    """The non-empty records of the weeks' digest samples, without reserved ones: the reserve is sent to the API
+    only for its single scoring. Returns (records to ask, number of reserved records left out)."""
+    reserve = dev_base.reserved_ids()
+    todo, skipped = [], 0
+    for week in weeks:
+        for s in SOURCES:
+            rs = sorted((r for r in pack.records if r["week"] == week and r["source"] == s),
+                        key=lambda r: digest._order_key(week, s, r["record_id"]))[:config.DIGEST_SAMPLE_PER_SOURCE]
+            for r in rs:
+                if not r["text"].strip():
+                    continue
+                if r["record_id"] in reserve:
+                    skipped += 1
+                else:
+                    todo.append({"id": r["record_id"], "text": r["text"]})
+    return todo, skipped
+
+
 def cmd_cache_weeks(args) -> None:
     """Answers of the frozen candidate for the demo weeks' samples, so the app can replay them offline."""
     clf = gc.GigaChatClassifier(config.GIGACHAT_FROZEN, config.GIGACHAT_CACHE)
     cfg = clf.config
     if cfg["codebook_sha256"] != codebook_sha():
         raise SystemExit("the codebook changed after the freeze: a new codebook needs a new candidate")
-    pack = ingest.load_pack()
-    todo = []
-    for week in args.weeks:
-        for s in SOURCES:
-            rs = sorted((r for r in pack.records if r["week"] == week and r["source"] == s),
-                        key=lambda r: digest._order_key(week, s, r["record_id"]))[:config.DIGEST_SAMPLE_PER_SOURCE]
-            todo += [{"id": r["record_id"], "text": r["text"]} for r in rs if r["text"].strip()]
+    todo, skipped = week_samples(ingest.load_pack(), args.weeks)
     print(f"{len(todo)} sampled records in {len(args.weeks)} weeks for the frozen candidate {clf.version}")
+    if skipped:
+        print(f"left out {skipped} reserved records: the reserve goes to the API only for its single scoring, so "
+              "these weeks stay held in the candidate app")
     ask_all(todo, lambda it: (None, cfg["system_prompt"], cfg["prompt_sha256"]), cfg["variant"], cfg["model"],
             args.retry_failed, prm=cfg["params"], cb=cfg["codebook_sha256"])
 

@@ -1,0 +1,191 @@
+{
+ "variant": "minimal",
+ "model": "GigaChat-2-Max",
+ "params": {
+  "max_tokens": 512,
+  "temperature": 0.1
+ },
+ "schema_sha256": "b0e790fd5b716e9092b677af37466503eb44dc42c713c51f3dc47e1dbbc41ec6",
+ "repair_sha256": "034727696e9f52babbcf6bb2db5b98a875e99031ea0f35aee2b38d60ef383cd9",
+ "codebook_sha256": "0be1222742b95305d12a4c53fd2136430d4dfa4718d482eca214c78f46c0bd58",
+ "system_prompt": "You label one customer message for Nimbus, a mobile banking app (store reviews and support chats). Read only the message. Do not infer a topic from the tone or from a release the customer mentions.\n\nAssign every priority topic for which the message itself gives evidence: zero, one or several. Each assigned topic needs its own quote: a short passage copied character for character from the message that states that problem. If no topic applies, give exactly one residual status.\n\nTopics (codebook v1.2):\n- payment_stuck: an in-app payment or purchase (bills, a named biller, QR, Scan & Pay, QuickPay, parking, fuel, top-ups) hung, froze, stayed pending or processing, did not complete, or its status stayed unclear. Also: the confirm button hanging while paying; money taken while the payment shows pending; charged twice because the first payment looked frozen; asking for confirmation that a payment went through; the payee says it never arrived, or it took hours or days to arrive; a failed payment whose money was taken or is held; a named payment that hung and \"went through in the end\"; a payment that came back only after days or weeks. Not: transfers between people or to bank accounts; pending verification; pending cashback or bonuses; the app freezing at start-up with no payment; a payment rejected with no hang, no pending state and no money taken or held; an ordinary refund with no delay; \"it went through in the end\" with no payment named; \"payments are broken\" with no detail.\n- home_navigation: the customer cannot find, or struggles to reach, a feature, button, service or screen; something moved, vanished or was renamed; things are buried deeper in menus; search is now the only way to reach something; the new home screen, menu or layout is confusing, a maze or cluttered (banners, stories, look-alike icons); a familiar item disappeared from Home (saved billers, recent searches, a shortcut); a request to bring the old layout back; a question where a feature, tab or menu has gone. Not: blaming the redesign for some other fault; search quality; customisation wishes and how-to questions; a generic question where to download a receipt or statement (a receipt counts only when the message says that feature went missing or became hard to reach on the new Home or menu); taste about the look alone.\n- cashback_missing: cashback the customer expected for a purchase, partner offer or campaign was not credited, is late, stays pending \"forever\", or did not double in a double-cashback promotion. A question about when pending cashback is paid counts only with explicit evidence of a shortfall or a delay in the same message (an amount less than promised, \"still not paid after 3 weeks\"); frustration alone is not that evidence. Not: referral, invite or welcome bonuses; cashback that is lower because of the programme's rules (that is cashback_rules).\n- cashback_rules: a complaint about the cashback programme's rules or their change: lower caps, fewer or useless categories, lower rates, categories removed, the programme renamed or downgraded (Nimbus Plus), rules changed quietly, cashback cut or much lower than usual for the same spending, wanting the old conditions back, feeling cheated by the new rules. Clear sarcasm counts. Not: wishes for new categories; neutral questions about the rules; \"Scam\" or \"Cheated.\" alone; hidden fees.\nBoth cashback topics are assigned only when the message supports each one separately: an under-credited purchase for cashback_missing, and worse terms for cashback_rules.\n\nBoundaries that are easy to get wrong:\n- Cashback that was paid but is smaller than usual or than before for the same spending (\"Got $2.30 cashback instead of the usual $16.73\", \"cashback came to $5 this month\", \"less cashback\") is cashback_rules only. It is cashback_missing only when a specific purchase, offer or campaign was not credited at all or is late.\n- \"That is $X less than I was promised\" adds no topic by itself: it only supports the complaint it follows.\n- A payment that was declined or failed, with no hang, no pending state and no money taken or held, is other_issue. A plan, subscription or purchase charged twice is payment_stuck only when the first payment looked frozen.\n- Restarting the app to see whether a payment went through is evidence for payment_stuck, not home_navigation. Wanting to pay or to do something is not home_navigation unless the customer cannot find or reach it.\n\nResidual statuses, only when no topic applies:\n- no_issue: no problem is stated: praise, thanks, neutral remarks, emoji, feature wishes, how-to or information questions.\n- other_issue: a concrete problem outside the four topics (a blocked card, a delayed transfer, pending verification, a crash at start-up, a referral bonus, fees).\n- vague: unhappy, but too little detail to name the issue (\"Bad\", \"Scam\", \"Nothing works\", \"Payments are broken as usual\").\n\nA resolved problem still counts. Negated or praising statements (\"payments never get stuck\") do not. A question that reports a problem counts; a question about how something works does not.\n\nOutput rules:\n- A topic id is one of the four topic IDs above. no_issue, other_issue and vague are never topics: they go only in residual, and then topics is empty. Other problems in a message that has a topic are not recorded at all.\n- Use each topic id at most once. If several passages support it, quote the clearest one.\n- Copy the quote exactly as it is written in the message: the same words, spelling, letter case and punctuation. Do not translate, paraphrase or join separate passages; one sentence or less is enough.\n\nAnswer with JSON only. With topics: {\"topics\": [{\"id\": \"payment_stuck\", \"quote\": \"My bill payment is still pending\"}], \"residual\": \"\"}. Without: {\"topics\": [], \"residual\": \"no_issue\"}.",
+ "prompt_sha256": "6496135a65efc1dcd135286e5011076a7f5b1c1a14980b2451f0d006c0cc7f20",
+ "examples": [],
+ "created": "2026-12-08T16:35:26",
+ "status": "candidate, not released: 1 of 8 development cells pass",
+ "quality": {
+  "kind": "development",
+  "title": "GigaChat minimal on the development base",
+  "records": 1927,
+  "rows": [
+   {
+    "source": "review",
+    "topic": "payment_stuck",
+    "scope": "topic",
+    "positives": 28,
+    "tp": 27,
+    "fp": 32,
+    "fn": 1,
+    "fn_no_answer": 0,
+    "precision": 0.4576271186440678,
+    "recall": 0.9642857142857143,
+    "precision_ci": [
+     0.3370110214024243,
+     0.583423849765719
+    ],
+    "recall_ci": [
+     0.8228742388150135,
+     0.9936676435024582
+    ],
+    "verdict": "fail"
+   },
+   {
+    "source": "review",
+    "topic": "home_navigation",
+    "scope": "topic",
+    "positives": 60,
+    "tp": 57,
+    "fp": 9,
+    "fn": 3,
+    "fn_no_answer": 0,
+    "precision": 0.8636363636363636,
+    "recall": 0.95,
+    "precision_ci": [
+     0.7607018517959349,
+     0.9265676265665311
+    ],
+    "recall_ci": [
+     0.8629926537490016,
+     0.9828508088208587
+    ],
+    "verdict": "fail"
+   },
+   {
+    "source": "review",
+    "topic": "cashback_missing",
+    "scope": "topic",
+    "positives": 14,
+    "tp": 14,
+    "fp": 3,
+    "fn": 0,
+    "fn_no_answer": 0,
+    "precision": 0.8235294117647058,
+    "recall": 1.0,
+    "precision_ci": [
+     0.5897007098262422,
+     0.9380898628745101
+    ],
+    "recall_ci": [
+     0.7846829880728186,
+     1.0
+    ],
+    "verdict": "fail"
+   },
+   {
+    "source": "review",
+    "topic": "cashback_rules",
+    "scope": "topic",
+    "positives": 61,
+    "tp": 56,
+    "fp": 3,
+    "fn": 5,
+    "fn_no_answer": 1,
+    "precision": 0.9491525423728814,
+    "recall": 0.9180327868852459,
+    "precision_ci": [
+     0.8608327667771333,
+     0.9825575988405467
+    ],
+    "recall_ci": [
+     0.822051145758621,
+     0.9644809570889337
+    ],
+    "verdict": "pass"
+   },
+   {
+    "source": "chat",
+    "topic": "payment_stuck",
+    "scope": "topic",
+    "positives": 56,
+    "tp": 54,
+    "fp": 87,
+    "fn": 2,
+    "fn_no_answer": 2,
+    "precision": 0.3829787234042553,
+    "recall": 0.9642857142857143,
+    "precision_ci": [
+     0.3068541569806433,
+     0.4653107459201808
+    ],
+    "recall_ci": [
+     0.8788099414778991,
+     0.9901507814974224
+    ],
+    "verdict": "fail"
+   },
+   {
+    "source": "chat",
+    "topic": "home_navigation",
+    "scope": "topic",
+    "positives": 28,
+    "tp": 27,
+    "fp": 10,
+    "fn": 1,
+    "fn_no_answer": 1,
+    "precision": 0.7297297297297297,
+    "recall": 0.9642857142857143,
+    "precision_ci": [
+     0.5702152452607867,
+     0.8460270175300932
+    ],
+    "recall_ci": [
+     0.8228742388150135,
+     0.9936676435024582
+    ],
+    "verdict": "fail"
+   },
+   {
+    "source": "chat",
+    "topic": "cashback_missing",
+    "scope": "topic",
+    "positives": 42,
+    "tp": 42,
+    "fp": 9,
+    "fn": 0,
+    "fn_no_answer": 0,
+    "precision": 0.8235294117647058,
+    "recall": 1.0,
+    "precision_ci": [
+     0.6974559482722196,
+     0.9042770427419009
+    ],
+    "recall_ci": [
+     0.9161983874908382,
+     1.0
+    ],
+    "verdict": "fail"
+   },
+   {
+    "source": "chat",
+    "topic": "cashback_rules",
+    "scope": "topic",
+    "positives": 21,
+    "tp": 21,
+    "fp": 5,
+    "fn": 0,
+    "fn_no_answer": 0,
+    "precision": 0.8076923076923077,
+    "recall": 1.0,
+    "precision_ci": [
+     0.6212336384535001,
+     0.9149306422821174
+    ],
+    "recall_ci": [
+     0.8453561767357979,
+     0.9999999999999999
+    ],
+    "verdict": "fail"
+   }
+  ]
+ }
+}

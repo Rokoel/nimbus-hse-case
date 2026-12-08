@@ -70,11 +70,9 @@ sizing its uncertainty band; 1.1.0 sizes the band without them, and the reserve 
    differences are topics the app missed and Codex also does not see.
 2. More review labels with missing cashback: enriched records for training, and the declared extension of the
    reserved review sample (1,970 records) for evaluation.
-3. GigaChat trial (proposal 5.3; harness ready in `evaluation/gigachat_trial.py`, see
-   `CODEBOOK_V1_2_RESPONSE_RU.md`), which needs from the team: API access and approval to send the cleaned texts;
-   a pinned model identifier and prompt version; structured output with topic IDs and verbatim spans, validated
-   before use; a measurement of errors, abstentions, latency, retries and cost per weekly batch; and for the demo,
-   cached versioned predictions shown in replay mode. On service failure the digest keeps the last verified
-   edition and lists the affected records. It is compared on the same development folds first, and scored once on
-   the reserved sample only if it qualifies there.
+3. Done: the GigaChat trial (proposal 5.3) ran on the same development folds
+   ([`comparison.md`](../gigachat/comparison.md), `CODEBOOK_V1_2_RESPONSE.md`). GigaChat-2-Max passes 1 of 8
+   cells with either prompt: recall 92–100%, but precision 38–46% on stuck payments. It does not qualify, so the
+   reserved sample stays unscored. The frozen candidate replays cached answers in the app; on service failure the
+   digest keeps the last verified edition and lists the affected records.
 4. A later export for any claim beyond the pack's period, and for the two chat cells the pack cannot fill.

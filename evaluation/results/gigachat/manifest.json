@@ -1,437 +1,101 @@
 {
- "created": "2026-12-08T14:58:47",
+ "created": "2026-12-08T16:45:00",
  "development_base_sha256": "88735081e5e556c580a53532d973b48c9e8e3c08a3c88bf74f0b6e6d865fe936",
  "codebook_sha256": "0be1222742b95305d12a4c53fd2136430d4dfa4718d482eca214c78f46c0bd58",
- "schema_sha256": "bc8b392d199ee51197d3258913f566b365e2e26ac5b4c172ee16a0d37fb82ebf",
+ "schema_sha256": "b0e790fd5b716e9092b677af37466503eb44dc42c713c51f3dc47e1dbbc41ec6",
+ "repair_sha256": "034727696e9f52babbcf6bb2db5b98a875e99031ea0f35aee2b38d60ef383cd9",
  "runs": [
   {
-   "variant": "minimal",
-   "model": "GigaChat-2",
-   "params": {
-    "max_tokens": 512,
-    "temperature": 0.1
-   },
-   "answered": 75,
-   "representative_answered": 75,
-   "representative_total": 1927,
-   "status": {
-    "ok": 58,
-    "invalid": 17
-   },
-   "tokens": {
-    "completion_tokens": 6940,
-    "precached_prompt_tokens": 100637,
-    "prompt_tokens": 16400,
-    "total_tokens": 23340
-   },
-   "seconds": 103.0,
-   "prompts": {
-    "0": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
-    },
-    "1": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
-    },
-    "2": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
-    },
-    "3": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
-    },
-    "4": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
-    }
-   },
-   "representative": {
-    "review/payment_stuck": {
-     "source": "review",
-     "topic": "payment_stuck",
-     "scope": "topic",
-     "positives": 5,
-     "tp": 4,
-     "fp": 0,
-     "fn": 1,
-     "fn_no_answer": 1,
-     "precision": 1.0,
-     "recall": 0.8,
-     "precision_ci": [
-      0.5100999795960008,
-      1.0
-     ],
-     "recall_ci": [
-      0.3755282641185388,
-      0.9637768390302125
-     ],
-     "verdict": "insufficient evidence"
-    },
-    "review/home_navigation": {
-     "source": "review",
-     "topic": "home_navigation",
-     "scope": "topic",
-     "positives": 5,
-     "tp": 3,
-     "fp": 0,
-     "fn": 2,
-     "fn_no_answer": 2,
-     "precision": 1.0,
-     "recall": 0.6,
-     "precision_ci": [
-      0.43849391955098227,
-      1.0
-     ],
-     "recall_ci": [
-      0.23071993220883708,
-      0.8823817688407467
-     ],
-     "verdict": "fail"
-    },
-    "review/cashback_missing": {
-     "source": "review",
-     "topic": "cashback_missing",
-     "scope": "topic",
-     "positives": 5,
-     "tp": 5,
-     "fp": 4,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": 0.5555555555555556,
-     "recall": 1.0,
-     "precision_ci": [
-      0.2666473457440297,
-      0.811224570528086
-     ],
-     "recall_ci": [
-      0.5655085052479191,
-      1.0
-     ],
-     "verdict": "fail"
-    },
-    "review/cashback_rules": {
-     "source": "review",
-     "topic": "cashback_rules",
-     "scope": "topic",
-     "positives": 5,
-     "tp": 3,
-     "fp": 0,
-     "fn": 2,
-     "fn_no_answer": 1,
-     "precision": 1.0,
-     "recall": 0.6,
-     "precision_ci": [
-      0.43849391955098227,
-      1.0
-     ],
-     "recall_ci": [
-      0.23071993220883708,
-      0.8823817688407467
-     ],
-     "verdict": "fail"
-    },
-    "chat/payment_stuck": {
-     "source": "chat",
-     "topic": "payment_stuck",
-     "scope": "topic",
-     "positives": 5,
-     "tp": 4,
-     "fp": 1,
-     "fn": 1,
-     "fn_no_answer": 1,
-     "precision": 0.8,
-     "recall": 0.8,
-     "precision_ci": [
-      0.3755282641185388,
-      0.9637768390302125
-     ],
-     "recall_ci": [
-      0.3755282641185388,
-      0.9637768390302125
-     ],
-     "verdict": "fail"
-    },
-    "chat/home_navigation": {
-     "source": "chat",
-     "topic": "home_navigation",
-     "scope": "topic",
-     "positives": 5,
-     "tp": 3,
-     "fp": 1,
-     "fn": 2,
-     "fn_no_answer": 2,
-     "precision": 0.75,
-     "recall": 0.6,
-     "precision_ci": [
-      0.3006360524426366,
-      0.9544139373553637
-     ],
-     "recall_ci": [
-      0.23071993220883708,
-      0.8823817688407467
-     ],
-     "verdict": "fail"
-    },
-    "chat/cashback_missing": {
-     "source": "chat",
-     "topic": "cashback_missing",
-     "scope": "topic",
-     "positives": 5,
-     "tp": 2,
-     "fp": 2,
-     "fn": 3,
-     "fn_no_answer": 3,
-     "precision": 0.5,
-     "recall": 0.4,
-     "precision_ci": [
-      0.15003570882017148,
-      0.8499642911798285
-     ],
-     "recall_ci": [
-      0.1176182311592533,
-      0.769280067791163
-     ],
-     "verdict": "fail"
-    },
-    "chat/cashback_rules": {
-     "source": "chat",
-     "topic": "cashback_rules",
-     "scope": "topic",
-     "positives": 5,
-     "tp": 2,
-     "fp": 1,
-     "fn": 3,
-     "fn_no_answer": 3,
-     "precision": 0.6666666666666666,
-     "recall": 0.4,
-     "precision_ci": [
-      0.2076549551264879,
-      0.9385096847238394
-     ],
-     "recall_ci": [
-      0.1176182311592533,
-      0.769280067791163
-     ],
-     "verdict": "fail"
-    }
-   },
-   "enriched": {
-    "review/payment_stuck": {
-     "source": "review",
-     "topic": "payment_stuck",
-     "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
-     "precision_ci": [
-      null,
-      null
-     ],
-     "recall_ci": [
-      null,
-      null
-     ],
-     "verdict": "insufficient evidence"
-    },
-    "review/home_navigation": {
-     "source": "review",
-     "topic": "home_navigation",
-     "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
-     "precision_ci": [
-      null,
-      null
-     ],
-     "recall_ci": [
-      null,
-      null
-     ],
-     "verdict": "insufficient evidence"
-    },
-    "review/cashback_missing": {
-     "source": "review",
-     "topic": "cashback_missing",
-     "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
-     "precision_ci": [
-      null,
-      null
-     ],
-     "recall_ci": [
-      null,
-      null
-     ],
-     "verdict": "insufficient evidence"
-    },
-    "review/cashback_rules": {
-     "source": "review",
-     "topic": "cashback_rules",
-     "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
-     "precision_ci": [
-      null,
-      null
-     ],
-     "recall_ci": [
-      null,
-      null
-     ],
-     "verdict": "insufficient evidence"
-    },
-    "chat/payment_stuck": {
-     "source": "chat",
-     "topic": "payment_stuck",
-     "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
-     "precision_ci": [
-      null,
-      null
-     ],
-     "recall_ci": [
-      null,
-      null
-     ],
-     "verdict": "insufficient evidence"
-    },
-    "chat/home_navigation": {
-     "source": "chat",
-     "topic": "home_navigation",
-     "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
-     "precision_ci": [
-      null,
-      null
-     ],
-     "recall_ci": [
-      null,
-      null
-     ],
-     "verdict": "insufficient evidence"
-    },
-    "chat/cashback_missing": {
-     "source": "chat",
-     "topic": "cashback_missing",
-     "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
-     "precision_ci": [
-      null,
-      null
-     ],
-     "recall_ci": [
-      null,
-      null
-     ],
-     "verdict": "insufficient evidence"
-    },
-    "chat/cashback_rules": {
-     "source": "chat",
-     "topic": "cashback_rules",
-     "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
-     "precision_ci": [
-      null,
-      null
-     ],
-     "recall_ci": [
-      null,
-      null
-     ],
-     "verdict": "insufficient evidence"
-    }
-   },
-   "models_reported": [
-    "GigaChat-2:2.0.30.01"
-   ]
-  },
-  {
-   "variant": "minimal",
+   "variant": "examples",
    "model": "GigaChat-2-Max",
    "params": {
     "max_tokens": 512,
     "temperature": 0.1
    },
-   "answered": 75,
-   "representative_answered": 75,
+   "answered": 1940,
+   "representative_answered": 1927,
    "representative_total": 1927,
    "status": {
-    "ok": 71,
-    "invalid": 4
+    "ok": 1930,
+    "invalid": 10
    },
    "tokens": {
-    "completion_tokens": 4559,
-    "precached_prompt_tokens": 79950,
-    "prompt_tokens": 6502,
-    "total_tokens": 11061
+    "completion_tokens": 68899,
+    "precached_prompt_tokens": 3617736,
+    "prompt_tokens": 119115,
+    "total_tokens": 188014
    },
-   "seconds": 121.8,
+   "seconds": 2419.5,
    "prompts": {
     "0": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
+     "sha256": "c4327e4f5dd091e019417ef55edb7638f9cf4aa466b1bcc61e040e0c4689a2c8",
+     "examples": [
+      "ch630d2cd",
+      "rv5dc6a4c",
+      "rvaa4fbe9",
+      "ch8c7791c",
+      "chbf346e7",
+      "chd15a3bb",
+      "rvacecc5e",
+      "rvba16030",
+      "rv924c8a3"
+     ]
     },
     "1": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
+     "sha256": "cad0aa78068874860457072b65bf62e7d1062c87b4442c202b90ac127d5ea672",
+     "examples": [
+      "ch630d2cd",
+      "rv5dc6a4c",
+      "rvaa4fbe9",
+      "ch8c7791c",
+      "chbf346e7",
+      "chd15a3bb",
+      "rvfa58f62",
+      "rvba16030",
+      "rv72bfec0"
+     ]
     },
     "2": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
+     "sha256": "5ed9c65863056569e7a08f1f6e5e45ed7abeeb979dc78160c896eab2ea8f9f27",
+     "examples": [
+      "chb711239",
+      "rv5dc6a4c",
+      "rvc493694",
+      "cha3817d7",
+      "chbf346e7",
+      "chf1cdfdb",
+      "rvfa58f62",
+      "rva5c533b",
+      "rv72bfec0"
+     ]
     },
     "3": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
+     "sha256": "0f1509bffc79d98d08a3184ce67c7f82a404aea11a14291f7184dc8d56a817c2",
+     "examples": [
+      "ch630d2cd",
+      "rv5dc6a4c",
+      "rvaa4fbe9",
+      "ch8c7791c",
+      "che42b843",
+      "chd15a3bb",
+      "rvfa58f62",
+      "rvba16030",
+      "rv72bfec0"
+     ]
     },
     "4": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
-     "examples": []
+     "sha256": "c47dac6bb761a0c55fbec4ac6bc994a20e937d43e418b0d3513430c6588aa120",
+     "examples": [
+      "ch630d2cd",
+      "ch64dbaca",
+      "rvaa4fbe9",
+      "ch8c7791c",
+      "chbf346e7",
+      "chd15a3bb",
+      "rvfa58f62",
+      "rvba16030",
+      "rv72bfec0"
+     ]
     }
    },
    "representative": {
@@ -439,41 +103,41 @@
      "source": "review",
      "topic": "payment_stuck",
      "scope": "topic",
-     "positives": 5,
-     "tp": 5,
-     "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": 1.0,
-     "recall": 1.0,
+     "positives": 28,
+     "tp": 27,
+     "fp": 35,
+     "fn": 1,
+     "fn_no_answer": 1,
+     "precision": 0.43548387096774194,
+     "recall": 0.9642857142857143,
      "precision_ci": [
-      0.5655085052479191,
-      1.0
+      0.3194239439101423,
+      0.5590723259253417
      ],
      "recall_ci": [
-      0.5655085052479191,
-      1.0
+      0.8228742388150135,
+      0.9936676435024582
      ],
-     "verdict": "insufficient evidence"
+     "verdict": "fail"
     },
     "review/home_navigation": {
      "source": "review",
      "topic": "home_navigation",
      "scope": "topic",
-     "positives": 5,
-     "tp": 5,
-     "fp": 1,
-     "fn": 0,
+     "positives": 60,
+     "tp": 57,
+     "fp": 15,
+     "fn": 3,
      "fn_no_answer": 0,
-     "precision": 0.8333333333333334,
-     "recall": 1.0,
+     "precision": 0.7916666666666666,
+     "recall": 0.95,
      "precision_ci": [
-      0.43649056343635395,
-      0.9699474141282697
+      0.6843051941004199,
+      0.8694805910095988
      ],
      "recall_ci": [
-      0.5655085052479191,
-      1.0
+      0.8629926537490016,
+      0.9828508088208587
      ],
      "verdict": "fail"
     },
@@ -481,19 +145,19 @@
      "source": "review",
      "topic": "cashback_missing",
      "scope": "topic",
-     "positives": 5,
-     "tp": 5,
-     "fp": 4,
+     "positives": 14,
+     "tp": 14,
+     "fp": 11,
      "fn": 0,
      "fn_no_answer": 0,
-     "precision": 0.5555555555555556,
+     "precision": 0.56,
      "recall": 1.0,
      "precision_ci": [
-      0.2666473457440297,
-      0.811224570528086
+      0.37067017019564436,
+      0.7333462505299744
      ],
      "recall_ci": [
-      0.5655085052479191,
+      0.7846829880728186,
       1.0
      ],
      "verdict": "fail"
@@ -502,41 +166,41 @@
      "source": "review",
      "topic": "cashback_rules",
      "scope": "topic",
-     "positives": 5,
-     "tp": 4,
-     "fp": 0,
-     "fn": 1,
+     "positives": 61,
+     "tp": 57,
+     "fp": 2,
+     "fn": 4,
      "fn_no_answer": 0,
-     "precision": 1.0,
-     "recall": 0.8,
+     "precision": 0.9661016949152542,
+     "recall": 0.9344262295081968,
      "precision_ci": [
-      0.5100999795960008,
-      1.0
+      0.8845621301839242,
+      0.9906542869664985
      ],
      "recall_ci": [
-      0.3755282641185388,
-      0.9637768390302125
+      0.8431697859953278,
+      0.9742067130423271
      ],
-     "verdict": "insufficient evidence"
+     "verdict": "pass"
     },
     "chat/payment_stuck": {
      "source": "chat",
      "topic": "payment_stuck",
      "scope": "topic",
-     "positives": 5,
-     "tp": 4,
-     "fp": 2,
-     "fn": 1,
-     "fn_no_answer": 1,
-     "precision": 0.6666666666666666,
-     "recall": 0.8,
+     "positives": 56,
+     "tp": 54,
+     "fp": 74,
+     "fn": 2,
+     "fn_no_answer": 2,
+     "precision": 0.421875,
+     "recall": 0.9642857142857143,
      "precision_ci": [
-      0.29998832134152864,
-      0.9032306674407831
+      0.3398196990498745,
+      0.5084831128092049
      ],
      "recall_ci": [
-      0.3755282641185388,
-      0.9637768390302125
+      0.8788099414778991,
+      0.9901507814974224
      ],
      "verdict": "fail"
     },
@@ -544,20 +208,20 @@
      "source": "chat",
      "topic": "home_navigation",
      "scope": "topic",
-     "positives": 5,
-     "tp": 3,
-     "fp": 1,
-     "fn": 2,
-     "fn_no_answer": 2,
-     "precision": 0.75,
-     "recall": 0.6,
+     "positives": 28,
+     "tp": 28,
+     "fp": 7,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.8,
+     "recall": 1.0,
      "precision_ci": [
-      0.3006360524426366,
-      0.9544139373553637
+      0.6410806339053748,
+      0.899576805540992
      ],
      "recall_ci": [
-      0.23071993220883708,
-      0.8823817688407467
+      0.8793527963418923,
+      1.0
      ],
      "verdict": "fail"
     },
@@ -565,19 +229,19 @@
      "source": "chat",
      "topic": "cashback_missing",
      "scope": "topic",
-     "positives": 5,
-     "tp": 5,
-     "fp": 2,
+     "positives": 42,
+     "tp": 42,
+     "fp": 5,
      "fn": 0,
      "fn_no_answer": 0,
-     "precision": 0.7142857142857143,
+     "precision": 0.8936170212765957,
      "recall": 1.0,
      "precision_ci": [
-      0.35892909014821267,
-      0.9177828342909844
+      0.7740546030798721,
+      0.9536959004448007
      ],
      "recall_ci": [
-      0.5655085052479191,
+      0.9161983874908382,
       1.0
      ],
      "verdict": "fail"
@@ -586,20 +250,20 @@
      "source": "chat",
      "topic": "cashback_rules",
      "scope": "topic",
-     "positives": 5,
-     "tp": 5,
-     "fp": 1,
+     "positives": 21,
+     "tp": 21,
+     "fp": 4,
      "fn": 0,
      "fn_no_answer": 0,
-     "precision": 0.8333333333333334,
+     "precision": 0.84,
      "recall": 1.0,
      "precision_ci": [
-      0.43649056343635395,
-      0.9699474141282697
+      0.6534598601976183,
+      0.9359665239142201
      ],
      "recall_ci": [
-      0.5655085052479191,
-      1.0
+      0.8453561767357979,
+      0.9999999999999999
      ],
      "verdict": "fail"
     }
@@ -651,20 +315,20 @@
      "source": "review",
      "topic": "cashback_missing",
      "scope": "topic",
-     "positives": 0,
-     "tp": 0,
+     "positives": 1,
+     "tp": 1,
      "fp": 0,
      "fn": 0,
      "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
+     "precision": 1.0,
+     "recall": 1.0,
      "precision_ci": [
-      null,
-      null
+      0.20654329147389294,
+      1.0
      ],
      "recall_ci": [
-      null,
-      null
+      0.20654329147389294,
+      1.0
      ],
      "verdict": "insufficient evidence"
     },
@@ -780,44 +444,44 @@
   },
   {
    "variant": "minimal",
-   "model": "GigaChat-3-Lightning",
+   "model": "GigaChat-2-Max",
    "params": {
     "max_tokens": 512,
     "temperature": 0.1
    },
-   "answered": 75,
-   "representative_answered": 75,
+   "answered": 1957,
+   "representative_answered": 1927,
    "representative_total": 1927,
    "status": {
-    "invalid": 12,
-    "ok": 63
+    "ok": 1951,
+    "invalid": 6
    },
    "tokens": {
-    "completion_tokens": 3834,
-    "precached_prompt_tokens": 93217,
-    "prompt_tokens": 12651,
-    "total_tokens": 16485
+    "completion_tokens": 65153,
+    "precached_prompt_tokens": 2675186,
+    "prompt_tokens": 97496,
+    "total_tokens": 162649
    },
-   "seconds": 67.1,
+   "seconds": 2536.8,
    "prompts": {
     "0": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "sha256": "6496135a65efc1dcd135286e5011076a7f5b1c1a14980b2451f0d006c0cc7f20",
      "examples": []
     },
     "1": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "sha256": "6496135a65efc1dcd135286e5011076a7f5b1c1a14980b2451f0d006c0cc7f20",
      "examples": []
     },
     "2": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "sha256": "6496135a65efc1dcd135286e5011076a7f5b1c1a14980b2451f0d006c0cc7f20",
      "examples": []
     },
     "3": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "sha256": "6496135a65efc1dcd135286e5011076a7f5b1c1a14980b2451f0d006c0cc7f20",
      "examples": []
     },
     "4": {
-     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "sha256": "6496135a65efc1dcd135286e5011076a7f5b1c1a14980b2451f0d006c0cc7f20",
      "examples": []
     }
    },
@@ -826,20 +490,20 @@
      "source": "review",
      "topic": "payment_stuck",
      "scope": "topic",
-     "positives": 5,
-     "tp": 3,
-     "fp": 0,
-     "fn": 2,
-     "fn_no_answer": 1,
-     "precision": 1.0,
-     "recall": 0.6,
+     "positives": 28,
+     "tp": 27,
+     "fp": 32,
+     "fn": 1,
+     "fn_no_answer": 0,
+     "precision": 0.4576271186440678,
+     "recall": 0.9642857142857143,
      "precision_ci": [
-      0.43849391955098227,
-      1.0
+      0.3370110214024243,
+      0.583423849765719
      ],
      "recall_ci": [
-      0.23071993220883708,
-      0.8823817688407467
+      0.8228742388150135,
+      0.9936676435024582
      ],
      "verdict": "fail"
     },
@@ -847,20 +511,20 @@
      "source": "review",
      "topic": "home_navigation",
      "scope": "topic",
-     "positives": 5,
-     "tp": 1,
-     "fp": 1,
-     "fn": 4,
-     "fn_no_answer": 1,
-     "precision": 0.5,
-     "recall": 0.2,
+     "positives": 60,
+     "tp": 57,
+     "fp": 9,
+     "fn": 3,
+     "fn_no_answer": 0,
+     "precision": 0.8636363636363636,
+     "recall": 0.95,
      "precision_ci": [
-      0.09452865480086614,
-      0.9054713451991339
+      0.7607018517959349,
+      0.9265676265665311
      ],
      "recall_ci": [
-      0.03622316096978745,
-      0.6244717358814613
+      0.8629926537490016,
+      0.9828508088208587
      ],
      "verdict": "fail"
     },
@@ -868,20 +532,20 @@
      "source": "review",
      "topic": "cashback_missing",
      "scope": "topic",
-     "positives": 5,
-     "tp": 2,
+     "positives": 14,
+     "tp": 14,
      "fp": 3,
-     "fn": 3,
-     "fn_no_answer": 3,
-     "precision": 0.4,
-     "recall": 0.4,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.8235294117647058,
+     "recall": 1.0,
      "precision_ci": [
-      0.1176182311592533,
-      0.769280067791163
+      0.5897007098262422,
+      0.9380898628745101
      ],
      "recall_ci": [
-      0.1176182311592533,
-      0.769280067791163
+      0.7846829880728186,
+      1.0
      ],
      "verdict": "fail"
     },
@@ -889,41 +553,41 @@
      "source": "review",
      "topic": "cashback_rules",
      "scope": "topic",
-     "positives": 5,
-     "tp": 1,
-     "fp": 0,
-     "fn": 4,
-     "fn_no_answer": 2,
-     "precision": 1.0,
-     "recall": 0.2,
+     "positives": 61,
+     "tp": 56,
+     "fp": 3,
+     "fn": 5,
+     "fn_no_answer": 1,
+     "precision": 0.9491525423728814,
+     "recall": 0.9180327868852459,
      "precision_ci": [
-      0.20654329147389294,
-      1.0
+      0.8608327667771333,
+      0.9825575988405467
      ],
      "recall_ci": [
-      0.03622316096978745,
-      0.6244717358814613
+      0.822051145758621,
+      0.9644809570889337
      ],
-     "verdict": "fail"
+     "verdict": "pass"
     },
     "chat/payment_stuck": {
      "source": "chat",
      "topic": "payment_stuck",
      "scope": "topic",
-     "positives": 5,
-     "tp": 1,
-     "fp": 0,
-     "fn": 4,
-     "fn_no_answer": 1,
-     "precision": 1.0,
-     "recall": 0.2,
+     "positives": 56,
+     "tp": 54,
+     "fp": 87,
+     "fn": 2,
+     "fn_no_answer": 2,
+     "precision": 0.3829787234042553,
+     "recall": 0.9642857142857143,
      "precision_ci": [
-      0.20654329147389294,
-      1.0
+      0.3068541569806433,
+      0.4653107459201808
      ],
      "recall_ci": [
-      0.03622316096978745,
-      0.6244717358814613
+      0.8788099414778991,
+      0.9901507814974224
      ],
      "verdict": "fail"
     },
@@ -931,41 +595,41 @@
      "source": "chat",
      "topic": "home_navigation",
      "scope": "topic",
-     "positives": 5,
-     "tp": 0,
-     "fp": 0,
-     "fn": 5,
-     "fn_no_answer": 2,
-     "precision": null,
-     "recall": 0.0,
+     "positives": 28,
+     "tp": 27,
+     "fp": 10,
+     "fn": 1,
+     "fn_no_answer": 1,
+     "precision": 0.7297297297297297,
+     "recall": 0.9642857142857143,
      "precision_ci": [
-      null,
-      null
+      0.5702152452607867,
+      0.8460270175300932
      ],
      "recall_ci": [
-      0.0,
-      0.43449149475208104
+      0.8228742388150135,
+      0.9936676435024582
      ],
-     "verdict": "insufficient evidence"
+     "verdict": "fail"
     },
     "chat/cashback_missing": {
      "source": "chat",
      "topic": "cashback_missing",
      "scope": "topic",
-     "positives": 5,
-     "tp": 2,
-     "fp": 1,
-     "fn": 3,
-     "fn_no_answer": 1,
-     "precision": 0.6666666666666666,
-     "recall": 0.4,
+     "positives": 42,
+     "tp": 42,
+     "fp": 9,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.8235294117647058,
+     "recall": 1.0,
      "precision_ci": [
-      0.2076549551264879,
-      0.9385096847238394
+      0.6974559482722196,
+      0.9042770427419009
      ],
      "recall_ci": [
-      0.1176182311592533,
-      0.769280067791163
+      0.9161983874908382,
+      1.0
      ],
      "verdict": "fail"
     },
@@ -973,20 +637,20 @@
      "source": "chat",
      "topic": "cashback_rules",
      "scope": "topic",
-     "positives": 5,
-     "tp": 2,
-     "fp": 0,
-     "fn": 3,
-     "fn_no_answer": 1,
-     "precision": 1.0,
-     "recall": 0.4,
+     "positives": 21,
+     "tp": 21,
+     "fp": 5,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.8076923076923077,
+     "recall": 1.0,
      "precision_ci": [
-      0.34237195288961925,
-      1.0
+      0.6212336384535001,
+      0.9149306422821174
      ],
      "recall_ci": [
-      0.1176182311592533,
-      0.769280067791163
+      0.8453561767357979,
+      0.9999999999999999
      ],
      "verdict": "fail"
     }
@@ -996,20 +660,20 @@
      "source": "review",
      "topic": "payment_stuck",
      "scope": "topic",
-     "positives": 0,
-     "tp": 0,
+     "positives": 1,
+     "tp": 1,
      "fp": 0,
      "fn": 0,
      "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
+     "precision": 1.0,
+     "recall": 1.0,
      "precision_ci": [
-      null,
-      null
+      0.20654329147389294,
+      1.0
      ],
      "recall_ci": [
-      null,
-      null
+      0.20654329147389294,
+      1.0
      ],
      "verdict": "insufficient evidence"
     },
@@ -1038,20 +702,20 @@
      "source": "review",
      "topic": "cashback_missing",
      "scope": "topic",
-     "positives": 0,
-     "tp": 0,
+     "positives": 2,
+     "tp": 2,
      "fp": 0,
      "fn": 0,
      "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
+     "precision": 1.0,
+     "recall": 1.0,
      "precision_ci": [
-      null,
-      null
+      0.34237195288961925,
+      1.0
      ],
      "recall_ci": [
-      null,
-      null
+      0.34237195288961925,
+      1.0
      ],
      "verdict": "insufficient evidence"
     },
@@ -1080,22 +744,22 @@
      "source": "chat",
      "topic": "payment_stuck",
      "scope": "topic",
-     "positives": 0,
-     "tp": 0,
-     "fp": 0,
+     "positives": 3,
+     "tp": 3,
+     "fp": 2,
      "fn": 0,
      "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
+     "precision": 0.6,
+     "recall": 1.0,
      "precision_ci": [
-      null,
-      null
+      0.23071993220883708,
+      0.8823817688407467
      ],
      "recall_ci": [
-      null,
-      null
+      0.43849391955098227,
+      1.0
      ],
-     "verdict": "insufficient evidence"
+     "verdict": "fail"
     },
     "chat/home_navigation": {
      "source": "chat",
@@ -1122,20 +786,20 @@
      "source": "chat",
      "topic": "cashback_missing",
      "scope": "topic",
-     "positives": 0,
-     "tp": 0,
+     "positives": 9,
+     "tp": 8,
      "fp": 0,
-     "fn": 0,
-     "fn_no_answer": 0,
-     "precision": null,
-     "recall": null,
+     "fn": 1,
+     "fn_no_answer": 1,
+     "precision": 1.0,
+     "recall": 0.8888888888888888,
      "precision_ci": [
-      null,
-      null
+      0.6755843804891231,
+      1.0
      ],
      "recall_ci": [
-      null,
-      null
+      0.5649937852319399,
+      0.9801096286728695
      ],
      "verdict": "insufficient evidence"
     },
@@ -1145,14 +809,14 @@
      "scope": "topic",
      "positives": 0,
      "tp": 0,
-     "fp": 0,
+     "fp": 1,
      "fn": 0,
      "fn_no_answer": 0,
-     "precision": null,
+     "precision": 0.0,
      "recall": null,
      "precision_ci": [
-      null,
-      null
+      0.0,
+      0.7934567085261071
      ],
      "recall_ci": [
       null,
@@ -1162,8 +826,79 @@
     }
    },
    "models_reported": [
-    "GigaChat-3-Lightning:32.4.16.3"
+    "GigaChat-2-Max:2.0.30.01"
    ]
+  }
+ ],
+ "superseded_runs": [
+  {
+   "variant": "examples",
+   "model": "GigaChat-2-Max",
+   "schema_sha256_prefix": "b0e790fd",
+   "repair_sha256_prefix": "none",
+   "prompt_sha256_prefixes": [
+    "20fb210d",
+    "6e7f6e8c",
+    "7d92b03d",
+    "8948921f",
+    "9d06c9be"
+   ],
+   "status": {
+    "ok": 54,
+    "invalid": 5
+   }
+  },
+  {
+   "variant": "minimal",
+   "model": "GigaChat-2",
+   "schema_sha256_prefix": "bc8b392d",
+   "repair_sha256_prefix": "none",
+   "prompt_sha256_prefixes": [
+    "956d97d8"
+   ],
+   "status": {
+    "invalid": 17,
+    "ok": 42
+   }
+  },
+  {
+   "variant": "minimal",
+   "model": "GigaChat-2-Max",
+   "schema_sha256_prefix": "b0e790fd",
+   "repair_sha256_prefix": "none",
+   "prompt_sha256_prefixes": [
+    "e16366f4"
+   ],
+   "status": {
+    "ok": 54,
+    "invalid": 5
+   }
+  },
+  {
+   "variant": "minimal",
+   "model": "GigaChat-2-Max",
+   "schema_sha256_prefix": "bc8b392d",
+   "repair_sha256_prefix": "none",
+   "prompt_sha256_prefixes": [
+    "956d97d8"
+   ],
+   "status": {
+    "ok": 55,
+    "invalid": 4
+   }
+  },
+  {
+   "variant": "minimal",
+   "model": "GigaChat-3-Lightning",
+   "schema_sha256_prefix": "bc8b392d",
+   "repair_sha256_prefix": "none",
+   "prompt_sha256_prefixes": [
+    "956d97d8"
+   ],
+   "status": {
+    "ok": 47,
+    "invalid": 12
+   }
   }
  ]
 }
