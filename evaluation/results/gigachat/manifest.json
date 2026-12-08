@@ -1,7 +1,1169 @@
 {
- "created": "2026-12-08T10:15:05",
+ "created": "2026-12-08T14:58:47",
  "development_base_sha256": "88735081e5e556c580a53532d973b48c9e8e3c08a3c88bf74f0b6e6d865fe936",
  "codebook_sha256": "0be1222742b95305d12a4c53fd2136430d4dfa4718d482eca214c78f46c0bd58",
  "schema_sha256": "bc8b392d199ee51197d3258913f566b365e2e26ac5b4c172ee16a0d37fb82ebf",
- "runs": []
+ "runs": [
+  {
+   "variant": "minimal",
+   "model": "GigaChat-2",
+   "params": {
+    "max_tokens": 512,
+    "temperature": 0.1
+   },
+   "answered": 75,
+   "representative_answered": 75,
+   "representative_total": 1927,
+   "status": {
+    "ok": 58,
+    "invalid": 17
+   },
+   "tokens": {
+    "completion_tokens": 6940,
+    "precached_prompt_tokens": 100637,
+    "prompt_tokens": 16400,
+    "total_tokens": 23340
+   },
+   "seconds": 103.0,
+   "prompts": {
+    "0": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "1": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "2": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "3": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "4": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    }
+   },
+   "representative": {
+    "review/payment_stuck": {
+     "source": "review",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "fn_no_answer": 1,
+     "precision": 1.0,
+     "recall": 0.8,
+     "precision_ci": [
+      0.5100999795960008,
+      1.0
+     ],
+     "recall_ci": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/home_navigation": {
+     "source": "review",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "fn_no_answer": 2,
+     "precision": 1.0,
+     "recall": 0.6,
+     "precision_ci": [
+      0.43849391955098227,
+      1.0
+     ],
+     "recall_ci": [
+      0.23071993220883708,
+      0.8823817688407467
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_missing": {
+     "source": "review",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 5,
+     "fp": 4,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.5555555555555556,
+     "recall": 1.0,
+     "precision_ci": [
+      0.2666473457440297,
+      0.811224570528086
+     ],
+     "recall_ci": [
+      0.5655085052479191,
+      1.0
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_rules": {
+     "source": "review",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "fn_no_answer": 1,
+     "precision": 1.0,
+     "recall": 0.6,
+     "precision_ci": [
+      0.43849391955098227,
+      1.0
+     ],
+     "recall_ci": [
+      0.23071993220883708,
+      0.8823817688407467
+     ],
+     "verdict": "fail"
+    },
+    "chat/payment_stuck": {
+     "source": "chat",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 4,
+     "fp": 1,
+     "fn": 1,
+     "fn_no_answer": 1,
+     "precision": 0.8,
+     "recall": 0.8,
+     "precision_ci": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "recall_ci": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "verdict": "fail"
+    },
+    "chat/home_navigation": {
+     "source": "chat",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 3,
+     "fp": 1,
+     "fn": 2,
+     "fn_no_answer": 2,
+     "precision": 0.75,
+     "recall": 0.6,
+     "precision_ci": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "recall_ci": [
+      0.23071993220883708,
+      0.8823817688407467
+     ],
+     "verdict": "fail"
+    },
+    "chat/cashback_missing": {
+     "source": "chat",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 2,
+     "fp": 2,
+     "fn": 3,
+     "fn_no_answer": 3,
+     "precision": 0.5,
+     "recall": 0.4,
+     "precision_ci": [
+      0.15003570882017148,
+      0.8499642911798285
+     ],
+     "recall_ci": [
+      0.1176182311592533,
+      0.769280067791163
+     ],
+     "verdict": "fail"
+    },
+    "chat/cashback_rules": {
+     "source": "chat",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 2,
+     "fp": 1,
+     "fn": 3,
+     "fn_no_answer": 3,
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "precision_ci": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "recall_ci": [
+      0.1176182311592533,
+      0.769280067791163
+     ],
+     "verdict": "fail"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "source": "review",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/home_navigation": {
+     "source": "review",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/cashback_missing": {
+     "source": "review",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/cashback_rules": {
+     "source": "review",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/payment_stuck": {
+     "source": "chat",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/home_navigation": {
+     "source": "chat",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "source": "chat",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_rules": {
+     "source": "chat",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    }
+   },
+   "models_reported": [
+    "GigaChat-2:2.0.30.01"
+   ]
+  },
+  {
+   "variant": "minimal",
+   "model": "GigaChat-2-Max",
+   "params": {
+    "max_tokens": 512,
+    "temperature": 0.1
+   },
+   "answered": 75,
+   "representative_answered": 75,
+   "representative_total": 1927,
+   "status": {
+    "ok": 71,
+    "invalid": 4
+   },
+   "tokens": {
+    "completion_tokens": 4559,
+    "precached_prompt_tokens": 79950,
+    "prompt_tokens": 6502,
+    "total_tokens": 11061
+   },
+   "seconds": 121.8,
+   "prompts": {
+    "0": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "1": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "2": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "3": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "4": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    }
+   },
+   "representative": {
+    "review/payment_stuck": {
+     "source": "review",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "precision_ci": [
+      0.5655085052479191,
+      1.0
+     ],
+     "recall_ci": [
+      0.5655085052479191,
+      1.0
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/home_navigation": {
+     "source": "review",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 5,
+     "fp": 1,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.8333333333333334,
+     "recall": 1.0,
+     "precision_ci": [
+      0.43649056343635395,
+      0.9699474141282697
+     ],
+     "recall_ci": [
+      0.5655085052479191,
+      1.0
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_missing": {
+     "source": "review",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 5,
+     "fp": 4,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.5555555555555556,
+     "recall": 1.0,
+     "precision_ci": [
+      0.2666473457440297,
+      0.811224570528086
+     ],
+     "recall_ci": [
+      0.5655085052479191,
+      1.0
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_rules": {
+     "source": "review",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "fn_no_answer": 0,
+     "precision": 1.0,
+     "recall": 0.8,
+     "precision_ci": [
+      0.5100999795960008,
+      1.0
+     ],
+     "recall_ci": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/payment_stuck": {
+     "source": "chat",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 4,
+     "fp": 2,
+     "fn": 1,
+     "fn_no_answer": 1,
+     "precision": 0.6666666666666666,
+     "recall": 0.8,
+     "precision_ci": [
+      0.29998832134152864,
+      0.9032306674407831
+     ],
+     "recall_ci": [
+      0.3755282641185388,
+      0.9637768390302125
+     ],
+     "verdict": "fail"
+    },
+    "chat/home_navigation": {
+     "source": "chat",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 3,
+     "fp": 1,
+     "fn": 2,
+     "fn_no_answer": 2,
+     "precision": 0.75,
+     "recall": 0.6,
+     "precision_ci": [
+      0.3006360524426366,
+      0.9544139373553637
+     ],
+     "recall_ci": [
+      0.23071993220883708,
+      0.8823817688407467
+     ],
+     "verdict": "fail"
+    },
+    "chat/cashback_missing": {
+     "source": "chat",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 5,
+     "fp": 2,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.7142857142857143,
+     "recall": 1.0,
+     "precision_ci": [
+      0.35892909014821267,
+      0.9177828342909844
+     ],
+     "recall_ci": [
+      0.5655085052479191,
+      1.0
+     ],
+     "verdict": "fail"
+    },
+    "chat/cashback_rules": {
+     "source": "chat",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 5,
+     "fp": 1,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": 0.8333333333333334,
+     "recall": 1.0,
+     "precision_ci": [
+      0.43649056343635395,
+      0.9699474141282697
+     ],
+     "recall_ci": [
+      0.5655085052479191,
+      1.0
+     ],
+     "verdict": "fail"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "source": "review",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/home_navigation": {
+     "source": "review",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/cashback_missing": {
+     "source": "review",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/cashback_rules": {
+     "source": "review",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/payment_stuck": {
+     "source": "chat",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/home_navigation": {
+     "source": "chat",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "source": "chat",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_rules": {
+     "source": "chat",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    }
+   },
+   "models_reported": [
+    "GigaChat-2-Max:2.0.30.01"
+   ]
+  },
+  {
+   "variant": "minimal",
+   "model": "GigaChat-3-Lightning",
+   "params": {
+    "max_tokens": 512,
+    "temperature": 0.1
+   },
+   "answered": 75,
+   "representative_answered": 75,
+   "representative_total": 1927,
+   "status": {
+    "invalid": 12,
+    "ok": 63
+   },
+   "tokens": {
+    "completion_tokens": 3834,
+    "precached_prompt_tokens": 93217,
+    "prompt_tokens": 12651,
+    "total_tokens": 16485
+   },
+   "seconds": 67.1,
+   "prompts": {
+    "0": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "1": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "2": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "3": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    },
+    "4": {
+     "sha256": "956d97d8edbce2672c567dd62aa1c9416152f465ab6df4bdc2f81fd5f0606625",
+     "examples": []
+    }
+   },
+   "representative": {
+    "review/payment_stuck": {
+     "source": "review",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 3,
+     "fp": 0,
+     "fn": 2,
+     "fn_no_answer": 1,
+     "precision": 1.0,
+     "recall": 0.6,
+     "precision_ci": [
+      0.43849391955098227,
+      1.0
+     ],
+     "recall_ci": [
+      0.23071993220883708,
+      0.8823817688407467
+     ],
+     "verdict": "fail"
+    },
+    "review/home_navigation": {
+     "source": "review",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 1,
+     "fp": 1,
+     "fn": 4,
+     "fn_no_answer": 1,
+     "precision": 0.5,
+     "recall": 0.2,
+     "precision_ci": [
+      0.09452865480086614,
+      0.9054713451991339
+     ],
+     "recall_ci": [
+      0.03622316096978745,
+      0.6244717358814613
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_missing": {
+     "source": "review",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 2,
+     "fp": 3,
+     "fn": 3,
+     "fn_no_answer": 3,
+     "precision": 0.4,
+     "recall": 0.4,
+     "precision_ci": [
+      0.1176182311592533,
+      0.769280067791163
+     ],
+     "recall_ci": [
+      0.1176182311592533,
+      0.769280067791163
+     ],
+     "verdict": "fail"
+    },
+    "review/cashback_rules": {
+     "source": "review",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "fn_no_answer": 2,
+     "precision": 1.0,
+     "recall": 0.2,
+     "precision_ci": [
+      0.20654329147389294,
+      1.0
+     ],
+     "recall_ci": [
+      0.03622316096978745,
+      0.6244717358814613
+     ],
+     "verdict": "fail"
+    },
+    "chat/payment_stuck": {
+     "source": "chat",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 1,
+     "fp": 0,
+     "fn": 4,
+     "fn_no_answer": 1,
+     "precision": 1.0,
+     "recall": 0.2,
+     "precision_ci": [
+      0.20654329147389294,
+      1.0
+     ],
+     "recall_ci": [
+      0.03622316096978745,
+      0.6244717358814613
+     ],
+     "verdict": "fail"
+    },
+    "chat/home_navigation": {
+     "source": "chat",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 0,
+     "fp": 0,
+     "fn": 5,
+     "fn_no_answer": 2,
+     "precision": null,
+     "recall": 0.0,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      0.0,
+      0.43449149475208104
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "source": "chat",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 2,
+     "fp": 1,
+     "fn": 3,
+     "fn_no_answer": 1,
+     "precision": 0.6666666666666666,
+     "recall": 0.4,
+     "precision_ci": [
+      0.2076549551264879,
+      0.9385096847238394
+     ],
+     "recall_ci": [
+      0.1176182311592533,
+      0.769280067791163
+     ],
+     "verdict": "fail"
+    },
+    "chat/cashback_rules": {
+     "source": "chat",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 5,
+     "tp": 2,
+     "fp": 0,
+     "fn": 3,
+     "fn_no_answer": 1,
+     "precision": 1.0,
+     "recall": 0.4,
+     "precision_ci": [
+      0.34237195288961925,
+      1.0
+     ],
+     "recall_ci": [
+      0.1176182311592533,
+      0.769280067791163
+     ],
+     "verdict": "fail"
+    }
+   },
+   "enriched": {
+    "review/payment_stuck": {
+     "source": "review",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/home_navigation": {
+     "source": "review",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/cashback_missing": {
+     "source": "review",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "review/cashback_rules": {
+     "source": "review",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/payment_stuck": {
+     "source": "chat",
+     "topic": "payment_stuck",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/home_navigation": {
+     "source": "chat",
+     "topic": "home_navigation",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_missing": {
+     "source": "chat",
+     "topic": "cashback_missing",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    },
+    "chat/cashback_rules": {
+     "source": "chat",
+     "topic": "cashback_rules",
+     "scope": "topic",
+     "positives": 0,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "fn_no_answer": 0,
+     "precision": null,
+     "recall": null,
+     "precision_ci": [
+      null,
+      null
+     ],
+     "recall_ci": [
+      null,
+      null
+     ],
+     "verdict": "insufficient evidence"
+    }
+   },
+   "models_reported": [
+    "GigaChat-3-Lightning:32.4.16.3"
+   ]
+  }
+ ]
 }

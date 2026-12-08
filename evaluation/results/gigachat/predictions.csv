@@ -1,1 +1,226 @@
 record_id,source,part,outer_fold,variant,model,status,gold,topics,residual,quotes,errors
+ch12e463f,chat,history,3,minimal,GigaChat-2,ok,cashback_missing,cashback_missing,,cashback_missing: My cashback from winter campaign is missing,
+ch1c57210,chat,history,3,minimal,GigaChat-2,invalid,cashback_missing,,,,unknown topic id 'Мы забыли пароль' (finish_reason stop); unknown topic id 'Мы забыли пароль' (finish_reason stop); unknown topic id 'Мы забыли пароль' (finish_reason stop)
+ch2056ec2,chat,history,0,minimal,GigaChat-2,invalid,home_navigation,,,,duplicate topic home_navigation (finish_reason stop); duplicate topic home_navigation (finish_reason stop); unknown topic id 'Мы не нашли парковку' (finish_reason stop)
+ch23ab4af,chat,history,1,minimal,GigaChat-2,ok,cashback_missing,cashback_missing;cashback_rules,,cashback_missing: I did not get cashback for a purchase of $31.37 in groceries | cashback_rules: the help article about limits is outdated,
+ch2df78a7,chat,history,4,minimal,GigaChat-2,ok,cashback_rules,cashback_missing;cashback_rules,,"cashback_missing: my cashback for July is $6, it is usually around $20 | cashback_rules: I want old cashback conditions back",
+ch342439f,chat,history,0,minimal,GigaChat-2,ok,payment_stuck,payment_stuck,,payment_stuck: a payment was returned after a week,unknown topic id 'Мы' (finish_reason stop)
+ch49a534b,chat,history,1,minimal,GigaChat-2,ok,payment_stuck,payment_stuck,,payment_stuck: A payment was returned after a week,
+ch51736e6,chat,history,4,minimal,GigaChat-2,ok,,cashback_missing,,cashback_missing: the referral bonus of $11 did not come,
+ch59ad57b,chat,history,1,minimal,GigaChat-2,invalid,cashback_rules,,,,not JSON (finish_reason stop); not JSON (finish_reason stop); not JSON (finish_reason stop)
+ch5b8f6e8,chat,history,1,minimal,GigaChat-2,ok,,,no_issue,,
+ch5cd780b,chat,history,0,minimal,GigaChat-2,ok,home_navigation,home_navigation,,home_navigation: Where is the list of all services?,
+ch75a00e8,chat,history,4,minimal,GigaChat-2,ok,,payment_stuck,,payment_stuck: online payment with the virtual card fails,
+ch8d4f73a,chat,history,1,minimal,GigaChat-2,ok,,,no_issue,,
+ch9fea874,chat,history,0,minimal,GigaChat-2,invalid,payment_stuck,,,,duplicate topic payment_stuck (finish_reason stop); unknown topic id 'Мысли_о_платежах' (finish_reason stop); duplicate topic payment_stuck (finish_reason stop)
+cha1f5ac7,chat,history,0,minimal,GigaChat-2,ok,home_navigation,home_navigation,,home_navigation: My father cannot find how to pay the water bill in the new design,
+chabdab06,chat,history,4,minimal,GigaChat-2,invalid,,,,,unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop); payment_stuck: empty quote (finish_reason stop)
+chacc6ebd,chat,history,3,minimal,GigaChat-2,ok,home_navigation,home_navigation,,home_navigation: I can't find my saved billers on the new home screen,unknown topic id 'Мы' (finish_reason stop); unknown topic id 'Мы' (finish_reason stop)
+chb06eb2f,chat,history,1,minimal,GigaChat-2,ok,,,no_issue,,
+chb0a0a8f,chat,history,4,minimal,GigaChat-2,ok,,,no_issue,,
+chcd74648,chat,history,4,minimal,GigaChat-2,invalid,,,,,unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop)
+chce95047,chat,history,3,minimal,GigaChat-2,ok,cashback_rules,cashback_rules,,cashback_rules: is it true that groceries is no longer in the programme?,
+chceafc54,chat,history,2,minimal,GigaChat-2,ok,payment_stuck,payment_stuck,,payment_stuck: metroline transit says they did not receive my payment of $76 made on 23 July,
+che04eacd,chat,history,2,minimal,GigaChat-2,ok,,,other_issue,,
+che08bb89,chat,history,3,minimal,GigaChat-2,invalid,cashback_rules,,,,not JSON (finish_reason stop); not JSON (finish_reason stop); not JSON (finish_reason stop)
+che199b23,chat,history,0,minimal,GigaChat-2,invalid,cashback_missing,,,,unknown topic id 'Мы ожидаем возврат кэшбэка' (finish_reason stop); unknown topic id 'Мысли о cashback_missing' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop)
+ched6561e,chat,history,4,minimal,GigaChat-2,invalid,home_navigation,,,,unknown topic id 'Мы не нашли эту тему' (finish_reason stop); unknown topic id 'Мы не нашли эту тему' (finish_reason stop); unknown topic id 'Мы не нашли эту тему' (finish_reason stop)
+chf256024,chat,history,4,minimal,GigaChat-2,ok,,home_navigation,,home_navigation: PIN sends me in a circle,
+chf46f400,chat,history,2,minimal,GigaChat-2,invalid,,,,,unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'Мысли о платежах застряли' (finish_reason stop)
+chf5aea00,chat,history,2,minimal,GigaChat-2,invalid,cashback_rules,,,,unknown topic id 'Мы' (finish_reason stop); unknown topic id 'Мы' (finish_reason stop); unknown topic id 'Мы' (finish_reason stop)
+chf7e3ead,chat,history,0,minimal,GigaChat-2,ok,payment_stuck,payment_stuck,,"payment_stuck: It went through in the end, after 17 nervous minutes.",
+chfe6a17c,chat,history,2,minimal,GigaChat-2,invalid,cashback_missing,,,,"unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'Мы ожидаем, что кэшбэк будет зачислен' (finish_reason stop)"
+rv0329d9f,review,history,4,minimal,GigaChat-2,ok,cashback_rules,cashback_missing;cashback_rules,,cashback_missing: Got $4.60 cashback instead of the usual $25! | cashback_rules: That is $4.60 less than I was promised!,
+rv075fe69,review,history,2,minimal,GigaChat-2,ok,payment_stuck,payment_stuck,,"payment_stuck: It went through in the end, after 14 nervous minutes",
+rv1005b3e,review,history,0,minimal,GigaChat-2,ok,,,no_issue,,
+rv10dd21a,review,history,4,minimal,GigaChat-2,ok,cashback_missing,cashback_missing,,cashback_missing: Cashback pending forever.,
+rv113a4a7,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv118c242,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv1994ef0,review,history,0,minimal,GigaChat-2,ok,,,no_issue,,
+rv2144b09,review,history,1,minimal,GigaChat-2,ok,payment_stuck,payment_stuck,,payment_stuck: payment is lost $97.75 taken,
+rv28cd7b7,review,history,4,minimal,GigaChat-2,invalid,,,,,unknown topic id 'verification_delay' (finish_reason stop); unknown topic id 'verification' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop)
+rv2d4c325,review,history,1,minimal,GigaChat-2,ok,cashback_missing,cashback_missing,,"cashback_missing: feel cheated, the partner offer cashback of $122 never came",unknown topic id 'Мы' (finish_reason stop)
+rv30fc374,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv3145ccb,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv35595c7,review,history,4,minimal,GigaChat-2,ok,cashback_rules,cashback_missing,,cashback_missing: got $3.12 cashback instead of the usual $26.19,
+rv39c1b46,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv3c00e12,review,history,0,minimal,GigaChat-2,ok,,,no_issue,,
+rv45a91a9,review,history,1,minimal,GigaChat-2,ok,home_navigation,home_navigation,,"home_navigation: QuickPay moved again, now it is behind the plus button.",unknown topic id 'vague' (finish_reason stop)
+rv47a4cee,review,history,1,minimal,GigaChat-2,invalid,home_navigation,,,,unknown topic id 'Мы нашли кнопку оплаты только на третий день' (finish_reason stop); unknown topic id 'Мы нашли кнопку оплаты на третий день.' (finish_reason stop); unknown topic id 'Мы нашли кнопку оплаты только на третий день.' (finish_reason stop)
+rv5066ef7,review,history,4,minimal,GigaChat-2,ok,,,no_issue,,
+rv5b8a926,review,history,0,minimal,GigaChat-2,ok,cashback_missing,cashback_missing,,"cashback_missing: OFFER SAID 10% BACK, GOT NOTHING",
+rv5f715f5,review,history,4,minimal,GigaChat-2,ok,cashback_missing,cashback_missing,,cashback_missing: cashback for pharmacies never arrived,
+rv6153682,review,history,0,minimal,GigaChat-2,ok,,,no_issue,,
+rv6307f06,review,history,2,minimal,GigaChat-2,ok,payment_stuck,payment_stuck,,payment_stuck: Payments take forever since the latest update,
+rv6645451,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv6cda742,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv6de42ac,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv804ce29,review,history,0,minimal,GigaChat-2,ok,,,no_issue,,
+rv80f9f75,review,history,3,minimal,GigaChat-2,ok,,,vague,,
+rv814cf7a,review,history,3,minimal,GigaChat-2,invalid,payment_stuck,,,,unknown topic id 'Мы' (finish_reason stop); unknown topic id 'Мы' (finish_reason stop); payment_stuck: quote not found in the text (finish_reason stop)
+rv832265c,review,history,0,minimal,GigaChat-2,invalid,home_navigation,,,,not JSON (finish_reason stop); not JSON (finish_reason stop); not JSON (finish_reason stop)
+rv8ae30b1,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rv92c9b64,review,history,0,minimal,GigaChat-2,ok,,,no_issue,,
+rv9565172,review,history,1,minimal,GigaChat-2,invalid,cashback_rules,,,,not JSON (finish_reason stop); not JSON (finish_reason stop); not JSON (finish_reason stop)
+rva1d3e34,review,history,4,minimal,GigaChat-2,ok,cashback_missing,cashback_missing,,"cashback_missing: Feel cheated, partner offer cashback of $12.06 never came",
+rvae7376b,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rvba565a4,review,history,4,minimal,GigaChat-2,ok,cashback_rules,cashback_rules;cashback_missing,,"cashback_rules: What a great upgrade: less cashback, more categories I never use. | cashback_missing: Spent the same as always, cashback came to $5 this month. Cheated.",
+rvbb598f8,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rvde628a6,review,history,4,minimal,GigaChat-2,ok,payment_stuck,payment_stuck,,payment_stuck: Payment to the school lunch account took 5 days to arrive,
+rve1667d3,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rve1f28d8,review,history,1,minimal,GigaChat-2,ok,home_navigation,home_navigation,,home_navigation: the hub is still confusing,
+rvf005250,review,history,2,minimal,GigaChat-2,ok,home_navigation,home_navigation,,"home_navigation: First Scan & Pay vanished from the home screen, now it is called QuickPay and lives in the Hub.",
+rvf12b096,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rvfb3af1d,review,history,0,minimal,GigaChat-2,ok,,,no_issue,,
+rvfd1982a,review,history,3,minimal,GigaChat-2,ok,,,no_issue,,
+rvfee140d,review,history,4,minimal,GigaChat-2,ok,cashback_rules,cashback_rules;cashback_missing,,"cashback_rules: What a great upgrade: less cashback, more categories I never use | cashback_missing: Spent the same as always, cashback came to $5 this month. Cheated.",unknown topic id 'Мы' (finish_reason stop); unknown topic id 'vague' (finish_reason stop)
+ch12e463f,chat,history,3,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,cashback_missing: My cashback from winter campaign is missing,
+ch1c57210,chat,history,3,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,cashback_missing: I did not get cashback for a purchase of $62 in pharmacies,
+ch2056ec2,chat,history,0,minimal,GigaChat-2-Max,invalid,home_navigation,,,,duplicate topic home_navigation (finish_reason stop); duplicate topic home_navigation (finish_reason stop); duplicate topic home_navigation (finish_reason stop)
+ch23ab4af,chat,history,1,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,cashback_missing: I did not get cashback for a purchase of $31.37 in groceries,
+ch2df78a7,chat,history,4,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_missing;cashback_rules,,"cashback_missing: my cashback for July is $6, it is usually around $20 | cashback_rules: I want old cashback conditions back or I close my account",
+ch342439f,chat,history,0,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck,,payment_stuck: a payment was returned after a week,
+ch49a534b,chat,history,1,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck,,payment_stuck: A payment was returned after a week,
+ch51736e6,chat,history,4,minimal,GigaChat-2-Max,ok,,,other_issue,,
+ch59ad57b,chat,history,1,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_rules,,cashback_rules: NOBODY TOLD ME ABOUT THE $10 CAP,
+ch5b8f6e8,chat,history,1,minimal,GigaChat-2-Max,ok,,,no_issue,,
+ch5cd780b,chat,history,0,minimal,GigaChat-2-Max,ok,home_navigation,home_navigation,,home_navigation: Where is the list of all services?,
+ch75a00e8,chat,history,4,minimal,GigaChat-2-Max,ok,,payment_stuck,,payment_stuck: online payment with the virtual card fails,
+ch8d4f73a,chat,history,1,minimal,GigaChat-2-Max,ok,,,no_issue,,
+ch9fea874,chat,history,0,minimal,GigaChat-2-Max,invalid,payment_stuck,,,,unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop)
+cha1f5ac7,chat,history,0,minimal,GigaChat-2-Max,ok,home_navigation,home_navigation,,home_navigation: cannot find how to pay the water bill in the new design,
+chabdab06,chat,history,4,minimal,GigaChat-2-Max,invalid,,,,,unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop)
+chacc6ebd,chat,history,3,minimal,GigaChat-2-Max,ok,home_navigation,home_navigation,,home_navigation: I can't find my saved billers on the new home screen,
+chb06eb2f,chat,history,1,minimal,GigaChat-2-Max,ok,,,no_issue,,
+chb0a0a8f,chat,history,4,minimal,GigaChat-2-Max,ok,,,other_issue,,
+chcd74648,chat,history,4,minimal,GigaChat-2-Max,ok,,,other_issue,,
+chce95047,chat,history,3,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_rules;home_navigation,,cashback_rules: groceries is no longer in the programme | home_navigation: all i need is to make one payment,
+chceafc54,chat,history,2,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck,,payment_stuck: metroline transit says they did not receive my payment of $76 made on 23 July,
+che04eacd,chat,history,2,minimal,GigaChat-2-Max,ok,,,other_issue,,
+che08bb89,chat,history,3,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_rules;cashback_missing,,cashback_rules: IS IT TRUE THAT FUEL IS NO LONGER IN THE PROGRAMME? | cashback_missing: I AM TIRED OF WRITING TO YOU,
+che199b23,chat,history,0,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing;cashback_rules,,cashback_missing: I did not get cashback for a purchase of $14.79 in fuel | cashback_rules: That is $216 less than I was promised.,
+ched6561e,chat,history,4,minimal,GigaChat-2-Max,invalid,home_navigation,,,,duplicate topic home_navigation (finish_reason stop); duplicate topic home_navigation (finish_reason stop); duplicate topic home_navigation (finish_reason stop)
+chf256024,chat,history,4,minimal,GigaChat-2-Max,ok,,,other_issue,,
+chf46f400,chat,history,2,minimal,GigaChat-2-Max,ok,,payment_stuck,,payment_stuck: $15 was taken two times,
+chf5aea00,chat,history,2,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_rules,,cashback_rules: I want the old cashback conditions back,
+chf7e3ead,chat,history,0,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck,,payment_stuck: QuickPay scanner shows a black screen with error QR-7,
+chfe6a17c,chat,history,2,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,cashback_missing: I DID NOT GET CASHBACK FOR A PURCHASE OF $44 IN PUBLIC TRANSPORT,unknown topic id 'other_issue' (finish_reason stop)
+rv0329d9f,review,history,4,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_missing;cashback_rules,,cashback_missing: Got $4.60 cashback instead of the usual $25! | cashback_rules: $4.60 less than I was promised,
+rv075fe69,review,history,2,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck,,"payment_stuck: Paid AquaNet Water, they say they got nothing. It went through in the end, after 14 nervous minutes.",
+rv1005b3e,review,history,0,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv10dd21a,review,history,4,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,cashback_missing: Cashback pending forever,
+rv113a4a7,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv118c242,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv1994ef0,review,history,0,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv2144b09,review,history,1,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck,,payment_stuck: $97.75 taken,
+rv28cd7b7,review,history,4,minimal,GigaChat-2-Max,ok,,,other_issue,,
+rv2d4c325,review,history,1,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,cashback_missing: the partner offer cashback of $122 never came,
+rv30fc374,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv3145ccb,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv35595c7,review,history,4,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_missing,,cashback_missing: got $3.12 cashback instead of the usual $26.19,
+rv39c1b46,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv3c00e12,review,history,0,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv45a91a9,review,history,1,minimal,GigaChat-2-Max,ok,home_navigation,home_navigation,,"home_navigation: QuickPay moved again, now it is behind the plus button",
+rv47a4cee,review,history,1,minimal,GigaChat-2-Max,ok,home_navigation,home_navigation,,home_navigation: Found the pay button on day three,
+rv5066ef7,review,history,4,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv5b8a926,review,history,0,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,"cashback_missing: OFFER SAID 10% BACK, GOT NOTHING",
+rv5f715f5,review,history,4,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,cashback_missing: cashback for pharmacies never arrived,
+rv6153682,review,history,0,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv6307f06,review,history,2,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck;home_navigation,,payment_stuck: Payments take forever | home_navigation: Had to kill the app three times to see if my payment went through,duplicate topic payment_stuck (finish_reason stop)
+rv6645451,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv6cda742,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv6de42ac,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv804ce29,review,history,0,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv80f9f75,review,history,3,minimal,GigaChat-2-Max,ok,,,other_issue,,
+rv814cf7a,review,history,3,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck,,payment_stuck: payment to CityPark parking stuck for 3 days,
+rv832265c,review,history,0,minimal,GigaChat-2-Max,ok,home_navigation,home_navigation,,home_navigation: Can't find my cards anymore,duplicate topic home_navigation (finish_reason stop)
+rv8ae30b1,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv92c9b64,review,history,0,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rv9565172,review,history,1,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_rules,,cashback_rules: fuel no longer counts for cashback,
+rva1d3e34,review,history,4,minimal,GigaChat-2-Max,ok,cashback_missing,cashback_missing,,cashback_missing: partner offer cashback of $12.06 never came,
+rvae7376b,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rvba565a4,review,history,4,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_missing;cashback_rules,,"cashback_missing: Spent the same as always, cashback came to $5 this month | cashback_rules: less cashback, more categories I never use",
+rvbb598f8,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rvde628a6,review,history,4,minimal,GigaChat-2-Max,ok,payment_stuck,payment_stuck,,payment_stuck: Payment to the school lunch account took 5 days to arrive,
+rve1667d3,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rve1f28d8,review,history,1,minimal,GigaChat-2-Max,ok,home_navigation,home_navigation,,home_navigation: the hub is still confusing,
+rvf005250,review,history,2,minimal,GigaChat-2-Max,ok,home_navigation,home_navigation,,"home_navigation: First Scan & Pay vanished from the home screen, now it is called QuickPay and lives in the Hub.",
+rvf12b096,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rvfb3af1d,review,history,0,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rvfd1982a,review,history,3,minimal,GigaChat-2-Max,ok,,,no_issue,,
+rvfee140d,review,history,4,minimal,GigaChat-2-Max,ok,cashback_rules,cashback_rules;cashback_missing,,"cashback_rules: less cashback, more categories I never use | cashback_missing: Spent the same as always, cashback came to $5 this month",
+ch12e463f,chat,history,3,minimal,GigaChat-3-Lightning,invalid,cashback_missing,,,,no topic and no valid residual status ('cashback_missing') (finish_reason stop); no topic and no valid residual status ('cashback_missing') (finish_reason stop); no topic and no valid residual status ('cashback_missing') (finish_reason stop)
+ch1c57210,chat,history,3,minimal,GigaChat-3-Lightning,ok,cashback_missing,,other_issue,,
+ch2056ec2,chat,history,0,minimal,GigaChat-3-Lightning,invalid,home_navigation,,,,no topic and no valid residual status ('home_navigation') (finish_reason stop); no topic and no valid residual status ('home_navigation') (finish_reason stop); no topic and no valid residual status ('home_navigation') (finish_reason stop)
+ch23ab4af,chat,history,1,minimal,GigaChat-3-Lightning,ok,cashback_missing,cashback_missing,,cashback_missing: I did not get cashback for a purchase of $31.37 in groceries.,
+ch2df78a7,chat,history,4,minimal,GigaChat-3-Lightning,ok,cashback_rules,cashback_rules;cashback_missing,,"cashback_rules: my cashback for July is $6, it is usually around $20 | cashback_missing: roaming pack I bought for $8 was not activated",cashback_rules: quote not found in the text (finish_reason stop)
+ch342439f,chat,history,0,minimal,GigaChat-3-Lightning,ok,payment_stuck,payment_stuck,,payment_stuck: a payment was returned after a week,
+ch49a534b,chat,history,1,minimal,GigaChat-3-Lightning,ok,payment_stuck,,no_issue,,
+ch51736e6,chat,history,4,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+ch59ad57b,chat,history,1,minimal,GigaChat-3-Lightning,ok,cashback_rules,cashback_rules,,cashback_rules: WHERE CAN I SEE THE NEW CASHBACK RULES? NOBODY TOLD ME ABOUT THE $10 CAP. NOBODY WARNED US.,no topic and no valid residual status ('cashback_rules') (finish_reason stop); no topic and no valid residual status ('cashback_rules') (finish_reason stop)
+ch5b8f6e8,chat,history,1,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+ch5cd780b,chat,history,0,minimal,GigaChat-3-Lightning,ok,home_navigation,,no_issue,,
+ch75a00e8,chat,history,4,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+ch8d4f73a,chat,history,1,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+ch9fea874,chat,history,0,minimal,GigaChat-3-Lightning,invalid,payment_stuck,,,,payment_stuck: quote not found in the text (finish_reason stop); payment_stuck: quote not found in the text (finish_reason stop); payment_stuck: quote not found in the text (finish_reason stop)
+cha1f5ac7,chat,history,0,minimal,GigaChat-3-Lightning,ok,home_navigation,,no_issue,,
+chabdab06,chat,history,4,minimal,GigaChat-3-Lightning,ok,,,other_issue,,
+chacc6ebd,chat,history,3,minimal,GigaChat-3-Lightning,invalid,home_navigation,,,,no topic and no valid residual status ('home_navigation') (finish_reason stop); no topic and no valid residual status ('home_navigation') (finish_reason stop); no topic and no valid residual status ('home_navigation') (finish_reason stop)
+chb06eb2f,chat,history,1,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+chb0a0a8f,chat,history,4,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+chcd74648,chat,history,4,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+chce95047,chat,history,3,minimal,GigaChat-3-Lightning,ok,cashback_rules,,no_issue,,
+chceafc54,chat,history,2,minimal,GigaChat-3-Lightning,ok,payment_stuck,,no_issue,,payment_stuck: quote not found in the text (finish_reason stop)
+che04eacd,chat,history,2,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+che08bb89,chat,history,3,minimal,GigaChat-3-Lightning,ok,cashback_rules,,no_issue,,
+che199b23,chat,history,0,minimal,GigaChat-3-Lightning,ok,cashback_missing,cashback_missing,,cashback_missing: I did not get cashback for a purchase of $14.79 in fuel.,payment_stuck: quote not found in the text (finish_reason stop)
+ched6561e,chat,history,4,minimal,GigaChat-3-Lightning,ok,home_navigation,,other_issue,,unknown topic id 'other_issue' (finish_reason stop)
+chf256024,chat,history,4,minimal,GigaChat-3-Lightning,ok,,,other_issue,,
+chf46f400,chat,history,2,minimal,GigaChat-3-Lightning,ok,,,other_issue,,
+chf5aea00,chat,history,2,minimal,GigaChat-3-Lightning,invalid,cashback_rules,,,,no topic and no valid residual status ('cashback_rules') (finish_reason stop); no topic and no valid residual status ('cashback_rules') (finish_reason stop); no topic and no valid residual status ('cashback_rules') (finish_reason stop)
+chf7e3ead,chat,history,0,minimal,GigaChat-3-Lightning,ok,payment_stuck,,no_issue,,
+chfe6a17c,chat,history,2,minimal,GigaChat-3-Lightning,ok,cashback_missing,,other_issue,,
+rv0329d9f,review,history,4,minimal,GigaChat-3-Lightning,ok,cashback_rules,cashback_missing,,cashback_missing: Got $4.60 cashback instead of the usual $25! That is $4.60 less than I was promised!,
+rv075fe69,review,history,2,minimal,GigaChat-3-Lightning,ok,payment_stuck,,no_issue,,
+rv1005b3e,review,history,0,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv10dd21a,review,history,4,minimal,GigaChat-3-Lightning,invalid,cashback_missing,,,,cashback_rules: quote not found in the text (finish_reason stop); cashback_rules: quote not found in the text (finish_reason stop); cashback_rules: quote not found in the text (finish_reason stop)
+rv113a4a7,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv118c242,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv1994ef0,review,history,0,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv2144b09,review,history,1,minimal,GigaChat-3-Lightning,invalid,payment_stuck,,,,payment_stuck: quote not found in the text (finish_reason stop); payment_stuck: quote not found in the text (finish_reason stop); payment_stuck: quote not found in the text (finish_reason stop)
+rv28cd7b7,review,history,4,minimal,GigaChat-3-Lightning,ok,,,other_issue,,
+rv2d4c325,review,history,1,minimal,GigaChat-3-Lightning,ok,cashback_missing,cashback_missing,,"cashback_missing: feel cheated, the partner offer cashback of $122 never came",
+rv30fc374,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv3145ccb,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv35595c7,review,history,4,minimal,GigaChat-3-Lightning,ok,cashback_rules,cashback_missing,,cashback_missing: got $3.12 cashback instead of the usual $26.19,no topic and no valid residual status ('cashback_missing') (finish_reason stop)
+rv39c1b46,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv3c00e12,review,history,0,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv45a91a9,review,history,1,minimal,GigaChat-3-Lightning,ok,home_navigation,,no_issue,,
+rv47a4cee,review,history,1,minimal,GigaChat-3-Lightning,ok,home_navigation,,no_issue,,
+rv5066ef7,review,history,4,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv5b8a926,review,history,0,minimal,GigaChat-3-Lightning,invalid,cashback_missing,,,,no topic and no valid residual status ('cashback_missing') (finish_reason stop); no topic and no valid residual status ('cashback_missing') (finish_reason stop); no topic and no valid residual status ('cashback_missing') (finish_reason stop)
+rv5f715f5,review,history,4,minimal,GigaChat-3-Lightning,invalid,cashback_missing,,,,unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop); unknown topic id 'other_issue' (finish_reason stop)
+rv6153682,review,history,0,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv6307f06,review,history,2,minimal,GigaChat-3-Lightning,ok,payment_stuck,payment_stuck,,payment_stuck: Payments take forever since the latest update. Had to kill the app three times to see if my payment went through.,
+rv6645451,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv6cda742,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv6de42ac,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv804ce29,review,history,0,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv80f9f75,review,history,3,minimal,GigaChat-3-Lightning,ok,,,other_issue,,
+rv814cf7a,review,history,3,minimal,GigaChat-3-Lightning,ok,payment_stuck,payment_stuck;home_navigation,,payment_stuck: payment to CityPark parking stuck for 3 days | home_navigation: Logged out at random.,
+rv832265c,review,history,0,minimal,GigaChat-3-Lightning,invalid,home_navigation,,,,no topic and no valid residual status ('home_navigation') (finish_reason stop); no topic and no valid residual status ('home_navigation') (finish_reason stop); no topic and no valid residual status ('home_navigation') (finish_reason stop)
+rv8ae30b1,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv92c9b64,review,history,0,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rv9565172,review,history,1,minimal,GigaChat-3-Lightning,invalid,cashback_rules,,,,no topic and no valid residual status ('cashback_rules') (finish_reason stop); no topic and no valid residual status ('cashback_rules') (finish_reason stop); no topic and no valid residual status ('cashback_rules') (finish_reason stop)
+rva1d3e34,review,history,4,minimal,GigaChat-3-Lightning,ok,cashback_missing,cashback_missing,,"cashback_missing: Update: Feel cheated, partner offer cashback of $12.06 never came.",
+rvae7376b,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rvba565a4,review,history,4,minimal,GigaChat-3-Lightning,ok,cashback_rules,cashback_rules;cashback_missing,,"cashback_rules: less cashback, more categories I never use | cashback_missing: Spent the same as always, cashback came to $5 this month.",
+rvbb598f8,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rvde628a6,review,history,4,minimal,GigaChat-3-Lightning,ok,payment_stuck,payment_stuck,,payment_stuck: Payment to the school lunch account took 5 days to arrive,
+rve1667d3,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rve1f28d8,review,history,1,minimal,GigaChat-3-Lightning,ok,home_navigation,,no_issue,,
+rvf005250,review,history,2,minimal,GigaChat-3-Lightning,ok,home_navigation,home_navigation,,"home_navigation: First Scan & Pay vanished from the home screen, now it is called QuickPay and lives in the Hub.",
+rvf12b096,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rvfb3af1d,review,history,0,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rvfd1982a,review,history,3,minimal,GigaChat-3-Lightning,ok,,,no_issue,,
+rvfee140d,review,history,4,minimal,GigaChat-3-Lightning,invalid,cashback_rules,,,,no topic and no valid residual status ('cashback_rules') (finish_reason stop); no topic and no valid residual status ('cashback_rules') (finish_reason stop); no topic and no valid residual status ('cashback_rules') (finish_reason stop)
