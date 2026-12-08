@@ -88,40 +88,55 @@ ASSIGN = {
 }
 
 
-# Fresh test v2: causes are filled in after the single scoring (see the module docstring).
+# Fresh test v2: causes are filled in after the single scoring (see the module docstring). The actions were brought
+# up to date after codebook v1.2 was ratified and the second-reader spot-check (results/spotcheck_v2_codex.md).
+FROZEN = 'Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample.'
 CAUSES_V2 = {
     "V1": ("Rules-change wording not in the phrase list",
            "Chats that compare this month's cashback with the usual amount ('it is usually around $25'), say "
            "'nobody warned us', or drop the article the rules expect ('nobody told me about $10 cap'); reviews that "
            "say 'the cashback is a joke now' or 'changed the categories in the small print'. In most of these chats "
            "the missing-cashback complaint was found and only the rules complaint was missed.",
-           "v1.2 candidates: 'usually around $X' comparison, 'nobody warned us', article-optional patterns (the "
-           "pack drops articles systematically), 'cashback is a joke now', 'in the small print'. Not applied: the v2 "
-           "test is consumed for v1.1, so v1.2 needs another untouched sample."),
+           "Rules candidates: 'usually around $X' comparison, 'nobody warned us', article-optional patterns (the "
+           "pack drops articles systematically), 'cashback is a joke now', 'in the small print'. " + FROZEN + " "
+           "Spot-check: the second model reader read ch3f08a95 and chf1cdfdb as cashback_missing only, as the app "
+           "did; their v1.2 development labels keep both cashback topics, so the two stay open for a human "
+           "reading. It agreed with the reference on the other seven."),
     "V2": ("Pending-cashback question with general frustration",
            "'When is pending cashback paid out? I am seriously thinking of closing the account.' Both readers "
            "counted these as complaints under codebook v1.1; the rule (CM6) only knew 'less than promised'.",
-           "Codebook v1.2 decision for the team: does generic frustration make the question a complaint? If yes, a "
-           "rule for pending-cashback questions with frustration markers."),
+           "Settled by codebook v1.2 (ratified in CODEBOOK_V1_2_DECISION_RU.md): a pending-cashback question needs "
+           "explicit evidence of a shortfall or delay, and frustration alone is not that. Under v1.2 none of the "
+           "four is cashback_missing (development labels: three no_issue, one other_issue), as the app said; the "
+           "second model reader agreed. The test stays scored under v1.1, the codebook its labels were made with. "
+           "No rule is needed."),
     "V3": ("A payment returned after a week",
            "'A payment was returned after a week, why?' and 'biller not found, payment returned after a week'. "
            "The readers counted them (money stuck for days); the developer had read the codebook's 'wrong biller' "
            "exclusion as covering them and wrote no rule.",
-           "Codebook v1.2 must say which reading holds; then a rule or an explicit exclusion."),
+           "Settled by codebook v1.2: a payment that came back only after days or weeks counts as payment_stuck, so "
+           "the labels hold and these are misses of the rules; the second model reader agreed. " + FROZEN),
     "V4": ("'Went through in the end' after a named payment or purchase",
            "Codebook v1.1 counts a named payment that hung and went through in the end. No rule was written: in "
            "development data the same tail follows many unrelated complaints (transfers, maps, fees). One of these "
            "had partial evidence and went to the audit queue.",
-           "v1.2 candidate: count the tail only when a payment, purchase, fuel, ticket or QuickPay word is in the "
-           "same or the previous sentence; check precision on development data first."),
+           "Rules candidate: count the tail only when a payment, purchase, fuel, ticket or QuickPay word is in the "
+           "same or the previous sentence; check precision on development data first. " + FROZEN + " Spot-check: "
+           "the second model reader read ch89a5425, chf7e3ead and rv1890446 as other_issue, as the app did; their "
+           "v1.2 development labels keep payment_stuck, so the three stay open for a human reading. It agreed with "
+           "the reference on rv2a43cef."),
     "V5": ("Money held for a purchase without a 'failed' word",
            "'The transit ticket I bought does not open. $21 of my money is held.' Rule PS11 needs the word "
            "'failed' before 'held'.",
-           "v1.2 candidate: '$X of my money is held' after a purchase."),
+           "Rules candidate: '$X of my money is held' after a purchase. " + FROZEN + " Spot-check: the second "
+           "model reader read ch6c1128d as other_issue, as the app did; its v1.2 development label keeps "
+           "payment_stuck, so it stays open for a human reading."),
     "V6": ("Codebook boundary: 'Where can I download a receipt?'",
            "The two readers split; the adjudicator applied the clause on questions asking where an app feature "
            "lives. The developer had treated it as a how-to question (no_issue).",
-           "Codebook v1.2 decision for the team. Labels are not changed to fit predictions."),
+           "Settled by codebook v1.2: a generic receipt-download question is a how-to request (no_issue), as the "
+           "app said; the second model reader agreed. The test stays scored under v1.1, the codebook its labels "
+           "were made with. Labels are not changed to fit predictions."),
 }
 ASSIGN_V2 = {
     **{(r, "cashback_rules"): "V1" for r in ("ch6b13d12", "chf1cdfdb", "ch3f08a95", "ch84c8312", "ch341379d",
@@ -186,7 +201,10 @@ def v2_part() -> list:
     fn = sum(e["error"] == "FN" for e in errs)
     out = ["## Rules v1.1 on the fresh test v2", "",
            f"{len(errs)} errors ({fn} missed, {len(errs) - fn} wrong) in run `{run['run_id']}`. Causes were assigned "
-           "after that single scoring; no rule was changed afterwards.", "",
+           "after that single scoring; no rule was changed afterwards. The actions take into account codebook v1.2, "
+           "ratified in `CODEBOOK_V1_2_DECISION_RU.md`, and the second-reader spot-check "
+           "(`spotcheck_v2_codex.md`: a model reader, not a human). The locked run and its v1.1 labels are "
+           "unchanged.", "",
            "| Cause | Errors | What happens / what to do |", "|---|---|---|"]
     for k, (title, _why, action) in CAUSES_V2.items():
         out.append(f"| {k} · {title} | {len(by[k])} | {action} |")

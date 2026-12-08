@@ -4,22 +4,22 @@
 
 ## Rules v1.1 on the fresh test v2
 
-24 errors (24 missed, 0 wrong) in run `test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24`. Causes were assigned after that single scoring; no rule was changed afterwards.
+24 errors (24 missed, 0 wrong) in run `test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24`. Causes were assigned after that single scoring; no rule was changed afterwards. The actions take into account codebook v1.2, ratified in `CODEBOOK_V1_2_DECISION_RU.md`, and the second-reader spot-check (`spotcheck_v2_codex.md`: a model reader, not a human). The locked run and its v1.1 labels are unchanged.
 
 | Cause | Errors | What happens / what to do |
 |---|---|---|
-| V1 · Rules-change wording not in the phrase list | 9 | v1.2 candidates: 'usually around $X' comparison, 'nobody warned us', article-optional patterns (the pack drops articles systematically), 'cashback is a joke now', 'in the small print'. Not applied: the v2 test is consumed for v1.1, so v1.2 needs another untouched sample. |
-| V2 · Pending-cashback question with general frustration | 4 | Codebook v1.2 decision for the team: does generic frustration make the question a complaint? If yes, a rule for pending-cashback questions with frustration markers. |
-| V3 · A payment returned after a week | 4 | Codebook v1.2 must say which reading holds; then a rule or an explicit exclusion. |
-| V4 · 'Went through in the end' after a named payment or purchase | 4 | v1.2 candidate: count the tail only when a payment, purchase, fuel, ticket or QuickPay word is in the same or the previous sentence; check precision on development data first. |
-| V5 · Money held for a purchase without a 'failed' word | 1 | v1.2 candidate: '$X of my money is held' after a purchase. |
-| V6 · Codebook boundary: 'Where can I download a receipt?' | 2 | Codebook v1.2 decision for the team. Labels are not changed to fit predictions. |
+| V1 · Rules-change wording not in the phrase list | 9 | Rules candidates: 'usually around $X' comparison, 'nobody warned us', article-optional patterns (the pack drops articles systematically), 'cashback is a joke now', 'in the small print'. Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample. Spot-check: the second model reader read ch3f08a95 and chf1cdfdb as cashback_missing only, as the app did; their v1.2 development labels keep both cashback topics, so the two stay open for a human reading. It agreed with the reference on the other seven. |
+| V2 · Pending-cashback question with general frustration | 4 | Settled by codebook v1.2 (ratified in CODEBOOK_V1_2_DECISION_RU.md): a pending-cashback question needs explicit evidence of a shortfall or delay, and frustration alone is not that. Under v1.2 none of the four is cashback_missing (development labels: three no_issue, one other_issue), as the app said; the second model reader agreed. The test stays scored under v1.1, the codebook its labels were made with. No rule is needed. |
+| V3 · A payment returned after a week | 4 | Settled by codebook v1.2: a payment that came back only after days or weeks counts as payment_stuck, so the labels hold and these are misses of the rules; the second model reader agreed. Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample. |
+| V4 · 'Went through in the end' after a named payment or purchase | 4 | Rules candidate: count the tail only when a payment, purchase, fuel, ticket or QuickPay word is in the same or the previous sentence; check precision on development data first. Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample. Spot-check: the second model reader read ch89a5425, chf7e3ead and rv1890446 as other_issue, as the app did; their v1.2 development labels keep payment_stuck, so the three stay open for a human reading. It agreed with the reference on rv2a43cef. |
+| V5 · Money held for a purchase without a 'failed' word | 1 | Rules candidate: '$X of my money is held' after a purchase. Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample. Spot-check: the second model reader read ch6c1128d as other_issue, as the app did; its v1.2 development label keeps payment_stuck, so it stays open for a human reading. |
+| V6 · Codebook boundary: 'Where can I download a receipt?' | 2 | Settled by codebook v1.2: a generic receipt-download question is a how-to request (no_issue), as the app said; the second model reader agreed. The test stays scored under v1.1, the codebook its labels were made with. Labels are not changed to fit predictions. |
 
 ### V1 · Rules-change wording not in the phrase list
 
 Chats that compare this month's cashback with the usual amount ('it is usually around $25'), say 'nobody warned us', or drop the article the rules expect ('nobody told me about $10 cap'); reviews that say 'the cashback is a joke now' or 'changed the categories in the small print'. In most of these chats the missing-cashback complaint was found and only the rules complaint was missed.
 
-**Action:** v1.2 candidates: 'usually around $X' comparison, 'nobody warned us', article-optional patterns (the pack drops articles systematically), 'cashback is a joke now', 'in the small print'. Not applied: the v2 test is consumed for v1.1, so v1.2 needs another untouched sample.
+**Action:** Rules candidates: 'usually around $X' comparison, 'nobody warned us', article-optional patterns (the pack drops articles systematically), 'cashback is a joke now', 'in the small print'. Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample. Spot-check: the second model reader read ch3f08a95 and chf1cdfdb as cashback_missing only, as the app did; their v1.2 development labels keep both cashback topics, so the two stay open for a human reading. It agreed with the reference on the other seven.
 
 - `ch6b13d12` · chat · FN cashback_rules · app said: cashback_missing · audit queue 2026-07-06 (random: has topic)  
   “cashback for my groceries purchases was not credited, only $3.18 came. Also, login loop on my phone, already reinstalled. What else can I do? For June I got $3.18, year ago it was $17. That is $3.18 less than I was pr...”
@@ -44,7 +44,7 @@ Chats that compare this month's cashback with the usual amount ('it is usually a
 
 'When is pending cashback paid out? I am seriously thinking of closing the account.' Both readers counted these as complaints under codebook v1.1; the rule (CM6) only knew 'less than promised'.
 
-**Action:** Codebook v1.2 decision for the team: does generic frustration make the question a complaint? If yes, a rule for pending-cashback questions with frustration markers.
+**Action:** Settled by codebook v1.2 (ratified in CODEBOOK_V1_2_DECISION_RU.md): a pending-cashback question needs explicit evidence of a shortfall or delay, and frustration alone is not that. Under v1.2 none of the four is cashback_missing (development labels: three no_issue, one other_issue), as the app said; the second model reader agreed. The test stays scored under v1.1, the codebook its labels were made with. No rule is needed.
 
 - `chc552869` · chat · FN cashback_missing · app said: other_issue · in a digest sample, not drawn for audit  
   “good morning when is pending cashback paid out? i am seriously thinking of closing the account please check”
@@ -59,7 +59,7 @@ Chats that compare this month's cashback with the usual amount ('it is usually a
 
 'A payment was returned after a week, why?' and 'biller not found, payment returned after a week'. The readers counted them (money stuck for days); the developer had read the codebook's 'wrong biller' exclusion as covering them and wrote no rule.
 
-**Action:** Codebook v1.2 must say which reading holds; then a rule or an explicit exclusion.
+**Action:** Settled by codebook v1.2: a payment that came back only after days or weeks counts as payment_stuck, so the labels hold and these are misses of the rules; the second model reader agreed. Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample.
 
 - `ch342439f` · chat · FN payment_stuck · app said: other_issue · audit queue 2026-08-17 (random: no topic)  
   “good evening a payment was returned after a week why? wasted 19 minutes on this please check :(”
@@ -74,7 +74,7 @@ Chats that compare this month's cashback with the usual amount ('it is usually a
 
 Codebook v1.1 counts a named payment that hung and went through in the end. No rule was written: in development data the same tail follows many unrelated complaints (transfers, maps, fees). One of these had partial evidence and went to the audit queue.
 
-**Action:** v1.2 candidate: count the tail only when a payment, purchase, fuel, ticket or QuickPay word is in the same or the previous sentence; check precision on development data first.
+**Action:** Rules candidate: count the tail only when a payment, purchase, fuel, ticket or QuickPay word is in the same or the previous sentence; check precision on development data first. Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample. Spot-check: the second model reader read ch89a5425, chf7e3ead and rv1890446 as other_issue, as the app did; their v1.2 development labels keep payment_stuck, so the three stay open for a human reading. It agreed with the reference on rv2a43cef.
 
 - `rv1890446` · review · FN payment_stuck · app said: no_issue · not in a weekly digest sample  
   “Insurance price changed at last step, from $169 to more. It went through in end, after 20 nervous minutes. Version 5.27.0, Orchard 11.”
@@ -89,7 +89,7 @@ Codebook v1.1 counts a named payment that hung and went through in the end. No r
 
 'The transit ticket I bought does not open. $21 of my money is held.' Rule PS11 needs the word 'failed' before 'held'.
 
-**Action:** v1.2 candidate: '$X of my money is held' after a purchase.
+**Action:** Rules candidate: '$X of my money is held' after a purchase. Not applied: rules v1.1 stay the frozen baseline (CODEBOOK_V1_2_DECISION_RU.md) and the v2 test is consumed for them, so a rules change needs another untouched sample. Spot-check: the second model reader read ch6c1128d as other_issue, as the app did; its v1.2 development label keeps payment_stuck, so it stays open for a human reading.
 
 - `ch6c1128d` · chat · FN payment_stuck · app said: other_issue · in a digest sample, not drawn for audit  
   “Honestly, hi, the transit ticket I bought does not open. $21 of my money is held. Thanks in advance.”
@@ -98,7 +98,7 @@ Codebook v1.1 counts a named payment that hung and went through in the end. No r
 
 The two readers split; the adjudicator applied the clause on questions asking where an app feature lives. The developer had treated it as a how-to question (no_issue).
 
-**Action:** Codebook v1.2 decision for the team. Labels are not changed to fit predictions.
+**Action:** Settled by codebook v1.2: a generic receipt-download question is a how-to request (no_issue), as the app said; the second model reader agreed. The test stays scored under v1.1, the codebook its labels were made with. Labels are not changed to fit predictions.
 
 - `cha4be3ce` · chat · FN home_navigation · app said: no_issue · audit queue 2026-08-03 (random: no topic)  
   “Where can I download a receipt for my payment of $13.19?”

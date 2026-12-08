@@ -1,16 +1,16 @@
 {
- "measured_at": "2026-12-07T21:40:38",
+ "measured_at": "2026-12-08T15:39:38",
  "machine": "Darwin arm64, Python 3.9.6",
  "records": 44573,
- "build_seconds": 4.58,
- "records_per_hour": 35041409,
+ "build_seconds": 4.85,
+ "records_per_hour": 33083687,
  "target_records_per_hour": [
   1450,
   4350
  ],
  "page_requests": 240,
  "concurrent_clients": 12,
- "p50_seconds": 0.0886,
- "p95_seconds": 0.2861,
+ "p50_seconds": 0.092,
+ "p95_seconds": 0.2872,
  "target_p95_seconds": 2.0
 }

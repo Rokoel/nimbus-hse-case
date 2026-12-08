@@ -155,7 +155,7 @@ def main() -> None:
     v = run["versions"]
     md = ["# Acceptance scorecard", "",
           f"Candidate: app **{__version__}**, rules **{clf.version}** (code+rules sha256 "
-          f"`{v['code_and_rules_sha256_16']}`), codebook `{v['codebook']}` ({v['codebook_sha256_16']}), data pack "
+          f"`{v['code_and_rules_sha256_16']}`), codebook {ev.codebook_ref(v)}, data pack "
           f"{v['data_pack_sha256'][:12]}. Generated {dt.datetime.now().isoformat(timespec='seconds')} on "
           f"{platform.system()} {platform.machine()}, Python {platform.python_version()}.", "",
           "Classification rows come from the single scoring of the fresh test (run "

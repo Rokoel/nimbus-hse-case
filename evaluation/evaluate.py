@@ -253,11 +253,24 @@ def detail_table(run_rec) -> str:
     return "\n".join(out)
 
 
+def codebook_ref(v: dict) -> str:
+    """The codebook a run used, found by its recorded hash: the file may have been renamed since (codebook.md holds
+    the current edition, older editions keep a versioned name)."""
+    name, h = v["codebook"], v["codebook_sha256_16"]
+    folder = ROOT / "evaluation"
+    if (folder / name).exists() and sha(folder / name) == h:
+        return f"`{name}` ({h})"
+    for f in sorted(folder.glob("codebook*.md")):
+        if sha(f) == h:
+            return f"`{f.name}` ({h}; named `{name}` when scored)"
+    return f"`{name}` ({h}; that edition is no longer in the repository)"
+
+
 def meta_block(run_rec) -> str:
     v = run_rec["versions"]
     return (f"Run `{run_rec['run_id']}` · {run_rec['kind']} · scored {run_rec['scored_at']} · "
             f"Python {run_rec['python']}  \nCode+rules sha256 `{v['code_and_rules_sha256_16']}` · taxonomy "
-            f"{v['taxonomy_version']} · codebook `{v['codebook']}` ({v['codebook_sha256_16']}) · labels "
+            f"{v['taxonomy_version']} · codebook {codebook_ref(v)} · labels "
             f"`{v['labels']}` ({v['labels_sha256_16']}) · split `{v['split_manifest']}` "
             f"({v['split_manifest_sha256_16']}, seed {v['split_seed']}) · pack {v['data_pack_sha256'][:12]}" +
             (f"  \n*{run_rec['provenance']}*" if run_rec.get("provenance") else ""))

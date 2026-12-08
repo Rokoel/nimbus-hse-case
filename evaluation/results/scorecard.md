@@ -1,6 +1,6 @@
 # Acceptance scorecard
 
-Candidate: app **1.1.0**, rules **1.1.0** (code+rules sha256 `0dfc7ee9484cfdb7`), codebook `codebook.md` (366689f7f5b1a20e), data pack c1ae5e5c6b57. Generated 2026-12-07T21:41:59 on Darwin arm64, Python 3.9.6.
+Candidate: app **1.1.0**, rules **1.1.0** (code+rules sha256 `0dfc7ee9484cfdb7`), codebook `codebook_v1.1.md` (366689f7f5b1a20e; named `codebook.md` when scored), data pack c1ae5e5c6b57. Generated 2026-12-08T15:40:22 on Darwin arm64, Python 3.9.6.
 
 Classification rows come from the single scoring of the fresh test (run `test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24`). Labels are blind Claude stand-in readings (two per item, a third adjudicating), spot-checked by a second model reader (Codex, 56 of 68 identical; results/spotcheck_v2_codex.md), not by a human. Operating rows are laptop replays.
 
@@ -14,8 +14,8 @@ Classification rows come from the single scoring of the fresh test (run `test_v2
 | Classification: Home navigation, support chats | P ≥ 90%, R ≥ 80%, ≥ 20 positives | P 100.0% (14/14), R 87.5% (14/16); R 95% CI 64.0%–96.5% | 400 records, 16 positives; fresh test v2 | **insufficient evidence** | results.md |
 | Classification: Missing cashback, support chats | P ≥ 90%, R ≥ 80%, ≥ 20 positives | P 100.0% (20/20), R 83.3% (20/24); R 95% CI 64.1%–93.3% | 400 records, 24 positives; fresh test v2 | pass | results.md |
 | Classification: Cashback rules, support chats | P ≥ 90%, R ≥ 80%, ≥ 20 positives | P 100.0% (5/5), R 45.5% (5/11); R 95% CI 21.3%–72.0% | 400 records, 11 positives; fresh test v2 | **fail** | results.md |
-| Report and quote pages, 12 leads at once | p95 ≤ 2 s | p95 286 ms, median 89 ms | 240 requests; Darwin arm64, Python 3.9.6, 2026-12-07 | passed locally | ops_measurements.md |
-| Processing throughput | 1,450 records/h; 4,350/h at ×3 | 35,041,409 records/h (batch replay) | 44,573 records, 52 weeks | passed locally (batch only) | ops_measurements.md |
+| Report and quote pages, 12 leads at once | p95 ≤ 2 s | p95 287 ms, median 92 ms | 240 requests; Darwin arm64, Python 3.9.6, 2026-12-08 | passed locally | ops_measurements.md |
+| Processing throughput | 1,450 records/h; 4,350/h at ×3 | 33,083,687 records/h (batch replay) | 44,573 records, 52 weeks | passed locally (batch only) | ops_measurements.md |
 | Every published count opens its exact evidence | all counts = linked quotes | 52 of 52 weekly editions pass the check | fresh build, weeks 2025-09-01 to 2026-08-24 | pass | Data & evaluation page |
 | … and across rebuilds | editions, quotes and decision links unchanged | 2 of 2 tests pass (rebuild twice; interrupted rebuild) | test database | pass | tests/test_integrity.py |
 | Withhold incomplete weeks, show last verified edition | declared coverage through week end | 5 of 5 tests pass (partial first week, high-volume partial weeks, complete low-volume week, late-feed replay, no-edition hold); fresh build holds 0 of 52 complete weeks | test database + fresh build | pass | tests/test_integrity.py |

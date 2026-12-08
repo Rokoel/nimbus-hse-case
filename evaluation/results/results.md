@@ -7,7 +7,7 @@ Gate (architecture board): **for each priority topic in each source, precision �
 400 reviews + 400 chats never read during development, drawn from the held-out pilot period; two independent blind stand-in readers per item, disagreements adjudicated by a third. Scored once for the locked rules.
 
 Run `test_v2__0dfc7ee9484cfdb7__2026-12-07T21-36-24` · first scoring · scored 2026-12-07T21:36:24 · Python 3.9.6  
-Code+rules sha256 `0dfc7ee9484cfdb7` · taxonomy 1.1.0 · codebook `codebook.md` (366689f7f5b1a20e) · labels `test_v2_labels.csv` (0c279980db231c8f) · split `splits_v2.json` (fefcdb5f7512b9d6, seed nimbus-split-v2) · pack c1ae5e5c6b57
+Code+rules sha256 `0dfc7ee9484cfdb7` · taxonomy 1.1.0 · codebook `codebook_v1.1.md` (366689f7f5b1a20e; named `codebook.md` when scored) · labels `test_v2_labels.csv` (0c279980db231c8f) · split `splits_v2.json` (fefcdb5f7512b9d6, seed nimbus-split-v2) · pack c1ae5e5c6b57
 
 **3 of 8 cells pass, 3 fail, 2 have insufficient evidence.**
 
