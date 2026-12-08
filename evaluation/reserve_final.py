@@ -66,8 +66,8 @@ def needed(p: float, k: int = 20, conf: float = 0.9, cap: int = 20000) -> int | 
 def main() -> None:
     if OUT.exists():
         sys.exit(f"{OUT} exists: the final sample is reserved.")
-    v1 = json.loads((DATA / "splits.json").read_text())
-    v2 = json.loads((DATA / "splits_v2.json").read_text())
+    v1 = json.loads((DATA / "splits.json").read_text(encoding="utf-8"))
+    v2 = json.loads((DATA / "splits_v2.json").read_text(encoding="utf-8"))
     pack = ingest.load_pack()
     assert pack.pack_sha256 == v1["pack_sha256"] == v2["pack_sha256"]
     p0, p1 = (dt.date.fromisoformat(d) for d in v1["pilot_window"])
@@ -127,9 +127,10 @@ def main() -> None:
         },
         "ids": {s: ordered[s][:plan[s]["planned_n"]] for s in ("review", "chat")},
     }
-    OUT.write_text(json.dumps(manifest, indent=1))
+    OUT.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in manifest.items() if k != "ids"}, indent=1))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

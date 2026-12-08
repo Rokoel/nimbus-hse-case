@@ -188,7 +188,7 @@ def v2_part() -> list:
     run = None
     lock = RES / "locks" / "test_v2.lock"
     if lock.exists():
-        run = json.loads(lock.read_text())
+        run = json.loads(lock.read_text(encoding="utf-8"))
     if not run:
         return ["## Rules v1.1 on the fresh test v2", "", "*Not scored yet.*", ""]
     missing = [(e["record_id"], e["topic"]) for e in errs if (e["record_id"], e["topic"]) not in ASSIGN_V2]
@@ -226,7 +226,7 @@ def v1_errors() -> list:
     """The v1.0 errors, read from the immutable v1.0 run records (later development runs do not replace them)."""
     out = []
     for name in ("test_v1", "pilot_v1"):
-        runs = [json.loads(p.read_text()) for p in sorted((RES / "runs").glob(f"{name}__*.json"))]
+        runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((RES / "runs").glob(f"{name}__*.json"))]
         v10 = [r for r in runs if r["versions"]["taxonomy_version"] == "1.0.0"]
         assert len(v10) == 1, (name, len(v10))
         out += [dict(e, set=name) for e in v10[0]["errors"]]
@@ -279,4 +279,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

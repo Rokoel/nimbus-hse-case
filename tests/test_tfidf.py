@@ -93,7 +93,7 @@ class TieAndPreprocessing(unittest.TestCase):
                "model": {t: {"coef": [0.0] * 5, "intercept": 0.0, "threshold": threshold, "band_low": 0.4}
                          for t in ["payment_stuck", "home_navigation", "cashback_missing", "cashback_rules"]}}
         p = Path(tempfile.mkdtemp()) / "a.json"
-        p.write_text(json.dumps(art))
+        p.write_text(json.dumps(art), encoding="utf-8")
         return tfidf.TfidfClassifier(p)
 
     def test_source_specific_threshold(self):

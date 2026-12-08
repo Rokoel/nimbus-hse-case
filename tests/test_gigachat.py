@@ -118,6 +118,26 @@ class Contract(unittest.TestCase):
         self.assertEqual(len(e["errors"]), 3)
         self.assertEqual(e["usage"]["total_tokens"], 360)
 
+    def test_invalid_answer_is_sent_back_for_repair(self):
+        bad = answer([("home_navigation", "My bill payment"), ("home_navigation", "is still pending")])
+        c, t = client([(200, bad), (200, answer([("payment_stuck", "My bill payment is still pending")]))])
+        e = gc.ask(c, TEXT, "SYSTEM", "M", {})
+        self.assertEqual((e["status"], e["attempts"], e["repair_sha256"]), ("ok", 2, gc.REPAIR_SHA256))
+        first, second = (json.loads(b)["messages"] for _, u, _, b in t.calls if u != gc.OAUTH_URL)
+        self.assertEqual(first, [{"role": "system", "content": "SYSTEM"}, {"role": "user", "content": TEXT}])
+        self.assertEqual(second[:2], first)
+        self.assertEqual(second[2], {"role": "assistant", "content": bad})
+        self.assertEqual(second[3]["role"], "user")
+        self.assertIn("duplicate topic home_navigation", second[3]["content"])
+        self.assertEqual(len(second), 4)
+
+    def test_empty_answer_repeats_the_original_request(self):
+        c, t = client([(200, ""), (200, answer([], "no_issue"))])
+        e = gc.ask(c, "Love it", "S", "M", {})
+        self.assertEqual((e["status"], e["attempts"]), ("ok", 2))
+        first, second = (json.loads(b) for _, u, _, b in t.calls if u != gc.OAUTH_URL)
+        self.assertEqual(first, second)
+
     def test_client_error_is_not_retried(self):
         c, t = client([(400, "")])
         e = gc.ask(c, TEXT, "S", "M", {})
@@ -149,7 +169,7 @@ def frozen_config(folder: Path, model="GigaChat-test") -> Path:
            "schema_sha256": gc.SCHEMA_SHA256, "codebook_sha256": "cb", "system_prompt": prompt,
            "prompt_sha256": gc.sha256(prompt), "examples": [], "quality": None}
     p = folder / "gigachat.json"
-    p.write_text(json.dumps(cfg))
+    p.write_text(json.dumps(cfg), encoding="utf-8")
     return p
 
 
@@ -166,7 +186,7 @@ class Replay(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.frozen = frozen_config(self.tmp)
-        self.cfg = json.loads(self.frozen.read_text())
+        self.cfg = json.loads(self.frozen.read_text(encoding="utf-8"))
         self.cache = self.tmp / "cache.jsonl"
         gc.append_cache(cache_entry(self.cfg, TEXT, topics=[("payment_stuck", "My bill payment is still pending"),
                                                             ("cashback_missing", "My cashback for groceries never "
@@ -198,12 +218,12 @@ class Replay(unittest.TestCase):
         cfg = dict(self.cfg, system_prompt=self.cfg["system_prompt"] + " ", prompt_sha256=gc.sha256(
             self.cfg["system_prompt"] + " "))
         p = self.tmp / "other.json"
-        p.write_text(json.dumps(cfg))
+        p.write_text(json.dumps(cfg), encoding="utf-8")
         self.assertEqual(gc.GigaChatClassifier(p, self.cache).classify(TEXT).status, "model_error")
 
     def test_tampered_prompt_is_refused(self):
         p = self.tmp / "bad.json"
-        p.write_text(json.dumps(dict(self.cfg, system_prompt="something else")))
+        p.write_text(json.dumps(dict(self.cfg, system_prompt="something else")), encoding="utf-8")
         with self.assertRaises(AssertionError):
             gc.GigaChatClassifier(p, self.cache)
 
@@ -245,7 +265,7 @@ class HeldWeekAndRollback(unittest.TestCase):
         config.DB_PATH = self.tmp / "g.sqlite3"
         config.GIGACHAT_FROZEN = frozen_config(self.tmp)
         config.GIGACHAT_CACHE = self.tmp / "cache.jsonl"
-        cfg = json.loads(config.GIGACHAT_FROZEN.read_text())
+        cfg = json.loads(config.GIGACHAT_FROZEN.read_text(encoding="utf-8"))
         import dev_base
         rules = Classifier()
         for r in dev_base.weekly_samples(exclude=set()):

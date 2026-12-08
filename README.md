@@ -101,8 +101,11 @@ after the rules were frozen (`evaluation/results/locks/rules_v1.1_prereg.json`, 
 There were no false positives in any cell. All 24 misses are grouped by cause in
 [`known_failures.md`](evaluation/results/known_failures.md): rules-change wording (9), pending-cashback questions
 with frustration (4), payments returned after a week (4), "went through in the end" (4), money held for a purchase
-(1) and one codebook boundary (2). Each cause names a v1.2 candidate or a codebook decision for the team. Nothing
-was changed after scoring: a v1.2 needs another untouched labeled sample before it can claim a number.
+(1) and one codebook boundary (2). Codebook v1.2, ratified afterwards, settles three causes: frustration alone is
+not a missing-cashback complaint and a generic receipt question is a how-to request (there the rules' answer is
+the v1.2 reading), while a payment returned after a week does count (a real miss). The other causes name rules
+candidates. Nothing was changed after scoring, and the test stays scored under codebook v1.1, which its labels were
+made with: a rules v1.2 needs another untouched labeled sample before it can claim a number.
 [`results.md`](evaluation/results/results.md) has the intervals; the scorecard below has every gate.
 
 **How the fresh test was made.** The v1 test was consumed: it was scored with v1.0, and its errors were read and
@@ -118,7 +121,7 @@ data that was read during development.
 only, 5 folds grouped by text template): rules v1.0, rules v1.1, a local TF-IDF + logistic classifier with
 per-topic thresholds and abstention, and a hybrid. TF-IDF missed a target in 7 of 8 cells (recall 30–56% in six)
 and abstained on 5–7% of records. The hybrid added no true positives and lowered precision. Rules v1.1 were
-locked. An LLM candidate was not run: it would need a fixed model, a measured cost and an offline demo plan.
+locked. No LLM candidate was run before locking; the GigaChat trial came later, on development data only (below).
 
 **History: rules v1.0 on test v1: 1 of 8 cells pass, 3 fail, 4 insufficient evidence** (one stand-in reader per
 item, codebook v1.0). The earlier README reported this as a pooled per-source pass; that pooling is dropped. All
@@ -132,7 +135,7 @@ rule is not met**: three classification cells fail and two are unproven, and the
 (freshness and Monday schedule, adoption, backup operator, retention and restore, analyst minutes) are unverified.
 
 Operating measurements on a laptop ([`ops_measurements.md`](evaluation/results/ops_measurements.md)):
-- **Pages:** with 12 leads opening pages at once, p95 was 286 ms (target ≤ 2 s).
+- **Pages:** with 12 leads opening pages at once, p95 was 287 ms (target ≤ 2 s; rerun on 8 Dec 2026).
 - **Import:** a full replay of the pack (import, validation, classification and 52 weekly snapshots) ran far
   above the 1,450 and 4,350 records/hour targets.
 
@@ -184,7 +187,7 @@ The prototype stands in for parts of a real pilot. Each stand-in is listed here.
 
 | Real thing | Stand-in in this repository |
 |---|---|
-| Two independent human reviewers with adjudication | **Claude stand-in readers.** Fresh test v2: four separate Claude agents (D, E on one half; F, G on the other), each seeing only `evaluation/codebook.md` and the texts, with no rules, ratings, Support tags, dates or predictions. A fifth settled the disagreements under the same constraints, seeing the two readings and their notes. The rules were frozen before any of these labels was opened. Test v1 and the pilot sample were labeled by three earlier agents (A, B, C), one per item. The v2 spot-check sheet (`evaluation/data/labels/spotcheck_v2.csv`, 68 records including every record where the app and the label disagree) was read by a second model reader, Codex (`spotcheck_v2_codex.csv`; summary in `evaluation/results/spotcheck_v2_codex.md`): 56 of 68 identical. No human has read the labels, so they stay provisional; `spotcheck_50.csv` for v1 is unfilled. |
+| Two independent human reviewers with adjudication | **Claude stand-in readers.** Fresh test v2: four separate Claude agents (D, E on one half; F, G on the other), each seeing only the codebook v1.1 (now `evaluation/codebook_v1.1.md`; it was `codebook.md` then) and the texts, with no rules, ratings, Support tags, dates or predictions. A fifth settled the disagreements under the same constraints, seeing the two readings and their notes. The rules were frozen before any of these labels was opened. Test v1 and the pilot sample were labeled by three earlier agents (A, B, C), one per item. The v2 spot-check sheet (`evaluation/data/labels/spotcheck_v2.csv`, 68 records including every record where the app and the label disagree) was read by a second model reader, Codex (`spotcheck_v2_codex.csv`; summary in `evaluation/results/spotcheck_v2_codex.md`): 56 of 68 identical. No human has read the labels, so they stay provisional; `spotcheck_50.csv` for v1 is unfilled. |
 | A live pilot with Nimbus users | The **last 8 complete weeks of the pack** (6 Jul – 30 Aug 2026) were held out of writing rules v1.0 and replayed as the pilot period (v1.1 also used the 400 labeled pilot v1 records from it, never the fresh v2 records): 6,206 reviews and 1,030 chats, about 731,560 real records at the export rates. Users, usage and money are not in the pack. |
 | Daily Store and Support exports | One import of the pack ZIP. Each file's checksum, last record, import time and **declared coverage window** (from the pack README: reviews Sep 2023 – Aug 2026, chats Sep 2025 – Aug 2026) are recorded on the *Data & evaluation* page. A real export would declare its own window. |
 | A late or missing export | The *Simulate a late Support export* button. |
@@ -235,11 +238,12 @@ nimbus/
   web.py, charts.py, static/  local web interface and inline SVG charts
   tfidf.py, models/         TF-IDF candidate: stdlib inference and its exported artifact
   gigachat.py               GigaChat candidate: request contract, answer validator, API client, cache, offline replay
-  classifiers.py            picks the classifier (rules, or the tfidf candidate)
+  classifiers.py            picks the classifier (rules, or the tfidf or gigachat candidate)
   build.py                  staged rebuild that keeps frozen editions, corrections and decisions
   db.py, config.py
 evaluation/
-  codebook.md               labeling instructions v1.1 (codebook_v1.0.md: the text test v1 was labeled with)
+  codebook.md               labeling instructions v1.2 (codebook_v1.1.md labeled the fresh test v2,
+                            codebook_v1.0.md test v1)
   make_splits.py            froze the v1 test and pilot samples before any rule was written
   make_fresh_test.py        drew the fresh v2 test from the untouched part of the pilot period
   data/                     split manifests, labeling sheets, all readers' labels, spot-check sheets
@@ -264,8 +268,9 @@ IMPLEMENTATION_PLAN.md      the plan this prototype follows
 PROTOTYPE_AUDIT.md          the acceptance audit of the first prototype; AUDIT_RESPONSE.md maps each finding
                             to its change and its check
 TFIDF_CLASSIFIER_PROPOSAL.md  the second audit's proposal; TFIDF_RESPONSE.md maps each step to its output
-CODEBOOK_V1_2_DECISION_RU.md  the team's ratification of codebook v1.2 and the GigaChat plan;
-                            CODEBOOK_V1_2_RESPONSE_RU.md maps each step to its output
+CODEBOOK_V1_2_DECISION.md   the team's ratification of codebook v1.2 and the GigaChat plan (English translation
+                            of CODEBOOK_V1_2_DECISION_RU.md, the original); CODEBOOK_V1_2_RESPONSE.md maps each
+                            step to its output (Russian version: CODEBOOK_V1_2_RESPONSE_RU.md)
 ```
 
 **Where this build departs from the plan:**
@@ -278,6 +283,7 @@ CODEBOOK_V1_2_DECISION_RU.md  the team's ratification of codebook v1.2 and the G
   topics per source; that is withdrawn.
 - Rules v1.1 were written after reading the v1 errors, which the plan allows only with a fresh test afterwards;
   that fresh test is v2.
+- There is no `run.ps1` launcher: with nothing to install, `py run.py` is the Windows command.
 
 ## Limitations
 

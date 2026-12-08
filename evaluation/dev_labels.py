@@ -81,9 +81,9 @@ def sheets(out: Path) -> None:
     out.mkdir(parents=True, exist_ok=True)
     pack = ingest.load_pack()
     recs = {r["record_id"]: r for r in pack.records}
-    v1 = json.loads((DATA / "splits.json").read_text())
-    v2 = json.loads((DATA / "splits_v2.json").read_text())
-    final = json.loads((DATA / "splits_final.json").read_text())
+    v1 = json.loads((DATA / "splits.json").read_text(encoding="utf-8"))
+    v2 = json.loads((DATA / "splits_v2.json").read_text(encoding="utf-8"))
+    final = json.loads((DATA / "splits_final.json").read_text(encoding="utf-8"))
     p0, p1 = (dt.date.fromisoformat(d) for d in v1["pilot_window"])
     labeled = set(v1["test_ids"]) | set(v1["pilot_ids"]) | set(v2["test_ids"])
     reserved = {k for v in final["ids"].values() for k in v}
@@ -129,7 +129,7 @@ def sheets(out: Path) -> None:
                      "ids": {k: stratum[k] for k in chosen}},
         "readers": {k: len(v) for k, v in plan.items()},
     }
-    MANIFEST.write_text(json.dumps(manifest, indent=1))
+    MANIFEST.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in manifest.items() if k != "enriched"}, indent=1))
     print(json.dumps(manifest["enriched"]["counts"], indent=1))
 
@@ -141,7 +141,7 @@ def _topics(s: str) -> str:
 def merge(src: Path) -> None:
     pack = ingest.load_pack()
     recs = {r["record_id"]: r for r in pack.records}
-    man = json.loads(MANIFEST.read_text())
+    man = json.loads(MANIFEST.read_text(encoding="utf-8"))
     readings = []
     for f in sorted((src / "out").glob("[RE][123]_*.csv")):
         reader = f.name.split("_")[0]
@@ -227,6 +227,7 @@ def merge(src: Path) -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd in ("sheets", "merge") and len(sys.argv) > 2:
         (sheets if cmd == "sheets" else merge)(Path(sys.argv[2]))

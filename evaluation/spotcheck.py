@@ -101,7 +101,7 @@ def review(path: Path) -> None:
     reader = rows[0]["reviewer"]
     topics = lambda v: set(filter(None, (v or "").split(";")))  # noqa: E731
     run_path = sorted((ROOT / "evaluation" / "results" / "runs").glob("test_v2__*.json"))[0]
-    run = json.loads(run_path.read_text())
+    run = json.loads(run_path.read_text(encoding="utf-8"))
     with open(ROOT / "evaluation" / "results" / "errors_test_v2.csv", newline="", encoding="utf-8") as f:
         errs = list(csv.DictReader(f))
     app = {}
@@ -181,6 +181,7 @@ def review(path: Path) -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     which = sys.argv[2] if len(sys.argv) > 2 else "v1"
     if cmd == "make":

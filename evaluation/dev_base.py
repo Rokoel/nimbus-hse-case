@@ -46,7 +46,7 @@ def fold_of(group: str, k: int, salt: str) -> int:
 
 
 def reserved_ids() -> set:
-    return {k for v in json.loads(RESERVE.read_text())["ids"].values() for k in v}
+    return {k for v in json.loads(RESERVE.read_text(encoding="utf-8"))["ids"].values() for k in v}
 
 
 def _label_rows() -> list:
@@ -78,12 +78,12 @@ def freeze() -> None:
         "counts": {f"{p}|{s}": n for (p, s), n in sorted(Counter((i["part"], i["source"]) for i in items).items())},
         "items": items,
     }
-    BASE.write_text(json.dumps(base, indent=0))
+    BASE.write_text(json.dumps(base, indent=0), encoding="utf-8")
     print(f"froze {len(items)} development records ({base['counts']}) -> {BASE.relative_to(ROOT)}")
 
 
 def check(base: dict | None = None) -> dict:
-    base = base or json.loads(BASE.read_text())
+    base = base or json.loads(BASE.read_text(encoding="utf-8"))
     if sha(LABELS) != base["labels"]["sha256"]:
         raise RuntimeError(f"{LABELS.name} changed after the development base was frozen: refreeze deliberately "
                            "and report the change.")
@@ -134,6 +134,7 @@ def weekly_samples(pack=None, exclude: set | None = None) -> list:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "freeze":
         freeze()

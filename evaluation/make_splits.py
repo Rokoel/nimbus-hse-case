@@ -102,7 +102,7 @@ def main() -> None:
         "pilot_ids": sorted(pilot_ids),
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    manifest_path.write_text(json.dumps(manifest, indent=1))
+    manifest_path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
     # Labeling sheets: text only (no rating, no Support category, no prediction), shuffled.
     lab = OUT / "labeling"
@@ -118,4 +118,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

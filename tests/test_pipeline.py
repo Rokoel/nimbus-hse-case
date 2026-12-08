@@ -123,6 +123,7 @@ class Pipeline(unittest.TestCase):
                                           "lead": "", "reason": ""}).encode()
             with self.assertRaises(urllib.error.HTTPError) as cm:
                 urllib.request.urlopen(base + "/decide", data=bad)
+            cm.exception.close()                     # the error holds the response body open
             self.assertEqual(cm.exception.code, 400)
         finally:
             srv.shutdown()

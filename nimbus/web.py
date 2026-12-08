@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import html
 import json
 import re
@@ -47,6 +48,25 @@ def model_why(r) -> str:
             + (f'<div class="muted small">Model features that weighed most (word or ‹character› n-grams, not '
                f'rules): {shown}</div>' if shown else ""))
 
+_REQUEST = threading.local()
+
+
+def _closes_connections(method):
+    """Close every database connection a page or action opened (through App.conn) when it returns. An unclosed
+    connection keeps the database file open until garbage collection; on Windows an open file cannot be replaced
+    or removed. Nested calls (a page calling a helper) close theirs with the outermost call."""
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        stack = _REQUEST.__dict__.setdefault("stack", [])
+        stack.append([])
+        try:
+            return method(self, *args, **kwargs)
+        finally:
+            for c in stack.pop():
+                c.close()
+    return wrapper
+
+
 class App:
     def __init__(self, db_path=None):
         self.db_path = db_path or config.DB_PATH      # read at start-up: run.py may choose a candidate database
@@ -54,7 +74,11 @@ class App:
         self.topics = {t["id"]: t for t in self.classifier.taxonomy["topics"]}
 
     def conn(self):
-        return db.connect(self.db_path)
+        c = db.connect(self.db_path)
+        stack = getattr(_REQUEST, "stack", None)
+        if stack:
+            stack[-1].append(c)      # closed when the page or action returns
+        return c
 
     # ------------------------------------------------------------------ layout
     def page(self, title: str, body: str, active: str = "") -> str:
@@ -124,6 +148,7 @@ class App:
                 f'<details><summary>Publication checks</summary><ul class="checks">{chk}</ul></details></div>')
 
     # ------------------------------------------------------------------ pages
+    @_closes_connections
     def digest_page(self, week: str | None, edition: int | None = None) -> str:
         c = self.conn()
         weeks = self.weeks(c)
@@ -307,6 +332,7 @@ class App:
         return (f'<span class="chip" title="Only {q["positives"]} labeled positives on the fresh test (20 needed '
                 f'to pass); recall there {rec}.">accuracy unproven: {q["positives"]} test positives</span>')
 
+    @_closes_connections
     def operator(self, week: str) -> str:
         pending = self.conn().execute("SELECT COUNT(*) FROM correction").fetchone()[0]
         return (f'<h2>Operator</h2><div class="ops"><form method="post" action="/week/{week}/publish">'
@@ -317,6 +343,7 @@ class App:
                 f'demo of the hold path: the Support export covers only Monday and Tuesday</span></form>'
                 f'<a href="/week/{week}/audit">Audit queue for this week →</a></div>')
 
+    @_closes_connections
     def topic_page(self, week: str, tid: str, source: str, edition: int | None) -> str:
         c = self.conn()
         if tid not in self.topics or source not in config.SOURCES:
@@ -421,6 +448,7 @@ class App:
         return (f'<details class="tableview"><summary>Table view of the chart</summary><table><tr><th>Week</th>'
                 f'{head}</tr>{rows}</table></details>')
 
+    @_closes_connections
     def trends_page(self) -> str:
         c = self.conn()
         cards = []
@@ -435,6 +463,7 @@ class App:
                 f'(chats ≈110 a week, so their line is noisier)</span></p><div class="grid2">{"".join(cards)}</div>')
         return self.page("Trends", body, "trends")
 
+    @_closes_connections
     def record_page(self, rid: str, msg: str = "") -> str:
         c = self.conn()
         r = c.execute("SELECT * FROM record WHERE record_id=?", (rid,)).fetchone()
@@ -493,6 +522,7 @@ class App:
                 f'A correction enters the next edition when Product Ops publishes it from the digest page.</p>')
         return self.page(f"Record {rid}", body)
 
+    @_closes_connections
     def audit_page(self, week: str | None) -> str:
         c = self.conn()
         weeks = self.weeks(c)
@@ -524,6 +554,7 @@ class App:
                 f'<ol class="quotes">{lis}</ol>')
         return self.page("Audit", body, "audit")
 
+    @_closes_connections
     def decisions_page(self) -> str:
         c = self.conn()
         rows = c.execute("SELECT * FROM decision ORDER BY decision_id DESC").fetchall()
@@ -538,6 +569,7 @@ class App:
                                        if tr else '<p>No decisions recorded yet.</p>'))
         return self.page("Decisions", body, "decisions")
 
+    @_closes_connections
     def data_page(self) -> str:
         c = self.conn()
         b = c.execute("SELECT * FROM import_batch").fetchall()
@@ -563,6 +595,7 @@ class App:
                 f'<p>Release join:</p><ul>{vrows}</ul><h2>Evaluation: fresh test v2, consumed test v1, pilot</h2>{results}{fails}')
         return self.page("Data & evaluation", body, "data")
 
+    @_closes_connections
     def search_page(self, q: str) -> str:
         c = self.conn()
         q = (q or "").strip()
@@ -575,6 +608,7 @@ class App:
         return self.page("Search", f'<h1>Search “{e(q)}”</h1><p class="muted">Latest 100 matches.</p><ul>{lis}</ul>')
 
     # ------------------------------------------------------------------ writes
+    @_closes_connections
     def publish(self, week: str, simulate: str | None) -> None:
         with _write_lock:
             c = self.conn()
@@ -582,6 +616,7 @@ class App:
                                   else None, note=("simulated late export of " + simulate) if simulate else
                                   "revised edition with analyst corrections")
 
+    @_closes_connections
     def decide(self, form: dict) -> str:
         c = self.conn()
         snap = c.execute("SELECT * FROM snapshot WHERE snapshot_id=?", (int(form["snapshot_id"]),)).fetchone()
@@ -597,6 +632,7 @@ class App:
                                                     lead, dt.datetime.now().isoformat(timespec="seconds")))
         return f'/week/{snap["week"]}/topic/{form["topic"]}?source={form.get("source", "review")}&edition={snap["edition"]}'
 
+    @_closes_connections
     def correct(self, rid: str, form: dict) -> None:
         c = self.conn()
         if not c.execute("SELECT 1 FROM record WHERE record_id=?", (rid,)).fetchone():

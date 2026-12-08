@@ -44,7 +44,7 @@ def norm(text: str) -> str:
 def main() -> None:
     if OUT.exists():
         sys.exit(f"{OUT} exists: the v2 test set is frozen.")
-    v1 = json.loads((DATA / "splits.json").read_text())
+    v1 = json.loads((DATA / "splits.json").read_text(encoding="utf-8"))
     pack = ingest.load_pack()
     if pack.pack_sha256 != v1["pack_sha256"]:
         sys.exit("The data pack differs from the one v1 was frozen on.")
@@ -74,7 +74,7 @@ def main() -> None:
                  "is built from phrase templates. The overlap above counts identical normalised texts."),
         "test_ids": sorted(r["record_id"] for r in test),
     }
-    OUT.write_text(json.dumps(manifest, indent=1))
+    OUT.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     sheet = DATA / "labeling" / "test_v2_items.csv"
     with open(sheet, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -85,4 +85,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

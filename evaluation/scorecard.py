@@ -43,7 +43,7 @@ def run_tests() -> dict:
     out = {}
     for key, names in TESTS.items():
         suite = unittest.defaultTestLoader.loadTestsFromNames(names)
-        res = unittest.TextTestRunner(stream=open(Path(tempfile.gettempdir()) / "scorecard_tests.log", "a"),
+        res = unittest.TextTestRunner(stream=open(Path(tempfile.gettempdir()) / "scorecard_tests.log", "a", encoding="utf-8"),
                                       verbosity=0).run(suite)
         out[key] = (res.testsRun, len(res.failures) + len(res.errors))
     return out
@@ -82,7 +82,7 @@ def main() -> None:
     run = ev.designated("test_v2")
     if not run:
         raise SystemExit("test_v2 has not been scored")
-    ops = json.loads((OUT / "ops_measurements.json").read_text())
+    ops = json.loads((OUT / "ops_measurements.json").read_text(encoding="utf-8"))
     clf = Classifier()
     if run["versions"]["code_and_rules_sha256_16"] != ev.code_hash():
         raise SystemExit("The current rules differ from the scored candidate: score them on fresh evidence first.")
@@ -172,4 +172,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

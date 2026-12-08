@@ -411,7 +411,7 @@ def compare() -> None:
         "results": {k: {kk: vv for kk, vv in v.items()} for k, v in results.items()},
         "seconds": round(time.time() - t0, 1),
     }
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1, default=str))
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1, default=str), encoding="utf-8")
     write_report(results, folds, paired, items, manifest)
     print(f"done in {time.time() - t0:.0f} s")
 
@@ -501,7 +501,7 @@ def development_quality(arm: str) -> dict | None:
     path = OUT / "manifest.json"
     if not path.exists():
         return None
-    m = json.loads(path.read_text())
+    m = json.loads(path.read_text(encoding="utf-8"))
     r = m["results"].get(f"TF-IDF {arm}")
     if not r or m["development_base"]["sha256_16"] != sha(dev_base.BASE):
         return None
@@ -595,7 +595,7 @@ def export(arm: str = PROPOSED) -> None:
         "quality": development_quality(arm),
     }
     ARTIFACT.parent.mkdir(parents=True, exist_ok=True)
-    ARTIFACT.write_text(json.dumps(art, separators=(",", ":")))
+    ARTIFACT.write_text(json.dumps(art, separators=(",", ":")), encoding="utf-8")
     print(f"wrote {ARTIFACT} ({ARTIFACT.stat().st_size / 1e6:.1f} MB); band factor {band}; "
           f"max weekly unresolved by factor {band_table} on {n_band} records")
     write_fixture(fz, models, thresholds, band, use)
@@ -619,11 +619,12 @@ def write_fixture(fz, models, thresholds, band, use) -> None:
                       "decision": {t: float(models[t].decision_function(row)[0]) for t in TOPICS}})
     FIXTURE.parent.mkdir(parents=True, exist_ok=True)
     FIXTURE.write_text(json.dumps({"artifact_sha256": hashlib.sha256(ARTIFACT.read_bytes()).hexdigest(),
-                                   "cases": cases}, indent=0, ensure_ascii=False))
+                                   "cases": cases}, indent=0, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {FIXTURE} ({len(cases)} cases)")
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "compare":
         compare()

@@ -72,7 +72,7 @@ def main() -> None:
            "records": n, "build_seconds": round(secs, 2), "records_per_hour": round(per_hour),
            "target_records_per_hour": [1450, 4350], "page_requests": len(lat), "concurrent_clients": 12,
            "p50_seconds": round(statistics.median(lat), 4), "p95_seconds": round(p95, 4), "target_p95_seconds": 2.0}
-    (OUT / "ops_measurements.json").write_text(json.dumps(res, indent=1))
+    (OUT / "ops_measurements.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     md = (f"# Operating measurements (laptop replay)\n\nMeasured {res['measured_at']} on {res['machine']}.\n\n"
           f"| Check | Target (architecture board) | Measured | Result |\n|---|---|---|---|\n"
           f"| Import, validate, classify and freeze 52 weeks | 1,450 records/h base peak; 4,350/h at ×3 | "
@@ -86,4 +86,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

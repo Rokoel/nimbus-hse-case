@@ -148,13 +148,13 @@ def score(name, labels, recs, clf):
 # ---------------------------------------------------------------- runs
 def read_lock(name: str):
     p = LOCKS / f"{name}.lock"
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def run(name: str, allow_consume: bool = False) -> dict:
     spec = SETS[name]
     split_file = DATA / spec["split"]
-    split = json.loads(split_file.read_text())
+    split = json.loads(split_file.read_text(encoding="utf-8"))
     labels_file = DATA / "labels" / spec["labels"]
     if not labels_file.exists():
         sys.exit(f"No labels yet for {name}: {labels_file}")
@@ -199,11 +199,11 @@ def run(name: str, allow_consume: bool = False) -> dict:
     path = RUNS / f"{run_id}.json"
     if path.exists():
         sys.exit(f"{path} exists; run records are never overwritten.")
-    path.write_text(json.dumps(record, indent=1))
+    path.write_text(json.dumps(record, indent=1), encoding="utf-8")
     if spec["locked"] and not lock:
         LOCKS.mkdir(parents=True, exist_ok=True)
         (LOCKS / f"{name}.lock").write_text(json.dumps({"run_id": run_id, "code_and_rules_sha256_16": ch,
-                                                        "scored_at": now}, indent=1))
+                                                        "scored_at": now}, indent=1), encoding="utf-8")
     with open(OUT / "scoring_log.md", "a", encoding="utf-8") as f:
         f.write(f"- {now}: scored {name} ({kind}) with code/rules {ch}, taxonomy {clf.version}: run {run_id}\n")
     return record
@@ -213,8 +213,8 @@ def designated(name: str):
     lock = read_lock(name)
     if lock:
         p = RUNS / f"{lock['run_id']}.json"
-        return json.loads(p.read_text()) if p.exists() else None
-    runs = [json.loads(p.read_text()) for p in sorted(RUNS.glob(f"{name}__*.json"))]
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS.glob(f"{name}__*.json"))]
     return max(runs, key=lambda r: r["scored_at"]) if runs else None
 
 
@@ -302,7 +302,7 @@ def compose() -> str:
               "candidates: `candidates.md`.")
     text = "\n".join(md) + "\n"
     (OUT / "results.md").write_text(text, encoding="utf-8")
-    (OUT / "results.json").write_text(json.dumps({k: v for k, v in runs.items() if v}, indent=1))
+    (OUT / "results.json").write_text(json.dumps({k: v for k, v in runs.items() if v}, indent=1), encoding="utf-8")
     fields = ["record_id", "source", "topic", "error", "rule", "matched", "gold_topics", "gold_residual",
               "pred_topics", "pred_status", "partial", "text"]
     for name, r in runs.items():
@@ -326,4 +326,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

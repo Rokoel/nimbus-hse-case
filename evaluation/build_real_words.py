@@ -21,7 +21,7 @@ MIN_COUNT = 8
 
 
 def main() -> None:
-    split = json.loads((ROOT / "evaluation/data/splits.json").read_text())
+    split = json.loads((ROOT / "evaluation/data/splits.json").read_text(encoding="utf-8"))
     test = set(split["test_ids"])
     p0, p1 = (dt.date.fromisoformat(d) for d in split["pilot_window"])
     vocab = Counter()
@@ -35,4 +35,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

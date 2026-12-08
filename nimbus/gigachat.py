@@ -54,9 +54,11 @@ SCHEMA = {
                 "type": "object",
                 "properties": {
                     "id": {"type": "string",
-                           "description": "one of: payment_stuck, home_navigation, cashback_missing, cashback_rules"},
+                           "description": "exactly one of: payment_stuck, home_navigation, cashback_missing, "
+                                          "cashback_rules; never a residual status; each id at most once"},
                     "quote": {"type": "string",
-                              "description": "the passage of the message that states this problem, copied exactly"},
+                              "description": "the passage of the message that states this problem, copied exactly "
+                                             "as written"},
                 },
                 "required": ["id", "quote"],
                 "additionalProperties": False,
@@ -107,6 +109,16 @@ cheated by the new rules. Clear sarcasm counts. Not: wishes for new categories; 
 Both cashback topics are assigned only when the message supports each one separately: an under-credited purchase \
 for cashback_missing, and worse terms for cashback_rules.
 
+Boundaries that are easy to get wrong:
+- Cashback that was paid but is smaller than usual or than before for the same spending ("Got $2.30 cashback \
+instead of the usual $16.73", "cashback came to $5 this month", "less cashback") is cashback_rules only. It is \
+cashback_missing only when a specific purchase, offer or campaign was not credited at all or is late.
+- "That is $X less than I was promised" adds no topic by itself: it only supports the complaint it follows.
+- A payment that was declined or failed, with no hang, no pending state and no money taken or held, is other_issue. \
+A plan, subscription or purchase charged twice is payment_stuck only when the first payment looked frozen.
+- Restarting the app to see whether a payment went through is evidence for payment_stuck, not home_navigation. \
+Wanting to pay or to do something is not home_navigation unless the customer cannot find or reach it.
+
 Residual statuses, only when no topic applies:
 - no_issue: no problem is stated: praise, thanks, neutral remarks, emoji, feature wishes, how-to or information \
 questions.
@@ -118,6 +130,13 @@ usual").
 A resolved problem still counts. Negated or praising statements ("payments never get stuck") do not. A question \
 that reports a problem counts; a question about how something works does not.
 
+Output rules:
+- A topic id is one of the four topic IDs above. no_issue, other_issue and vague are never topics: they go only in \
+residual, and then topics is empty. Other problems in a message that has a topic are not recorded at all.
+- Use each topic id at most once. If several passages support it, quote the clearest one.
+- Copy the quote exactly as it is written in the message: the same words, spelling, letter case and punctuation. \
+Do not translate, paraphrase or join separate passages; one sentence or less is enough.
+
 Answer with JSON only. With topics: {"topics": [{"id": "payment_stuck", "quote": "My bill payment is still \
 pending"}], "residual": ""}. Without: {"topics": [], "residual": "no_issue"}."""
 
@@ -127,6 +146,14 @@ def sha256(data) -> str:
 
 
 SCHEMA_SHA256 = sha256(json.dumps(SCHEMA, sort_keys=True))
+
+# A retry after an answer that fails validation sends that answer back with the validator's reason, so the model
+# corrects its own output instead of repeating it (at temperature 0.1 a plain retry mostly returns the same answer).
+REPAIR = ("Your answer is not valid: {reason}. Answer again for the same message, following the output rules: each "
+          "topic id at most once with one quote; only the four topic ids in topics (other problems are not "
+          "recorded; a residual status goes only in residual, with topics empty); every quote copied exactly from "
+          "the message. JSON only.")
+REPAIR_SHA256 = sha256(REPAIR)
 
 
 def system_prompt(examples: list | None = None) -> str:
@@ -141,10 +168,14 @@ def system_prompt(examples: list | None = None) -> str:
     return INSTRUCTION + "\n".join(lines)
 
 
-def request_body(text: str, system: str, model: str, params: dict) -> dict:
-    """The whole request: the system prompt and the record's text, nothing else."""
-    return {"model": model,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": text}],
+def request_body(text: str, system: str, model: str, params: dict, repair: tuple | None = None) -> dict:
+    """The whole request: the system prompt and the record's text, nothing else. On a repair retry, also the
+    model's own invalid answer and the validator's reason (repair = (answer, reason))."""
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": text}]
+    if repair:
+        messages += [{"role": "assistant", "content": repair[0]},
+                     {"role": "user", "content": REPAIR.format(reason=repair[1])}]
+    return {"model": model, "messages": messages,
             "response_format": {"type": "json_schema", "schema": SCHEMA, "strict": True},
             **params}
 
@@ -302,7 +333,7 @@ def ask(client, text: str, system: str, model: str, params: dict, max_attempts: 
     """One record, at most `max_attempts` requests. Returns the cache entry's answer fields."""
     errors, usage, raw, reported = [], {}, None, None
     attempts, seconds = 0, 0.0
-    body = request_body(text, system, model, params)
+    first = body = request_body(text, system, model, params)
     while attempts < max_attempts:
         attempts += 1
         t0 = time.monotonic()
@@ -332,10 +363,14 @@ def ask(client, text: str, system: str, model: str, params: dict, max_attempts: 
         answer, err = validate(raw, text)
         if answer:
             return {"status": "ok", "answer": answer, "raw": raw, "errors": errors, "attempts": attempts,
-                    "usage": usage, "seconds": round(seconds, 3), "model_reported": reported}
+                    "usage": usage, "seconds": round(seconds, 3), "model_reported": reported,
+                    "repair_sha256": REPAIR_SHA256}
         errors.append(f"{err} (finish_reason {finish})")
+        body = (request_body(text, system, model, params, repair=(raw, err))
+                if isinstance(raw, str) and raw.strip() else first)
     return {"status": "invalid" if raw is not None else "api_error", "answer": None, "raw": raw, "errors": errors,
-            "attempts": attempts, "usage": usage, "seconds": round(seconds, 3), "model_reported": reported}
+            "attempts": attempts, "usage": usage, "seconds": round(seconds, 3), "model_reported": reported,
+            "repair_sha256": REPAIR_SHA256}
 
 
 # ---------------------------------------------------------------- cache
@@ -382,6 +417,7 @@ class GigaChatClassifier:
         cfg = self.config
         assert cfg["schema_sha256"] == SCHEMA_SHA256, "the frozen candidate used another answer schema"
         assert sha256(cfg["system_prompt"]) == cfg["prompt_sha256"], "frozen prompt does not match its hash"
+        assert cfg.get("repair_sha256", REPAIR_SHA256) == REPAIR_SHA256, "the frozen candidate used another repair turn"
         self.version = f"gigachat-{cfg['variant']}-{cfg['prompt_sha256'][:8]}"
         self.rules = rules or RulesClassifier()
         self.taxonomy, self.topics, self.topic_ids = self.rules.taxonomy, self.rules.topics, self.rules.topic_ids

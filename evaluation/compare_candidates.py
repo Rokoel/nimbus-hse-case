@@ -146,8 +146,8 @@ def tally(items, predict):
 
 
 def main():
-    split = json.loads((ROOT / "evaluation/data/splits.json").read_text())
-    v2 = set(json.loads((ROOT / "evaluation/data/splits_v2.json").read_text())["test_ids"])
+    split = json.loads((ROOT / "evaluation/data/splits.json").read_text(encoding="utf-8"))
+    v2 = set(json.loads((ROOT / "evaluation/data/splits_v2.json").read_text(encoding="utf-8"))["test_ids"])
     recs = {r["record_id"]: r for r in ingest.load_pack().records}
     items = []
     for f in ("test_labels.csv", "pilot_labels.csv"):
@@ -224,9 +224,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "candidates.md").write_text("\n".join(md), encoding="utf-8")
     (OUT / "candidates.json").write_text(json.dumps({"items": len(items), "folds": FOLDS, "thresholds": thresholds,
-                                                     "candidates": res_json}, indent=1))
+                                                     "candidates": res_json}, indent=1), encoding="utf-8")
     print("\n".join(md))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

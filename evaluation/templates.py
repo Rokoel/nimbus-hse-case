@@ -102,6 +102,8 @@ def groups(items: dict, all_texts) -> dict:
 
 
 if __name__ == "__main__":
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     import csv
     import json
     import sys
@@ -117,7 +119,7 @@ if __name__ == "__main__":
             ids |= {r["record_id"] for r in csv.DictReader(fh)}
     final = ROOT / "evaluation/data/splits_final.json"
     if final.exists():
-        ids |= {k for v in json.loads(final.read_text())["ids"].values() for k in v}
+        ids |= {k for v in json.loads(final.read_text(encoding="utf-8"))["ids"].values() for k in v}
     items = {k: recs[k]["text"] for k in ids if recs[k]["text"].strip()}
     g = groups(items, [r["text"] for r in recs.values()])
     sizes = Counter(g.values())

@@ -5,6 +5,11 @@ revision fixes every defect it lists and re-runs the checks it asks for. **The r
 met**: three classification cells fail on fresh evidence, two are unproven, and the live operating criteria are
 unverified. The new scorecard is [`evaluation/results/scorecard.md`](evaluation/results/scorecard.md).
 
+*This page records the state when the audit was answered. Later work: the spot-check sheet was read by a second
+model reader ([`spotcheck_v2_codex.md`](evaluation/results/spotcheck_v2_codex.md)); the TF-IDF candidate
+([`TFIDF_RESPONSE.md`](TFIDF_RESPONSE.md)); codebook v1.2 and the GigaChat trial
+([`CODEBOOK_V1_2_RESPONSE.md`](CODEBOOK_V1_2_RESPONSE.md)).*
+
 ## Findings
 
 | Priority | Finding | What changed | Check |

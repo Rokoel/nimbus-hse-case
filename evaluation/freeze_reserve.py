@@ -42,9 +42,9 @@ def sha(path: Path) -> str:
 def main() -> None:
     if NOVELTY.exists() or LOCK.exists():
         sys.exit("The reserved final sample is already frozen.")
-    m = json.loads(MANIFEST.read_text())
-    v1 = json.loads((DATA / "splits.json").read_text())
-    v2 = json.loads((DATA / "splits_v2.json").read_text())
+    m = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    v1 = json.loads((DATA / "splits.json").read_text(encoding="utf-8"))
+    v2 = json.loads((DATA / "splits_v2.json").read_text(encoding="utf-8"))
     pack = ingest.load_pack()
     assert pack.pack_sha256 == m["pack_sha256"]
     p0, p1 = (dt.date.fromisoformat(d) for d in m["window"])
@@ -72,7 +72,7 @@ def main() -> None:
     NOVELTY.write_text(json.dumps({
         "manifest": MANIFEST.name, "manifest_sha256": sha(MANIFEST),
         "definition": __doc__.split("Writes, once:")[1].split("python evaluation")[0].strip(),
-        "counts": counts, "novelty": novelty}, indent=0))
+        "counts": counts, "novelty": novelty}, indent=0), encoding="utf-8")
     LOCK.parent.mkdir(parents=True, exist_ok=True)
     LOCK.write_text(json.dumps({
         "frozen_at": dt.datetime.now().isoformat(timespec="seconds"),
@@ -94,9 +94,10 @@ def main() -> None:
             "The reserve is labeled only after a candidate is frozen, and scored once (TFIDF_CLASSIFIER_PROPOSAL.md, "
             "step 5.2). Results are reported on all reserved records and separately on the 'new' subset.",
         ],
-    }, indent=1, ensure_ascii=False))
+    }, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(counts, indent=1))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()

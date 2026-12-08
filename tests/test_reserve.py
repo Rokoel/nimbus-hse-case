@@ -22,13 +22,13 @@ def sha(p: Path) -> str:
 class ReserveIsolation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.lock = json.loads(LOCK.read_text())
+        cls.lock = json.loads(LOCK.read_text(encoding="utf-8"))
         cls.reserve = dev_base.reserved_ids()
 
     def test_manifest_and_template_flags_match_the_lock(self):
         for part in ("manifest", "novelty"):
             self.assertEqual(sha(ROOT / self.lock[part]["file"]), self.lock[part]["sha256"], part)
-        novelty = json.loads((ROOT / self.lock["novelty"]["file"]).read_text())["novelty"]
+        novelty = json.loads((ROOT / self.lock["novelty"]["file"]).read_text(encoding="utf-8"))["novelty"]
         self.assertEqual(set(novelty), self.reserve)
         self.assertTrue(set(novelty.values()) <= {"new", "close-seen", "exact-seen", "empty"})
 

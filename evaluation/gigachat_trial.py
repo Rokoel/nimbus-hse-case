@@ -25,7 +25,9 @@ Declared design, fixed before any call:
   fold f they come only from the other folds (its training part), one per slot in EXAMPLE_SLOTS, the eligible
   record with the lowest sha256('example|' + id), one per template group, at most 400 characters.
 * Answers: structured output, validated (IDs, no duplicates, every quote in the text, one residual when there is no
-  topic). Up to 3 attempts; then the record keeps the status 'invalid' or 'api_error', which counts as a miss
+  topic). Up to 3 attempts; a retry after an invalid answer sends that answer back with the validator's reason
+  (gigachat.REPAIR, its hash stored with every answer), a retry after an empty answer or an API error repeats the
+  request. Then the record keeps the status 'invalid' or 'api_error', which counts as a miss
   for every topic it has (an FN), never as a negative. A 402 (tokens used up) stops the run.
 * Report: the eight topic x source rows on representative records (TP, FP, FN, precision, recall, positives),
   with the enriched set separately; paired errors against rules v1.1 and TF-IDF (out-of-fold) on the same IDs;
@@ -291,8 +293,19 @@ def cmd_report(args) -> None:
     by_id = {it["id"]: it for it in items}
     cache = gc.load_cache()
     cb = codebook_sha()
-    combos = sorted({(e["variant"], e["model"], json.dumps(e["params"], sort_keys=True)) for e in cache.values()
-                     if e.get("record_id") in by_id and e.get("variant") in VARIANTS})
+    current = {v: {p[1] for p in prompts(items, v).values()} for v in VARIANTS}
+    dev = [e for e in cache.values() if e.get("record_id") in by_id and e.get("variant") in VARIANTS]
+    is_current = lambda e: (e["prompt_sha256"] in current[e["variant"]] and e.get("codebook_sha256") == cb
+                            and e.get("schema_sha256") == gc.SCHEMA_SHA256
+                            and e.get("repair_sha256") == gc.REPAIR_SHA256)
+    combos = sorted({(e["variant"], e["model"], json.dumps(e["params"], sort_keys=True)) for e in dev
+                     if is_current(e)})
+    superseded, old_prompts = defaultdict(Counter), defaultdict(set)
+    for e in dev:
+        if not is_current(e):
+            k = (e["variant"], e["model"], (e.get("schema_sha256") or "")[:8], (e.get("repair_sha256") or "none")[:8])
+            superseded[k][e["status"]] += 1
+            old_prompts[k].add(e["prompt_sha256"][:8])
     refs = reference_predictions(items)
     OUT.mkdir(parents=True, exist_ok=True)
     n_rep = sum(it["part"] == "history" for it in items)
@@ -303,11 +316,25 @@ def cmd_report(args) -> None:
           "without a valid answer counts as a miss for each of its topics. Design: the module docstring.", ""]
     manifest = {"created": dt.datetime.now().isoformat(timespec="seconds"),
                 "development_base_sha256": gc.sha256(dev_base.BASE.read_bytes()), "codebook_sha256": cb,
-                "schema_sha256": gc.SCHEMA_SHA256, "runs": []}
+                "schema_sha256": gc.SCHEMA_SHA256, "repair_sha256": gc.REPAIR_SHA256, "runs": []}
     rows_csv = []
     if not combos:
-        md += ["**No answers yet.** The trial needs API access and the team's approval to send cleaned texts; "
-               "then `run VARIANT SUBSET` fills the cache and this report is regenerated offline.", ""]
+        md += ["**No answers yet** for the current prompt and schema. The trial needs API access and the team's "
+               "approval to send cleaned texts; then `run VARIANT SUBSET` fills the cache and this report is "
+               "regenerated offline.", ""]
+    if superseded:
+        md += ["Earlier runs with a superseded prompt, schema, repair turn or codebook (kept in the cache, not scored here; "
+               "counts are answers, one per distinct text):", ""]
+        md += [f"* {v} · {m} · schema {s} · repair turn {r} · prompts {', '.join(sorted(old_prompts[(v, m, s, r)]))}: "
+               f"{sum(c.values())} answers, {c['ok']} valid, "
+               f"{sum(c.values()) - c['ok']} without a valid answer "
+               f"({100 * (sum(c.values()) - c['ok']) / sum(c.values()):.1f}%)"
+               for (v, m, s, r), c in sorted(superseded.items())]
+        md.append("")
+        manifest["superseded_runs"] = [{"variant": v, "model": m, "schema_sha256_prefix": s,
+                                        "repair_sha256_prefix": r, "prompt_sha256_prefixes": sorted(old_prompts[k]),
+                                        "status": dict(c)}
+                                       for k, c in sorted(superseded.items()) for v, m, s, r in [k]]
     for variant, model, prm_s in combos:
         prm = json.loads(prm_s)
         pr = prompts(items, variant)
@@ -381,7 +408,7 @@ def cmd_report(args) -> None:
                              " | ".join(f'{t["id"]}: {t["quote"]}' for t in (e["answer"] or {}).get("topics", [])),
                              "; ".join(e["errors"])])
     (OUT / "comparison.md").write_text("\n".join(md), encoding="utf-8")
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False, default=str))
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     with open(OUT / "predictions.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["record_id", "source", "part", "outer_fold", "variant", "model", "status", "gold", "topics",
@@ -395,7 +422,7 @@ def cmd_freeze(args) -> None:
     if config.GIGACHAT_FROZEN.exists():
         raise SystemExit(f"{config.GIGACHAT_FROZEN.name} exists: a candidate is frozen. A new prompt is a new "
                          "candidate: move the file aside deliberately and say so in the report.")
-    man = json.loads((OUT / "manifest.json").read_text())
+    man = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     runs = [r for r in man["runs"] if r["variant"] == args.variant]
     if not runs:
         raise SystemExit("run the variant on the representative records and `report` first")
@@ -408,6 +435,7 @@ def cmd_freeze(args) -> None:
     prompt = gc.system_prompt(ex)
     passed = sum(c["verdict"] == "pass" for c in r["representative"].values())
     cfg = {"variant": args.variant, "model": r["model"], "params": r["params"], "schema_sha256": gc.SCHEMA_SHA256,
+           "repair_sha256": gc.REPAIR_SHA256,
            "codebook_sha256": codebook_sha(), "system_prompt": prompt, "prompt_sha256": gc.sha256(prompt),
            "examples": [{"id": x["id"], "slot": x["slot"]} for x in ex],
            "created": dt.datetime.now().isoformat(timespec="seconds"),
@@ -415,7 +443,7 @@ def cmd_freeze(args) -> None:
            "quality": {"kind": "development (out-of-fold examples)" if ex else "development",
                        "title": f"GigaChat {args.variant} on the development base",
                        "records": r["representative_total"], "rows": list(r["representative"].values())}}
-    config.GIGACHAT_FROZEN.write_text(json.dumps(cfg, indent=1, ensure_ascii=False))
+    config.GIGACHAT_FROZEN.write_text(json.dumps(cfg, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"froze {args.variant} ({cfg['prompt_sha256'][:8]}): {cfg['status']}. The reserved sample is scored once, "
           f"and only if the development verdict passes.")
 
@@ -463,4 +491,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # output has ≥, · and –: never fail on a cp1252 or ASCII console
     main()
